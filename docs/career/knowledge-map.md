@@ -1,7 +1,7 @@
 ---
 title: JD 知识点拆解：大厂到底在考什么
-dataAsOf: 2026-08
-description: 基于 44 个国内外真实在招 Agent/LLM 工程岗 JD 的词频统计，拆解高频知识点与国内外的考察差异，并把每个知识点逐一映射回本手册的对应章节，给出「掌握到什么程度算够」的标尺。
+dataAsOf: 2026-10
+description: 基于 44 个国内外真实在招 Agent/LLM 工程岗 JD（2026 年 8 月调研、10 月定向复检）的词频统计，拆解高频知识点与国内外的考察差异，并把每个知识点逐一映射回本手册的对应章节，给出「掌握到什么程度算够」的标尺。
 ---
 
 # JD 知识点拆解：大厂到底在考什么
@@ -133,7 +133,7 @@ tool use                3 ▓▓    RAG                     6 ▓▓
 
 **Title 体系。** 国外这两年长出一个新物种：**Forward Deployed Engineer / Applied AI Engineer**（OpenAI、Anthropic、Cognition、Notion、Microsoft 都在招）——嵌入客户侧、把模型能力交付成生产系统的工程师，薪资对标研究岗（Anthropic 伦敦岗 £225k–£240k，OpenAI FDE 第三方参考区间 $162k–$280k）。国内对应的形态是「Agent Harness/Infra 工程师」和「大模型应用工程师」，更偏平台侧而非客户侧。
 
-**AI Coding 工具熟练度被写进了硬性要求。** 这是一个容易忽略但信号极强的变化：国内有 6 个岗位点名 Cursor / Claude Code / Codex——腾讯混元 Harness Engineer 岗要求「使用 Cursor / Claude Code / Codex 等进行重度编程，对 agentic coding 的能力边界和 failure mode 有切身体感」；阿里实习岗要求「Cursor、Claude Code 等 AI 编程工具重度玩家」；Moonshot 增长工程师岗写「Claude Code / Codex 这类 harness 是你的日常」。国外 Notion 初级岗同样要求跟进使用 Cursor、Claude Code。
+**AI Coding 工具熟练度被写进了硬性要求。** 这是一个容易忽略但信号极强的变化：国内有 6 个岗位点名 Cursor / Claude Code / Codex——腾讯混元 Harness Engineer 岗要求「使用 Cursor / Claude Code / Codex 等进行重度编程，对 agentic coding 的能力边界和 failure mode 有切身体感」；阿里实习岗要求「Cursor、Claude Code 等 AI 编程工具重度玩家」；Moonshot 增长工程师岗写「Claude Code / Codex 这类 harness 是你的日常」。国外 Notion 初级岗同样要求跟进使用 Cursor、Claude Code。2026-10 复检补充：这个清单还在变长——DeepSeek 8 月把自家 harness 开源为 [dsh](https://github.com/deepseek-ai/deepseek-harness)（MIT，插件化架构），腾讯 9 月新增的 WorkBuddy/WeTalk harness 岗延续了同样的工具熟练度要求；「重度使用一两款成熟 harness」已经从加分项固化为基础项。
 
 ::: tip 这意味着什么
 大厂招 harness 工程师时，默认你**日常就在一套成熟的 harness 里工作**，并且对这套 harness 的失效模式有一手体感。这正是本手册的读法：不要只读概念，把 [Claude Code 案例](/case-studies/claude-code)、[Cursor 案例](/case-studies/cursor) 拆开看，再按 [动手搭建 Harness](/practice/build-your-own) 自己搓一个——Moonshot 的 JD 原话就是「可以快速自己手搓一套 Harness 来验证 Agent 协作与编排效率」。
@@ -149,7 +149,7 @@ tool use                3 ▓▓    RAG                     6 ▓▓
 4. **最后回到简历**：把 JD 高频词翻译成你项目里的证据，方法见 [简历对标分析](/career/resume-analysis)。
 
 ::: info 数据来源与时效
-本页全部统计与引文来自 2026 年 8 月 11–12 日对国内外 44 个真实在招岗位的调研，逐条出处（公司、岗位、链接、可信度标注）见 [JD 清单](/career/jd-list)。招聘市场需求变化很快，这份地图的保质期以季度计——但「evals、上下文、工具」这三块从 2024 年至今只升不降，可以当作长期押注。
+本页全部统计与引文来自 2026 年 8 月 11–12 日对国内外 44 个真实在招岗位的调研，逐条出处（公司、岗位、链接、可信度标注）见 [JD 清单](/career/jd-list)。2026-10-15 做了定向复检（未重新统计词频）：词频前排的结构没有变化——「evals、上下文、工具」仍是两边共同的 Top 区；值得记录的新动向是「Harness」原词的扩散（腾讯 9 月新增 3 个 harness 岗、NVIDIA 开出 Coding Agent Harness Engineering 校招岗、DeepSeek 开源 dsh），以及常驻 agent（OpenAI Dots、Manus Cue）落地后，任务调度与生命周期管理开始出现在岗位描述里。招聘市场需求变化很快，这份地图的保质期以季度计——但「evals、上下文、工具」这三块从 2024 年至今只升不降，可以当作长期押注。
 :::
 
 ## 延伸阅读

@@ -1,7 +1,7 @@
 ---
 title: 求职与 JD 分析
-dataAsOf: 2026-08
-description: 从 2026 年 8 月国内外 22 家公司 44 个真实在招岗位 JD 反推 Agent Harness 学习路径：岗位版图、技能需求全景、以及"Agent Harness 工程师"成为正式岗位名这一行业信号。
+dataAsOf: 2026-10
+description: 从国内外 22 家公司 44 个真实在招岗位 JD（2026 年 8 月调研、10 月定向复检）反推 Agent Harness 学习路径：岗位版图、技能需求全景、以及"Agent Harness 工程师"成为正式岗位名这一行业信号。
 ---
 
 # 求职与 JD 分析
@@ -26,7 +26,7 @@ JD（Job Description，职位描述）是行业对知识需求最诚实的投票
 - **聚合站/搜索快照**：BOSS直聘、猎聘、牛企直聘等第三方镜像或搜索引擎快照。可信度中到低，模块内凡引用必显式标注。
 
 ::: warning 时效性提醒
-JD 是会下架的。这份调研是 2026 年 8 月中旬招聘市场的一张**快照**：Anthropic 一个知名的 FDE 岗位在检索期间就已疑似下架未能收录。请务必把本模块当作"某一时刻的行业需求剖面"来读，而不是永恒的职业指南。具体岗位链接的时效与完整 JD 原文，见 [JD 清单](/career/jd-list)。
+JD 是会下架的。这份调研是 2026 年 8 月中旬招聘市场的一张**快照**：Anthropic 一个知名的 FDE 岗位在检索期间就已疑似下架未能收录。请务必把本模块当作"某一时刻的行业需求剖面"来读，而不是永恒的职业指南。具体岗位链接的时效与完整 JD 原文，见 [JD 清单](/career/jd-list)。2026 年 10 月中旬我们对市场做了一次定向复检（非全面重抓），主要变化汇总在文末 [2026 秋季复检](#_2026-秋季复检-趋势没有降温-反而加速了)。
 :::
 
 ::: info 一条调研纪律
@@ -127,6 +127,17 @@ JD 是会下架的。这份调研是 2026 年 8 月中旬招聘市场的一张**
 - **工程侧**：Harness/Infra/应用落地。国内集中在字节、美团、小红书、腾讯 CSIG/WXG；国外集中在 Anthropic、Microsoft、Cognition、Notion 的交付与平台岗。要的是扎实工程功底 + harness 知识，学历门槛友好得多。
 
 这条分层对读者的实际意义是：**harness 是那条不靠 PhD 也能走通的轨道。** 国内工程侧岗位的典型门槛是本科 + 2–5 年经验，国外 Cursor 甚至不设学历年限硬门槛——决定竞争力的是"构建过复杂 agentic products 或基础设施"这类可验证的工程证据。这也是为什么本模块的[简历分析](/career/resume-analysis)会把"可展示的项目证据"作为核对的重点。
+
+## 2026 秋季复检：趋势没有降温，反而加速了
+
+2026 年 10 月中旬，我们对 8 月调研做了一次定向复检（抽查关键渠道而非全面重抓，岗位级细节见 [JD 清单](/career/jd-list) 的复检记录）。结论先行：**8 月发现的每一条趋势都在加深，没有出现反转信号。**
+
+- **"Agent Harness" 岗位名继续扩散。** 腾讯 9 月新增 WorkBuddy-Agent Harness 研发/算法工程师（CSIG，深圳）与 WeTalk 大模型应用研发工程师（Agent Harness，WXG，北京）三个 harness 岗；阿里星校招的 AI Agent 系统架构岗把"主导设计高并发、可扩展的 Agent Harness 框架"写进职责；最值得注意的是 NVIDIA 开出 "Software Engineer, Coding Agent Harness Engineering"（New College Grad 2026）——这个 title 第一次跳出软件公司进入芯片厂，JD 要求"构建 coding agent harness 的实绩 + 熟悉 evaluation frameworks"。
+- **DeepSeek 把 harness 开源了。** dsh（DeepSeek Harness）于 2026-08-13 以 MIT 协议开源，官方模型就是本手册第一章的公式："Agent = Model + Harness"，架构口号 "Everything is a Plugin"。DeepSeek 人才页 10 月仍在招 Agent Harness 团队与 Agent 弹性计算研发工程师。harness 从"岗位名"进一步变成了"开源产品类目"。
+- **需求侧的行业推手密集落地。** Cognition（Devin）9 月 25 日年化收入突破 $10 亿、同月以 $480 亿估值完成新融资；Manus 2.0（9-28）围绕自研 harness "Cascade" 整体重构，并推出常驻个人 agent 产品 Cue；OpenAI DevDay（9-29）发布常驻 agent "Dots"——每个 Dot 拥有独立的云端电脑与浏览器，在对话之间持续工作。**常驻（always-on）agent 成为头部产品的新默认形态**，这会把调度、生命周期管理、预算控制的工程需求推成下一波 JD 高频词。
+- **薪资带宽没有收缩。** 10 月中旬的统计显示美国 FDE 在招岗位 260 个（44 家公司），base 中位带宽 $180K–$250K；国内侧聚合站口径的北京 AI Agent 岗平均月薪约 42.5K（可信度中低，仅供量级参考）。与 8 月调研的带宽一致，未见回调。
+
+一个判断可以写得更明确了：8 月我们说"harness 决定工程师的市场价格"，10 月的市场证据是——**这个价格还在涨，而且愿意为 harness 设岗的公司名单还在变长。**
 
 ## 本模块怎么读
 

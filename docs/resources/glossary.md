@@ -43,6 +43,9 @@ description: Agent Harness 领域核心术语表：智能体、挽具、上下�
 **自主性（autonomy）**
 智能体在无人干预下连续行动的步数与风险等级的综合度量。自主性不是越高越好：高自主性放大了错误累积与安全事故的半径，工程上需要与权限控制、人在回路机制配套设计。
 
+**Meta-harness（元骨架）**
+承载多种 harness 的系统：保持状态（session）、工具与执行环境（sandbox）等外围接口稳定，允许具体 harness 实现被替换而不必重建整个系统。Anthropic 在 Managed Agents（2026 年 4 月）中提出这个概念，动机是 harness 的每个组件都编码了"模型做不到什么"的假设，而模型升级会让假设过期——为旧模型打的补丁（如上下文重置）在新模型上变成死重。meta-harness 的回答是：**对"接口的形状"有主见，对"接口后面跑什么"没有主见**。参见[前沿进展](/papers/frontier)。
+
 ## 循环与控制流
 
 **智能体循环（agent loop）**
@@ -147,6 +150,9 @@ harness 在循环关键节点（工具调用前后、上下文组装时、会话
 **情景记忆（episodic memory）**
 对"过去做过的事"的记录：历史轨迹、成功与失败的案例。区别于语义记忆（事实性知识），情景记忆让 agent 能从经验中学习——比如检索"上次遇到类似报错是怎么解决的"。
 
+**持久会话（durable session）**
+独立于模型上下文窗口、也独立于运行进程的持久事件日志：追加式记录会话中发生的一切（用户输入、模型输出、工具调用与结果）。它是故障恢复的事实来源——harness 崩溃后，新实例读回事件日志即可从断点续跑，而不是靠一段摘要重新猜测现场。与 memory 的分工：**记忆回答"以前知道什么"，持久会话回答"这件事实际做到哪里"**。Anthropic Managed Agents（2026 年 4 月）将 session 定义为与 harness、sandbox 平级的一等组件。
+
 ## 安全
 
 **权限模式（permission mode）**
@@ -154,6 +160,9 @@ harness 对工具执行施加的分级授权策略：从"每步都问"到"完全
 
 **沙箱（sandbox）**
 隔离智能体执行环境的技术：容器、虚拟机、受限文件系统、网络隔离等。沙箱的假设是"agent 一定会犯错或被攻击"，目标是把爆炸半径限制在隔离区内。对能执行任意代码的 coding agent 而言，沙箱是刚需而非选配。
+
+**脑手解耦（brain–hands decoupling）**
+把"想"与"做"拆成可独立失败、独立替换的组件的架构原则：模型与 harness（脑）负责决策，沙箱与工具（手）负责执行，二者通过窄接口（`execute(name, input) → string`）通信。收益有三：故障隔离（容器崩溃对脑而言只是一次工具调用错误）、安全边界（凭证放在沙箱触达不到的保险库，模型经代理调用外部服务时从不接触 token）、弹性伸缩（一个脑可配多双手，脑与脑之间还能互相递手）。Anthropic Managed Agents（2026 年 4 月）以此根治了"容器即宠物"的运维困境。参见[权限与安全](/components/permissions)。
 
 **护栏（guardrail）**
 对智能体输入输出的程序化检查与拦截：内容过滤、格式校验、动作白名单、速率限制。与权限模式的区别在于：权限管"能不能做"，护栏管"做得对不对"，通常以确定性的代码而非模型判断来实现。
@@ -181,6 +190,12 @@ agent 安全事故的经典条件组合：能接触不可信内容 + 能访问�
 **轨迹评估（trajectory eval / process eval）**
 不只看最终答案对错，还评估中间过程质量的评测方式：工具选择是否合理、是否走了弯路、何时该停没停。长任务时代，仅看结果的 outcome eval 信息量少且易被运气污染，过程评估愈发重要。
 
+**生成—评估结构（generator–evaluator）**
+把"产出"与"验收"拆给两个 agent 的架构：generator 负责生成，evaluator 按明确、可打分的标准检查并反馈，形成迭代回路。Anthropic 的长任务 harness 实践（2026 年 3 月）借鉴 GAN 结构，用四条具体标准（设计质量、原创性、工艺、功能，各设硬阈值）让"这个设计好不好"这类主观判断变得可评分，evaluator 还通过 Playwright 实际操作运行中的应用来验收。关键不在"多一个检查 agent"——模型评价自己的产出时倾向宽松，独立的 evaluator 更容易调成严格；真正的门槛是评价者手里有**可检查的标准**。
+
+**智能体评测（agent evals）**
+针对 agent 系统（而非单模型）的评测方法族：以完整任务为单位，结合执行轨迹（过程）与环境最终状态（结果），由评分器判定成败。与模型 benchmark 的区别在于被测对象是"模型 + harness"的联合体，且评分器可以是确定性检查（测试是否通过、文件状态比对），也可以是模型裁判——两者的可信度需要分别论证。参见[评测与可观测性](/components/observability)。
+
 **SWE-bench**
 软件工程 agent 的事实标准基准，2023 年 10 月发布（ICLR 2024）：从 12 个流行 Python 仓库的真实 GitHub issue 与对应 PR 中构建出 2,294 个任务，要求系统修改代码库使测试通过。发布时最强的 Claude 2 仅解决 1.96% 的问题，如今头部系统已超过 70%，是观察 agent 能力演进的最佳标尺。参见 [论文解读](/papers/core-papers)。
 
@@ -197,6 +212,10 @@ OpenAI 于 2024 年 8 月联合 SWE-bench 团队推出的人工筛选子集，50
 评测指标：采样 k 次，至少成功一次即算通过。SWE-agent 论文报告的即是 pass@1。读榜单时务必注意 k 值与采样温度——pass@1 反映单次实战能力，高 k 值的成绩更接近"能力上限"而非可用性。
 
 ## 易混淆辨析
+
+::: info agent loop / harness
+**agent loop** 是运行时循环过程：观察 → 决策 → 调用工具 → 再观察，直到完成或停止。**harness** 是让这个循环正确运行的整套安排：上下文组装、工具路由、停止条件、权限控制、状态持久化。loop 是 harness 的心脏，但两者不是并列的模块——harness 包含 loop，外加围绕它的一切规则。
+:::
 
 ::: info harness / scaffold / agent
 三者是"整体与部分"的关系：**agent** 是干活的系统整体；**harness / scaffold** 是 agent 内部除模型之外的一切（循环、工具、上下文管理）。harness 与 scaffold 同义，仅语境不同。说"换一个更强的 agent"时，值得追问：换的是模型，还是 harness？
@@ -229,4 +248,6 @@ OpenAI 于 2024 年 8 月联合 SWE-bench 团队推出的人工筛选子集，50
 - [Anthropic: Introducing the Model Context Protocol](https://www.anthropic.com/news/model-context-protocol)
 - [Anthropic: Upgraded Claude 3.5 Sonnet, Claude 3.5 Haiku, and computer use](https://www.anthropic.com/news/3-5-models-and-computer-use)
 - [Anthropic Engineering: Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+- [Anthropic 工程博客：Managed Agents（2026-04）](https://www.anthropic.com/engineering/managed-agents)
+- [Anthropic 工程博客：长时程应用开发的 harness 设计（2026-03）](https://www.anthropic.com/engineering/harness-design-long-running-apps)
 - [Terminal-Bench 官方网站与榜单](https://www.tbench.ai/)

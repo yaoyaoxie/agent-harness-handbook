@@ -1,6 +1,6 @@
 ---
 title: 案例：扣子（Coze）
-dataAsOf: 2026-08
+dataAsOf: 2026-10
 description: 拆解字节跳动扣子的 harness 设计——把循环、工具、记忆、规划、子代理全部做成可视化产品功能的「平台型」路线，与 Claude Code 的 CLI 原语型构成设计空间的两极，以及低代码 harness 的能力天花板在哪里。
 ---
 
@@ -77,7 +77,7 @@ Coze Studio 的开源 README 里有一句很能说明设计意图的话：在扣
 扣子的模型层是理解其商业逻辑的关键：
 
 - **国内版默认豆包系列模型**（早期为自研云雀大模型），2025 年 2 月计费调整后，新建智能体和工作流默认使用「扣子平台通用的豆包系列模型」，如需火山方舟上的其他模型须手动开通切换（[官方计费公告](https://docs.coze.cn/guides_billing_rules_adjustment)）。模型费用由平台统一出账，扣子是豆包/火山引擎模型的**分发前端**。
-- **海外版接入 GPT-4、GPT-3.5 等海外模型**，发布渠道也换成了 Discord、Telegram 等国际平台（[国内/海外版本差异](https://blog.csdn.net/weixin_44276464/article/details/144182795)）。国内版渠道则是字节自家生态优先：豆包、飞书、微信公众号/客服、抖音、掘金、小程序，外加 API 与 Chat SDK（[发布相关报道](https://www.iheima.com/article-369641.html)、[渠道梳理](http://tangshiye.cn/coze-guide/getting-started/13-coze-ai-agent-publishing.html)）。
+- **海外版接入 GPT-4、GPT-3.5 等海外模型**，发布渠道也换成了 Discord、Telegram 等国际平台（[国内/海外版本差异](https://blog.csdn.net/weixin_44276464/article/details/144182795)）。国内版渠道则是字节自家生态优先：豆包、飞书、微信公众号/客服、抖音、掘金、小程序，外加 API 与 Chat SDK（[发布相关报道](https://www.iheima.com/article-369641.html)、[渠道梳理](http://tangshiye.cn/coze-guide/getting-started/13-coze-ai-agent-publishing.html)）。渠道清单并非静态：抖音企业号渠道 2025 年 3 月随平台政策下线，**豆包渠道入口也于 2026 年 7 月 1 日因服务稳定性原因下线**（已发布的智能体不受影响，见[官方更新动态](https://docs.coze.cn/recent-updates)）——「渠道绑定」的价值本身也在随字节内部产品策略波动。
 
 发布渠道值得从 harness 视角多看一眼。代码型 harness 的「交付」是部署脚本；扣子的交付是**渠道绑定**——Bot 搭好后一键出现在豆包 App、飞书群聊或微信公众号里。对业务方来说，harness 的最后一公里（触达用户）被平台消灭了；对平台来说，这也是把开发者锁进字节分发体系的钩子。
 
@@ -85,8 +85,8 @@ Coze Studio 的开源 README 里有一句很能说明设计意图的话：在扣
 
 扣子的商业化是典型云厂商打法（[官方计费公告](https://docs.coze.cn/guides_billing_rules_adjustment)、[火山引擎专业版控制台](https://console.volcengine.com/common-buy/veCoze_Pro%7C%7C7291580783171539244)）：
 
-- **基础版**免费但限额度，面向个人尝鲜；
-- **专业版**按量后付费：智能体调用 0.002 元/次、知识库 10GB 内免费、模型 token 按豆包定价计，另加每日 500 资源点的免费额度（当日有效），统一用「扣子资源包」抵扣；
+- **订阅套餐制**（2025 年 4 月起）：个人免费版 / 个人进阶版 / 团队版 / 企业版四档，包年包月 + 按量付费混合计费，套餐积分从按天发放改为按月发放（2025 年 9 月起存量套餐分批自动升级，见[官方更新动态](https://docs.coze.cn/recent-updates)）；
+- **按量计费的内核未变**：智能体调用 0.002 元/次、知识库 10GB 内免费、模型 token 按豆包定价计，另加每日 500 资源点的免费额度（当日有效），统一用「扣子资源包」抵扣；
 - **计费主体分离**：使用扣子官方模型的智能体发布到商店后，消耗由**使用者**承担，开发者不为自己的用户买单——这是典型的平台补贴供给侧、做大生态的策略；
 - 海外版则是面向个人开发者的订阅积分制（Premium lite / Premium / Premium plus 档位，见[深度剖析字节 Coze/扣子](https://mp.weixin.qq.com/s/G6G-fCt6-FWHKrBEt0nVxg)）。
 
@@ -112,7 +112,7 @@ Coze Studio 的开源 README 里有一句很能说明设计意图的话：在扣
 这张表的分歧可以归结为一个选择：**复杂度由谁承担**。扣子把复杂度收进平台（内部处理检索、循环、记忆），用户看到的是菜单；Claude Code 把复杂度让给模型和用户，产品保持极薄。前者赌「绝大多数需求是模板化的」，后者赌「开放任务的价值更高，且模型会越变越强」。
 
 ::: warning 低代码 harness 的天花板在哪
-从扣子的形态能清楚看到三道天花板。**其一，开放任务不可表达**：工作流要求你能预先画出流程图，而「帮我调研这个选题」「修好这个 bug」这类任务根本没有图——这和 [LangGraph 案例](/case-studies/langgraph)里讨论的困境相同，只是低代码把它放大了。**其二，调试深度受限**：当 Bot 行为不符合预期，你能调的是提示词和开关，看不到循环内部——黑盒面积远大于代码型 harness。**其三，模型红利吃不满**：平台绑定模型与封装意味着新模型的原生能力（更长的上下文、更强的自主规划）要等平台改造菜单才能释放，而薄 harness 几乎即时受益（这正是[模型 vs. Harness](/guide/model-vs-harness)讨论的动态问题）。字节自己的应对耐人寻味：2025 年 4 月推出「扣子空间」（通用型自主 Agent，对标 Manus 的形态，[产品迭代时间线](https://juejin.cn/post/7631794808999608335)），且平台在 2025 下半年后的 2.0/3.0 版本持续向「自主完成长期任务的 Agent」方向演进（[扣子版本功能盘点](https://ai-bot.cn/sites/6791.html)）——在模板化平台之外另开自由 agent 产品线，等于官方承认了天花板的存在。
+从扣子的形态能清楚看到三道天花板。**其一，开放任务不可表达**：工作流要求你能预先画出流程图，而「帮我调研这个选题」「修好这个 bug」这类任务根本没有图——这和 [LangGraph 案例](/case-studies/langgraph)里讨论的困境相同，只是低代码把它放大了。**其二，调试深度受限**：当 Bot 行为不符合预期，你能调的是提示词和开关，看不到循环内部——黑盒面积远大于代码型 harness。**其三，模型红利吃不满**：平台绑定模型与封装意味着新模型的原生能力（更长的上下文、更强的自主规划）要等平台改造菜单才能释放，而薄 harness 几乎即时受益（这正是[模型 vs. Harness](/guide/model-vs-harness)讨论的动态问题）。字节自己的应对耐人寻味：2025 年 4 月推出「扣子空间」（通用型自主 Agent，对标 Manus 的形态，[产品迭代时间线](https://juejin.cn/post/7631794808999608335)）；2026 年 5 月 29 日主平台发布 **扣子 3.0**，定位从「帮你搭一个 AI 助手」转向「帮你拉起一支 AI 团队」——多人多 Agent 协作（一人 + 多 Agent / 多人 + 多 Agent 灵活组合）、多项目独立管理与资产自动沉淀，并且能接入 Claude Code、Codex CLI、OpenClaw 等本地 Agent 作为执行节点（[官方常见问题](https://docs.coze.cn/cozespace_coze_app_faq)、[IT之家报道](https://www.ithome.com/0/958/372.htm)）。在模板化平台之外另开自由 agent 产品线，是把复杂度让给运行时；把代码型 harness 接回画布当节点，则是承认「平台菜单」之外的世界值得搭桥——两个动作合起来，等于官方承认了天花板的存在，也承认了天花板外的世界。
 :::
 
 ## 判断框架：什么时候平台型 harness 是对的
@@ -164,3 +164,6 @@ Q4. 数据合规与私有化是硬要求吗？
 - [AI 工具集：扣子 Coze 功能盘点](https://ai-bot.cn/sites/6791.html)——扣子 2.0/3.0、Agent Plan、长期记忆等产品演进
 - [掘金：Coze 扣子实战全攻略（含迭代时间线）](https://juejin.cn/post/7631794808999608335)——2025-04 扣子空间公测、2025-07 开源等关键节点
 - [汤师爷：Coze 智能体发布渠道](http://tangshiye.cn/coze-guide/getting-started/13-coze-ai-agent-publishing.html)——扣子商店、小程序、掘金等渠道梳理
+- [扣子官方文档：更新动态](https://docs.coze.cn/recent-updates)——订阅套餐制（2025-04）、积分按月发放（2025-08）、豆包渠道下线（2026-07）等官方变更记录
+- [扣子官方文档：扣子空间常见问题](https://docs.coze.cn/cozespace_coze_app_faq)——2026-05-29 扣子 3.0 发布与核心特性
+- [IT之家：扣子 Coze 3.0 版本上线（2026 年 6 月）](https://www.ithome.com/0/958/372.htm)——多人多 Agent 协作、接入 Claude Code / Codex CLI / OpenClaw 等本地 Agent

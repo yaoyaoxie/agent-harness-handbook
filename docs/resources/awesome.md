@@ -48,7 +48,7 @@ description: 一份策展式而非罗列式的 Agent Harness 阅读地图：只�
 
 ### Anthropic 工程博客：harness 工程的第一手产地
 
-本站引用密度最高的来源，没有之一。Anthropic 是少数把 harness 设计当作独立工程主题、并持续公开细节的公司。按主题分七篇：
+本站引用密度最高的来源，没有之一。Anthropic 是少数把 harness 设计当作独立工程主题、并持续公开细节的公司。按主题分九篇：
 
 - **[Building effective agents](https://www.anthropic.com/research/building-effective-agents)**（2024 年 12 月）。划清了 workflow 与 agent 的边界，给出"先找能用的最简单方案"的总原则。这篇文章最大的价值是**校准术语**——读完你会知道业界说的"agent"具体指什么。**什么时候读**：与[什么是 Agent Harness](/guide/what-is-harness) 对照，两者互为表里。
 - **[Writing tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents)**（2025 年）。核心观点：agent-工具接口和人机接口一样值得精心设计；甚至可以用 agent 自己来评测和改进工具描述。**什么时候读**：设计任何自定义工具之前，配合[工具系统](/components/tools)读。
@@ -57,6 +57,8 @@ description: 一份策展式而非罗列式的 Agent Harness 阅读地图：只�
 - **[Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)**（2025 年 11 月）。**全清单中与本手册主题最直接相关的一篇**——标题里就有 harness。讲 Claude Agent SDK 如何跨多个上下文窗口工作：initializer agent 铺设环境、feature list 防"提前宣布胜利"、progress file + git 历史做会话间交接。**什么时候读**：读完[记忆系统](/components/memory)和[规划](/components/planning)之后，看这些机制如何组装成一个完整的长时间跨度 harness。
 - **[Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)**（2025 年 11 月）。指出了 MCP 的一个真实代价：工具定义和中间结果全部经过上下文，token 成本随工具数线性膨胀；给出的解法是让 agent 写代码调用工具，把中间结果留在上下文之外。**什么时候读**：你的 MCP 工具越接越多、账单和上下文一起爆炸时，配合[工具系统](/components/tools)读。
 - **[Claude Code best practices](https://www.anthropic.com/engineering/claude-code-best-practices)**（持续更新）。使用者视角的最佳实践：先探索后规划、给 agent 可验证的检查点、CLAUDE.md 怎么写。**什么时候读**：开始重度使用 Claude Code 时，配合 [Claude Code 案例](/case-studies/claude-code)。
+- **[Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)**（2026 年 3 月）。生成—评估结构的完整实战：planner 扩写 spec、generator 按 sprint 构建、evaluator 拿着硬阈值评分标准用 Playwright 实际操作验收；并记录了"逐个移除组件做消融"的 harness 迭代纪律。**什么时候读**：想把"谁来判断结果合格"从口号变成结构时，配合[前沿进展](/papers/frontier)的解读读。
+- **[Managed Agents](https://www.anthropic.com/engineering/managed-agents)**（2026 年 4 月）。meta-harness 的命名之作：把 session（持久事件日志）、harness（循环）、sandbox（执行环境）虚拟化为三个可独立替换的接口，解决"为旧模型打的补丁在新模型上变成死重"的问题。**什么时候读**：当你的 harness 要活过一次以上模型升级时——这是全清单中讨论"harness 的可替换性"的唯一一篇。
 
 ### Cognition：必要的反方
 
@@ -65,6 +67,8 @@ description: 一份策展式而非罗列式的 Agent Harness 阅读地图：只�
 ### Manus：生产环境的脏经验
 
 **[Context Engineering for AI Agents: Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)**（Yichao 'Peak' Ji，2025 年 7 月）。一个把 agent 框架重写四次的团队交出的经验清单：KV-cache 命中率是生产 agent 最重要的单一指标；工具用"遮蔽"而非"移除"（mask, don't remove）；用 todo.md 把目标"复述"到上下文尾部对抗注意力漂移；把错误轨迹留在上下文里，因为"擦掉失败就是擦掉证据"。**什么时候读**：当你从"能跑"进入"要优化成本与稳定性"的阶段——这里没有一条是理论，全部来自线上事故。
+
+**[Introducing Manus 2.0](https://manus.im/blog/introducing-manus-2-0)**（2026 年 9 月）。第五次重写的官方复盘，新架构直接命名为 harness——**Cascade**：项目起步保持轻量，只在工作需要时引入专门能力（渐进式披露的产品化），官方数据 token 省 23.2%、成本降 32%；配套事件触发的 Automations 与拥有自己邮箱、电话、钱包的个人 agent 应用 Cue。**什么时候读**：看"上下文工程"原则如何沉淀为一次架构重写，以及"agent 拥有身份与资源"的产品形态，配合 [Manus 案例](/case-studies/manus)读。
 
 ### LangChain：框架视角的另一极
 
@@ -92,6 +96,7 @@ description: 一份策展式而非罗列式的 Agent Harness 阅读地图：只�
 | [LangGraph](https://github.com/langchain-ai/langgraph) | 框架派代表：把 agent 建模为状态机图。对照[模型 vs. Harness](/guide/model-vs-harness)中"框架是写 harness 的工具，不是 harness 本身"的辨析 | [LangGraph 案例](/case-studies/langgraph) |
 | [anthropics/claude-code](https://github.com/anthropics/claude-code) | Claude Code 源码不开放，但这个仓库的 issue tracker 是观察真实用户痛点的富矿 | [Claude Code 案例](/case-studies/claude-code) |
 | [anthropics/skills](https://github.com/anthropics/skills) | 官方 Agent Skills 示例仓库——学 SKILL.md 的写法，最好的教材是这些成品 | [Skills](/components/skills) |
+| [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | 直接以 "Harness" 命名的开源 agent runtime（2026 年 8 月）：模型适配器、工具、会话、沙箱、agent loop 本身全部插件化，CLI 仅 43KB。与 Claude Code 的垂直整合相反的可组合路线 | [前沿进展](/papers/frontier) |
 
 Devin 本身闭源，可读的是 Cognition 的发布文 [Introducing Devin](https://www.cognition.ai/blog/introducing-devin)（2024 年 3 月），配合 [Devin 案例](/case-studies/devin)中对它后续公开技术分享的分析。
 
@@ -165,6 +170,13 @@ harness 工程还没有教科书，知识流动主要靠人和播客。以下信
 - [Anthropic: Claude Code best practices](https://www.anthropic.com/engineering/claude-code-best-practices)
 - [Cognition: Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents)
 - [Cognition: Introducing Devin](https://www.cognition.ai/blog/introducing-devin)
+- [Anthropic: Harness design for long-running application development（2026-03）](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+- [Anthropic: Managed Agents（2026-04）](https://www.anthropic.com/engineering/managed-agents)
+- [Manus: Introducing Manus 2.0（2026-09）](https://manus.im/blog/introducing-manus-2-0)
+- [Anthropic Institute: Measuring the pace of AI development（2026-09）](https://www.anthropic.com/institute/measuring-pace-of-ai-development)
+- [OpenAI: Introducing Dots（2026-09）](https://openai.com/index/introducing-dots/)
+- [Vercel: State of agent skills（2026-09）](https://vercel.com/blog/state-of-agent-skills)
+- [DeepSeek Harness 开源仓库（2026-08）](https://github.com/deepseek-ai/deepseek-harness)
 - [Manus: Context Engineering for AI Agents](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)
 - [LangChain: Context Engineering for Agents](https://blog.langchain.com/context-engineering-for-agents/) / [How to think about agent frameworks](https://blog.langchain.com/how-to-think-about-agent-frameworks/)
 - [Drew Breunig: How Long Contexts Fail](https://www.dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html) / [How to Fix Your Context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)

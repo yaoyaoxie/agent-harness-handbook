@@ -121,7 +121,9 @@ export default defineConfig({
                 { text: 'Aider', link: '/case-studies/aider' },
                 { text: 'Devin', link: '/case-studies/devin' },
                 { text: 'Codex', link: '/case-studies/codex' },
-                { text: 'LangGraph', link: '/case-studies/langgraph' }
+                { text: 'LangGraph', link: '/case-studies/langgraph' },
+                { text: 'DeepSeek Harness', link: '/case-studies/deepseek-harness' },
+                { text: 'Meta Muse Code', link: '/case-studies/muse-code' }
               ]
             },
             {
@@ -130,7 +132,9 @@ export default defineConfig({
               items: [
                 { text: '扣子（Coze）', link: '/case-studies/coze' },
                 { text: 'Manus', link: '/case-studies/manus' },
-                { text: 'Dify', link: '/case-studies/dify' }
+                { text: 'Dify', link: '/case-studies/dify' },
+                { text: 'Kimi Code', link: '/case-studies/kimi-code' },
+                { text: '飞书 CodeM', link: '/case-studies/feishu-codem' }
               ]
             }
           ]

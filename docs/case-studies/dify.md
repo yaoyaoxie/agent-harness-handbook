@@ -1,6 +1,6 @@
 ---
 title: 案例：Dify
-dataAsOf: 2026-08
+dataAsOf: 2026-10
 description: 拆解 Dify 的 harness 设计——把 agent 循环、RAG 管线、工具插件与模型适配层做成「可自托管的中间件」，以及它在 LangGraph（代码框架）与扣子（托管 SaaS）之间的谱系位置。
 ---
 
@@ -54,6 +54,8 @@ Dify 画布上的两种编排范式：
 
 值得注意的一个演进细节：Dify 2023 年起步时的拳头功能是知识库问答（RAG 客服机器人），2024 年才把 Workflow 做成核心抽象，随后又在 Workflow 里加入 Agent 节点。这条演化路径本身就是一部微型的 harness 简史：从 DAG（检索→生成），到显式流程图，再到在流程图里给自由循环留一个受控的「笼子」。
 
+2026 年 8 月，这个「笼子」本身被重做了一次。官方博客 [Why We Redesigned Dify's Agent?](https://dify.ai/blog/why-we-redesigned-dify-agent) 说得很坦白：新 Agent 的内核直接采用 Codex、Claude Code 同款的范式——模型驱动的 ReAct 循环 + Bash 工具 + 隔离沙箱（企业版每个会话跑在独立沙箱容器中，进程/文件系统/网络隔离，无 root 权限运行），另配一个「Build Mode」让业务人员用对话方式搭建、试跑、纠偏 agent，过程中沉淀的技能与指令被保存复用。更值得注意的是两个定位声明：其一，Dify 应用和工作流现在可以**把复杂任务的一部分移交（hand off）给 CLI agent**；其二，面对「agent 都这么强了还要 workflow 干嘛」的提问，官方回答是「Agent 决定怎么完成任务，workflow 决定任务何时发生、前后是什么、人何时介入、出错怎么办」。画布上那两个按钮的分工，在 2026 年被重新定义为：**自由循环下沉为节点，图上升为协调层**——平台型与代码型 harness 不再是替代关系，而是明确分层。
+
 ## 内置 RAG：把最烫手的组件做成标配
 
 Dify 起家的本领是 RAG，至今仍是它被采用的第一理由。它把 RAG 从「一个需要组装的架构」变成了「一个勾选出来的功能」：
@@ -76,6 +78,8 @@ Dify 的工具层经历过一次重要的架构重构，理解它对理解「平
 - **暴露 MCP**：反过来，可以把 Dify 应用和 Workflow 发布成 MCP server，供 Claude Code 这类外部 agent 调用。
 
 双向 MCP 的含义值得停下来想一下：Dify 不再只吞噬外部能力，它自己编排出来的流程也变成了别人 harness 里的[工具](/components/tools)。平台之间开始用同一个协议互插——这是「harness 中间件化」最明确的信号。
+
+2026 年下半年的演进则围绕「把 agent 当一等公民」补基础设施。[v1.17.0](https://github.com/langgenius/dify/releases/tag/1.17.0)（2026 年 8 月）一口气上了四件 harness 味很浓的东西：agent 的 shell/代码执行新增 **E2B 云端沙箱后端**（本地沙箱之外的选项，随附 `docker-compose.e2b.yaml`）；**构建期 Home 快照**——agent 发布时捕获沙箱文件系统状态（已装依赖、准备好的文件），后续运行从快照恢复，保证每次启动环境一致；**工作区级 Skill 管理**——可复用、可版本化的能力包，带 draft → publish → version 生命周期和 Web 编辑器；**上下文感知的历史压缩**——按模型有效窗口分层处理（先清旧工具结果、再摘要旧历史），让长任务不撑爆上下文。同期插件市场完成改版（创作者主页、目录重构），官方还专文讨论插件生态的安全与治理（[Dify 博客](https://dify.ai/blog)）。截至 2026 年 10 月，最新版本为 [v1.17.1](https://github.com/langgenius/dify/releases)（2026 年 9 月 10 日，以修复为主，另含知识库 API key 按数据集授权等权限细化）。
 
 ## 模型中立：把「换模型」做成日常操作
 
@@ -156,5 +160,8 @@ Dify 采用的是「Dify Open Source License」——**基于 Apache 2.0，但�
 - [Dify v1.0.0: Building a Vibrant Plugin Ecosystem（官方博客，2025 年 2 月）](https://dify.ai/blog/dify-v1-0-building-a-vibrant-plugin-ecosystem)——插件化架构：模型与工具迁移为插件、Agent Strategy、Marketplace
 - [Dify Plugin System: Design and Implementation（官方博客，2025 年 3 月）](https://dify.ai/blog/dify-plugin-system-design-and-implementation)——插件系统的设计动机与实现
 - [Dify v1.6.0: Built-in Two-Way MCP Support（官方博客，2025 年 7 月）](https://dify.ai/blog/v1-6-0-built-in-two-way-mcp-support)——原生双向 MCP：消费 MCP 工具与把应用暴露为 MCP server
+- [Why We Redesigned Dify's Agent?（官方博客，2026 年 8 月）](https://dify.ai/blog/why-we-redesigned-dify-agent)——新 Agent 采用 ReAct 循环 + Bash + 隔离沙箱、Build Mode、向 CLI agent 移交任务、workflow 作为协调层的定位
+- [Dify v1.17.0 Release Notes（GitHub，2026 年 8 月）](https://github.com/langgenius/dify/releases/tag/1.17.0)——E2B 沙箱后端、Home 快照、Skill 管理、历史压缩
+- [Dify Releases（GitHub）](https://github.com/langgenius/dify/releases)——版本列表；截至 2026-10 最新为 v1.17.1（2026-09-10）
 - [Dify Open Source License（仓库 LICENSE 文件）](https://github.com/langgenius/dify/blob/main/LICENSE)——Apache 2.0 附加条款原文：多租户限制与前端标识保留
 - [Building effective agents（Anthropic，2024 年 12 月）](https://www.anthropic.com/engineering/building-effective-agents)——workflow 与 agent 的二分法，Dify 双编排模式的理论对应物

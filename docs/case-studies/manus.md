@@ -1,7 +1,7 @@
 ---
 title: Manus 案例
-dataAsOf: 2026-08
-description: 剖析"通用 AI 智能体"Manus 的 harness：每个任务一台云端虚拟机的隔离执行架构、团队公开的上下文工程六条经验与其背后的成本逻辑、Wide Research 的百 agent 并行实验，以及从病毒式发布到 Meta 收购再被中国监管叫停的完整弧线——一个 harness-first 团队如何用上下文工程对抗模型同质化。
+dataAsOf: 2026-10
+description: 剖析"通用 AI 智能体"Manus 的 harness：每个任务一台云端虚拟机的隔离执行架构、团队公开的上下文工程六条经验与其背后的成本逻辑、Wide Research 的百 agent 并行实验、Manus 2.0 的 Cascade harness 重写，以及从病毒式发布到 Meta 收购被中国监管叫停再到恢复独立的完整弧线——一个 harness-first 团队如何用上下文工程对抗模型同质化。
 ---
 
 # Manus 案例
@@ -26,6 +26,8 @@ Manus 的特殊之处不在于它演示了什么任务——那些任务 [Devin]
 - **2025 年 12 月**：公司宣称上线 8 个月年化收入（ARR）突破 1 亿美元。
 - **2025 年 12 月 29 日**：Meta 官宣收购 Manus，据报道金额超 20 亿美元，肖弘将出任 Meta 副总裁，产品继续独立运营订阅服务（[澎湃新闻报道](https://www.thepaper.cn/newsDetail_forward_32280629)）。
 - **2026 年 1 月–4 月**：中国方面对该交易启动国家安全审查；2026 年 4 月 27 日，外商投资安全审查工作机制办公室决定禁止该交易并要求双方恢复原状——这是该机制首次被公开用于撤销已完成的跨境交易（[MMLC Group 解读](https://mmlcgroup.com/china-mofcom-meta-2026/)、[Trivium China 分析](https://triviumchina.com/research/china-blocks-metas-manus-acquisition-using-foreign-investment-security-review/)）。据报道，此后 Meta 开始将 Manus 与内部系统隔离并终止整合（[Codersera 的后续追踪](https://codersera.com/blog/manus-ai-2026-status-meta-block-desktop-app/)）。
+- **2026 年 9 月 1 日**：Manus 官方宣布[恢复独立运营](https://manus.im/blog/manus-resumes-independent-operations)，创始团队继续掌舵；公告承认过渡期内部分用户经历了数据备份与服务中断。
+- **2026 年 9 月 28 日**：发布 [Manus 2.0](https://manus.im/blog/introducing-manus-2-0)——官方开宗明义"这不是一次版本更新"，核心是自研 agent harness 的最新一代 **Cascade**，配套 Cloud Computer、Automations、Manus Studio 与新应用 Cue（下文详述）；次日上线 [Manus Flex](https://manus.im/blog/introducing-manus-flex)，允许用户自带模型 API key。
 
 ## Harness 架构：每个任务一台云端 VM
 
@@ -89,7 +91,21 @@ Manus 官方对自己的描述不是"一个 agent"，而是"一台个人云计�
 注意第 1、2 条直接讲成本，第 3 条间接讲成本（外置存储替代昂贵的长上下文 prefill）。这不是巧合：Manus 的商业模式是**按积分（credits）计费的订阅制**，一个典型任务烧约 150 积分，而每个积分背后都是真金白银的 API 调用。对自研模型的公司，harness 优化省的是毛利；对 Manus 这样按量采购第三方模型的公司，**KV cache 命中率就是毛利率本身**。上下文工程对它不是性能技巧，是商业模型的生存条件。
 :::
 
-另一个容易被产品观察者忽略的信息是这句自嘲：上线以来，Manus 的 agent 框架**重写过四次**，每一次都是因为发现了更好的上下文塑形方式；团队把这套"手工架构搜索 + 提示微调 + 经验试错"的过程戏称为 "Stochastic Graduate Descent"（随机研究生下降）。四次重写说明两件事：其一，harness 设计目前没有理论，只有实验科学；其二，harness 的迭代速度（以小时计）远超模型微调（以周计）——这正是他们押注上下文工程而非自研模型的原始理由。
+另一个容易被产品观察者忽略的信息是这句自嘲：上线以来，Manus 的 agent 框架**重写过四次**，每一次都是因为发现了更好的上下文塑形方式；团队把这套"手工架构搜索 + 提示微调 + 经验试错"的过程戏称为 "Stochastic Graduate Descent"（随机研究生下降）。四次重写说明两件事：其一，harness 设计目前没有理论，只有实验科学；其二，harness 的迭代速度（以小时计）远超模型微调（以周计）——这正是他们押注上下文工程而非自研模型的原始理由。这条曲线的下一个节点，就是 2026 年 9 月被正式命名为 Cascade 的第五代（见下节）。
+
+## Manus 2.0：harness 有了名字——Cascade
+
+2026 年 9 月 28 日，恢复独立运营不到一个月，Manus 发布 2.0，官方的第一句话是 "Manus 2.0 is not a version update"（[官方博客](https://manus.im/blog/introducing-manus-2-0)）。值得注意的不是这句营销话术，而是它的兑现方式：**发布清单上没有新模型，每一项都是 harness 层的动作**。
+
+排在第一位的是 **Cascade——官方第一次给自研 agent harness 起了产品名**。设计原则延续了那篇上下文工程博客的成本逻辑，方向却是收敛而非堆叠：项目起步保持轻量，只在工作需要时才引入专门能力，而简报、网页、视频、自动化都留在同一个互相连接的项目里。官方数据：在一个测试配置下，Cascade 比上一代系统少用 23.2% 的 token、少花 28.2% 的时间、运行成本低 32%。两点提醒：其一，这是官方单一配置的自测数据，发布时无第三方复测；其二，给 harness 迭代用"省 token、省时间、省钱"标价，本身就是"上下文工程即财务工程"这一命题（见上节）的官方确认——对转售模型 token 的公司，harness 优化省的就是毛利。
+
+其余组件都在回答同一个问题——"任务结束后，agent 去哪"：
+
+- **Cloud Computer**：可单独购买的常驻云端环境，给需要 7×24 在线的项目（多人游戏服务器、全天候自动化）一个"自己的地方"——把原来一次性的任务 VM 变成了可续存的资产。
+- **Automations**：触发器从定时任务升级为事件驱动——新邮件、广告数据变动、日历事件、Slack 消息、Notion 更新都能拉起一个任务。Agent 循环的入口从"用户发消息"扩展到"世界状态变化"。
+- **Manus Studio**：桌面端升级为人机共享工作区，新增 Video Editor（Manus 出初剪、人在时间线上改、再交回给它返工）与 Game Dev 两个专业环境——Cascade 的"按需引入专门能力"在产品侧的对应物。
+- **Cue**：独立新应用，每个个人 agent 拥有自己的邮箱、电话号码、钱包和电脑，可以接电话、在你设的预算内付款，多个 agent 还能拉进群聊组队互相派活——把"一个任务一台 VM"推向"一个 agent 一套身份"。
+- **Manus Flex**（次日上线）：用户可自带模型 API key（首批合作方为 OpenRouter、Fireworks、Modal），模型推理费由供应商直收，任务中的其他服务与基础设施仍扣 Manus 积分（[官方博客](https://manus.im/blog/introducing-manus-flex)）。官方表述值得玩味："opening up the Manus harness and agent infrastructure to work with a wider range of inference providers"——**harness 第一次被当作可以单独开放的产品层**：模型你自带，循环、工具、执行环境留在 Manus。
 
 ## Wide Research：并行 100 个"完整的 Manus"
 
@@ -110,7 +126,7 @@ Manus 的商业设计本身就是一篇 harness 经济学教材。它按积分�
 
 然后是这个案例最戏剧性的部分。2025 年 12 月 29 日，上线不到 10 个月、宣称 ARR 破 1 亿美元的 Manus 被 Meta 官宣收购，据报道金额超 20 亿美元——Meta 史上第三大收购。值得停下来想的是：**Meta 买的是什么？** 不是模型（Manus 没有），不是用户关系（订阅盘子对 Meta 微不足道），而是一支把通用 agent harness 做到百万级用户生产环境的团队，以及那套重写过四次的工程 know-how。这笔收购本身就是"harness 是独立资产类别"这一命题迄今为止最贵的一次定价。
 
-但故事没有停在那里。2026 年 1 月，中国方面对该交易启动国家安全审查；4 月 27 日，监管机构决定禁止交易并要求恢复原状——首次公开动用外商投资安全审查机制撤销一笔已交割的跨境 AI 交易。一家"洗澡式出海"的公司（中国团队、中国工程资产起步、迁册新加坡、卖给美国巨头）恰好撞在两国技术管制的交叉火力上。到 2026 年中，据报道 Meta 已在隔离并终止对 Manus 的整合，产品则以新加坡主体的身份继续运营。
+但故事没有停在那里。2026 年 1 月，中国方面对该交易启动国家安全审查；4 月 27 日，监管机构决定禁止交易并要求恢复原状——首次公开动用外商投资安全审查机制撤销一笔已交割的跨境 AI 交易。一家"洗澡式出海"的公司（中国团队、中国工程资产起步、迁册新加坡、卖给美国巨头）恰好撞在两国技术管制的交叉火力上。2026 年 9 月 1 日，Manus 官方宣布恢复独立运营；27 天后发布 2.0——从被否决的交易到架构级重写的新版本，间隔不到五个月，至少说明那套 harness 工程能力没有随交易一起被冻结。
 
 ::: tip 从 Manus 能带走的四条经验
 1. **harness 的迭代速度是战略资产。** 小时级的上下文工程迭代 vs 周级的模型训练迭代，决定了没有自研模型的团队该把筹码押在哪。
@@ -125,7 +141,7 @@ Manus 的商业设计本身就是一篇 harness 经济学教材。它按积分�
 
 Manus 给出的证据是双向的。正面：它确实靠纯 harness 做到了 GAIA 宣称的 SOTA、8 个月 1 亿美元 ARR、以及让 Meta 出价 20 亿美元——在模型厂商眼皮底下。反面：它的护城河时刻被两股力量侵蚀——一是模型厂商把 harness 能力内化（Claude、GPT 各自的 agent 产品直接吃掉通用任务市场）；二是 harness 经验可公开复制（那篇六条经验的博客本身就在加速这件事）。Manus 的答案是把护城河从"技巧"搬到"重资产"：VM 调度底座、百万用户的行为数据、积分定价的运营 know-how——这些比 prompt 技巧难抄得多。
 
-这与本站反复强调的动态视角一致（见[模型 vs Harness](/guide/model-vs-harness)）：harness 与模型共同演化，不存在一劳永逸的设计；Manus 的四次重写、以及从"通用 agent"到"被巨头收编"的终局，都是这个规律的实例。对从业者的启示不是"去做通用 agent"，而是：**harness 能力必须沉淀为不可随博客复制的东西**——基础设施、数据、或垂直领域的交付闭环——否则潮水上涨时，船和柱子都会被淹没。
+这与本站反复强调的动态视角一致（见[模型 vs Harness](/guide/model-vs-harness)）：harness 与模型共同演化，不存在一劳永逸的设计；Manus 的四次重写、从"通用 agent"到"被巨头收编"再到恢复独立的转折，都是这个规律的实例。恢复独立后的第一枪——2.0 的发布清单全是 harness 动作、Flex 把 harness 当独立产品层开放——再次印证了这个团队的自我认知。对从业者的启示不是"去做通用 agent"，而是：**harness 能力必须沉淀为不可随博客复制的东西**——基础设施、数据、或垂直领域的交付闭环——否则潮水上涨时，船和柱子都会被淹没。
 
 ## 延伸阅读
 
@@ -149,3 +165,6 @@ Manus 给出的证据是双向的。正面：它确实靠纯 harness 做到了 G
 - [MMLC Group：China Blocks Meta's Acquisition of AI Firm Manus on National Security Grounds（2026-04-29）](https://mmlcgroup.com/china-mofcom-meta-2026/)
 - [Trivium China：China blocks Meta's Manus acquisition using foreign investment security review（2026-05-18）](https://triviumchina.com/research/china-blocks-metas-manus-acquisition-using-foreign-investment-security-review/)
 - [Codersera：Manus AI 2026 现状——Meta 交易被禁后的产品与整合走向（2026-05-25）](https://codersera.com/blog/manus-ai-2026-status-meta-block-desktop-app/)
+- [Manus 官方博客：Manus Resumes Independent Operations（2026-09-01）](https://manus.im/blog/manus-resumes-independent-operations)——恢复独立运营公告
+- [Manus 官方博客：Introducing Manus 2.0（2026-09-28）](https://manus.im/blog/introducing-manus-2-0)——Cascade harness、23.2%/28.2%/32% 自测数据、Cloud Computer、Automations、Manus Studio、Cue
+- [Manus 官方博客：Introducing Manus Flex（2026-09-29）](https://manus.im/blog/introducing-manus-flex)——自带模型 API key，首批合作方 OpenRouter、Fireworks、Modal

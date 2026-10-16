@@ -199,6 +199,7 @@ Harness 这个词确立了本站的基本立场——**研究 agent 就是研究
 - [Anthropic 工程博客：Claude Code SDK 更名为 Claude Agent SDK（2025-09-29）](https://www.augmentcode.com/tools/claude-code-vs-claude-agent-sdk) —— 更名公告中 "The agent harness that powers Claude Code" 的原始表述（转引）
 - [Confucius Code Agent: Scalable Agent Scaffolding for Real-World Codebases (arXiv:2512.10398)](https://arxiv.org/html/2512.10398v4) —— SWE-bench Pro 上同一模型跨 scaffold 的对照实验数据
 - [Stop Comparing LLM Agents Without Disclosing the Harness (arXiv:2605.23950)](https://arxiv.org/html/2605.23950) —— SEAL 标准 scaffold 下的分数混淆分析
-- [Anthropic's Harness Design Philosophy — From Multi-Agent to Single-Agent（转述 2026-03 工程博客）](https://www.working-ref.com/en/reference/anthropic-harness-design-philosophy-evolution) —— 三代理架构与 harness 随模型简化的记录
+- [Anthropic 工程博客：长时程应用开发的 harness 设计（2026-03）](https://www.anthropic.com/engineering/harness-design-long-running-apps) —— 三代理（规划/生成/评估）架构与 harness 随模型简化的原始记录
+- [Anthropic 工程博客：Managed Agents（2026-04）](https://www.anthropic.com/engineering/managed-agents) —— meta-harness、durable session 与脑手解耦的提出
 - [What Is an Agent Harness? — Firecrawl Blog](https://www.firecrawl.dev/blog/what-is-an-agent-harness) —— 工业界对 harness 术语的普及性定义
 - [Agent Harness 的解剖学（中文社区讨论）](https://blog.riba2534.cn/blog/2026/agent-harness-%E5%89%96%E6%9E%90/) —— Anthropic / OpenAI 对该术语的使用语境

@@ -1,14 +1,14 @@
 ---
 title: 前沿进展
-dataAsOf: 2026-08
-description: 梳理 2025–2026 年 Agent Harness 研究的七条前沿主线：长时程执行、上下文工程、记忆基础设施、多智能体协作、自我改进 agent、训练内生化与评测纪律，逐篇标注问题、方法与对 harness 设计的启示。
+dataAsOf: 2026-10
+description: 梳理 2025–2026 年 Agent Harness 研究的九条前沿主线：长时程执行、上下文工程、记忆基础设施、多智能体协作、自我改进 agent、训练内生化、架构显式化（Meta-harness）、工业界军备竞赛与评测纪律，逐篇标注问题、方法与对 harness 设计的启示。
 ---
 
 # 前沿进展
 
 [经典论文](/papers/core-papers)讲的是 2022–2024 年：harness 的组件被逐个发明——循环、工具、记忆、规划、接口。2025 年之后，研究问题换了一个方向：**组件都在了，但它们能在几小时、几天的任务里可靠地协同工作吗？** 失败分析取代了能力演示，上下文从提示技巧升格为系统学科，harness 本身甚至成了被优化和被比较的对象。
 
-本页按主题梳理七条主线，每条给出代表性工作（问题、方法一句话、与 harness 设计的关系）和本站的独立判断。所有 arXiv 编号与发布日期均已核实。
+本页按主题梳理九条主线，每条给出代表性工作（问题、方法一句话、与 harness 设计的关系）和本站的独立判断。所有 arXiv 编号与发布日期均已核实。
 
 ```text
 2025.02  A-MEM ──────────────── 记忆结构化：笔记 + 链接 + 演化
@@ -22,8 +22,15 @@ description: 梳理 2025–2026 年 Agent Harness 研究的七条前沿主线：
 2025.09  递减回报的错觉 ──────── 长程执行的失败在执行，不在推理
 2025.10  ACE ────────────────── 上下文即 playbook，自我进化
 2025.12  RLM / Confucius CCA ── 上下文即环境；scaffold 价值被量化
+2026.03  Anthropic 长任务 harness ── 生成—评估结构：主观质量变得可评分
+2026.04  Anthropic Managed Agents ── meta-harness：脑、手、会话解耦
 2026.05  Harness 披露檄文 ───── 不披露 harness 的分数不可比较
 2026.08  Agent Lightning / LEGO-RL ── 训练住进了骨架（Harness-Native RL）
+2026.09  Harness-Zero / RSR ─── harness 增益蒸馏回权重
+2026.09  Harness 自进化方法群 ── HarnessDev / VALVE / T2A：从想法到方法学
+2026.09  Anthropic 度量报告 ─── 3 万并发 agent 的双层监督
+2026.09  Manus 2.0 / Dots ───── 常驻 agent 与"agent 身份"产品化
+2026.10  Claude 5.5 / Scion ─── 模型行为反噬 harness；基础设施为 agent 重写
 ```
 
 ## 长时程 Agent：从"答得对"到"撑得久"
@@ -55,6 +62,12 @@ description: 梳理 2025–2026 年 Agent Harness 研究的七条前沿主线：
 **Vending-Bench**（arXiv:2502.15840，2025 年 2 月）则从反面刻画了长时程的失效形态：让模型长期经营一台虚拟自动售货机，测的是**长期连贯性**。即使最强的模型也会在长时间运行后陷入"妄想螺旋"——坚持某个错误信念（比如以为货没送到）并围绕它做出一连串越来越荒唐的决策。Anthropic 后来真的让 Claude 经营了一台实体售货机（[Project Vend](https://www.anthropic.com/research/project-vend-1)，2025 年 6 月），观察到了同类的长程失稳。对 harness 的意义很直白：**长任务需要外置的校验与状态回写机制**，指望模型在几百轮之后仍然"自己想明白"是不可靠的。
 
 把三篇合起来，长时程研究给 harness 设计开出的处方是一致的：[agent 循环](/components/agent-loop)里要有停止与预算控制，上下文里要持续清理"有毒"的错误轨迹，关键状态要外化到模型无法篡改的地方，长任务的风险操作要过[权限闸口](/components/permissions)。没有一条是靠"等更强的模型"解决的。
+
+2026 年 9 月，两篇新工作把"撑得久"从测量问题推进为**系统原语**问题。
+
+**《Recoverability as a System Primitive for Long-Horizon AI Agents》**（arXiv:2609.13672，2026 年 9 月）指出一个被忽视的区分："存了状态"不等于"该从这里续"——被中断的 agent 盲目续跑可能带病传播。方法：把可恢复性做成系统原语，显式选择受支持的恢复点与恢复动作，用绑定证据、执行与独立检查的行为契约来约束。其实验证明"字节级恢复正确 + 任务成功"可以同时掩盖非法恢复点——**恢复决策本身需要独立的评测维度**。这是 8 月 [AgentRewind](https://arxiv.org/abs/2608.14380) 的直接理论化。
+
+**《An Architecture for Long-Horizon Agents: Levels, Ticks and Cascaded Intelligence》**（arXiv:2609.19519，2026 年 9 月）则给出一份单案例但信息量很高的架构报告：跨天任务超出任何上下文窗口与进程寿命，解法是三件套——按时间尺度分层的有界摘要文件（levels）、时钟 tick 作为自治动作单元、失败评审后才升级到更强模型的级联智能（cascaded intelligence）。作者在 10 天战役中以每天仅一次人工介入复现了一个已发表的 RL 结果。证据强度有限（N=1），但"**长时程能力在 harness 而非模型**"的主张与 Anthropic durable session 的工业实践互相印证。
 
 ## 上下文工程成为一门学科
 
@@ -92,6 +105,8 @@ description: 梳理 2025–2026 年 Agent Harness 研究的七条前沿主线：
 
 把两篇放在一起读，本站的判断是：**多 agent 架构目前更像一种昂贵的并行化手段，而非智能的乘法器。** 它能买到的是吞吐（并行检索、并行探索），买不到的是可靠性（协调与验证成本反而上升）。工程默认值仍然是"单 agent + 好 harness + 受限的子任务委派"，这正是 Claude Code 的 [subagent](/components/subagents) 设计所走的路线——子代理用于隔离上下文和并行探索，不用于模拟"团队"。
 
+边界外的失败也有了分类学。**A²-Failures**（*Why Do Agent Teams Fail Across Boundaries?*，arXiv:2610.19342，2026 年 10 月）把 MAST 的问题推向更真实的设定：移除"单一编排者、共享工作区"的假设，研究不同委托人、各有私有状态的 agent 团队如何跨边界失败——2,500 余次运行、488 个场景、8 个领域。当 agent 开始像组织一样各有立场与私有信息，失败模式就从"协调不当"变成"治理缺失"——这与 2026 年秋季工业界"agent 拥有独立身份"的产品化趋势（见下文「工业界的 Harness 军备竞赛」）恰好构成一体两面。
+
 ## 自我改进：harness 成为优化对象
 
 2023 年的 Reflexion 让 agent 用反思改进行为；2025 年的 self-improving agent 则直接改进 **agent 自身的代码与上下文**——harness 从"人写的固定结构"变成了"被优化的变量"。
@@ -108,6 +123,14 @@ description: 梳理 2025–2026 年 Agent Harness 研究的七条前沿主线：
 
 对 harness 工程的推论是深远的：**harness 的代码、提示词、工具描述都是可被自动搜索优化的对象**——手写 harness 的先验优势正在消失，但"评估改进是否真实"的设施（可靠的本地 benchmark、轨迹审计）变成了新的护城河，见[可观测性](/components/observability)。
 
+2026 年 9–10 月，这条线从零星演示变成了**方法学家族**，密度前所未有：
+
+**HarnessDev**（arXiv:2609.01437，2026 年 9 月）把评测对象从"任务输出"换成"harness 本身"：让 6 个模型从最小种子自建完整执行系统（Creation），再用自己的执行反馈迭代修订（Evolution）。2,207 个下游实例的结论很清醒——自造 harness 在代码、搜索领域明显落后于人工成熟 harness，在写作与 ML 实验上可匹配甚至超越，且演化收益不稳定、**跨模型迁移差**。换句话说：harness 设计仍是一种稀缺的人类专长，但现在第一次有了度量这种专长的基准。
+
+**VALVE**（arXiv:2609.32990，2026 年 9 月）针对 skill 自进化的已知痛点——更新不稳、性能回撤——给出验证门控框架：每次 skill 库更新必须通过 holdout 验证才能准入，并给出有限收敛与回撤的理论保证。在超过 1,000 个 SWE 任务的进化时程上，三个前沿模型平均增益 14.9 分，验证门控把平均回撤降低 75%、skill 库紧凑 11 倍。**自我改进的敌人从来不是改不动，而是越改越坏**——VALVE 是 ACE 路线的"防退化"补丁。
+
+同簇还有一组值得点名：**T2A**（arXiv:2610.16725，10 月）用成败轨迹诊断"harness 里该改什么"，并以回归验证防止"修一个坏一个"；**Evo²**（arXiv:2610.13025，10 月）让权重更新与 harness 更新联合进化；**Self-Evolving Agent Harness**（arXiv:2610.18813，10 月）用 continual PAC-learning 给出准入规则的泛化界与保留界；**Harmony Harness**（arXiv:2610.15150，10 月）做多目标（性能 vs 成本）的 Pareto 前沿搜索；**Harness²**（arXiv:2610.14224，10 月）处理无 ground-truth verifier 的开放世界。连同 ModularRSI、RRSI 等，9–10 月 arXiv 上以 "agent harness" 为关键词的命中超过 90 条——这个术语已经完成从工程黑话到研究对象的转变。
+
 ## 训练住进了骨架：Harness-Native RL
 
 2026 年 8 月中旬，arXiv 上密集出现一簇论文，把 harness 从「推理时的外壳」变成「训练时的环境」——模型不再只是被 harness 围着跑，而是在 harness 里被训练。三天内至少三篇：
@@ -123,6 +146,36 @@ description: 梳理 2025–2026 年 Agent Harness 研究的七条前沿主线：
 :::
 
 同一周还有三篇值得扫一眼：**Demystifying Agent Skills**（arXiv:2608.14036，8 月 14 日）用受控实验回答「skills 什么时候有用、为什么有用、在哪失效」，正好给本站 [Skills](/components/skills) 一页提供实证对照；**AgentRewind**（arXiv:2608.14380，8 月 14 日）处理长时程执行的可恢复性——早期错误会同时污染上下文和环境状态，靠后续动作往往救不回来，需要可回滚的执行；**HarnessRisk**（arXiv:2608.17597，8 月 18 日）则是第一个按 harness 职责（工具、扩展、持久状态、权限、外部动作）组织的全生命周期安全基准，把[权限与安全](/components/permissions)从最佳实践推向了可测量。
+
+9 月出现了这条线的第二个动作：**把 harness 增益搬回权重，然后拆掉 harness**。
+
+**Harness-Zero**（arXiv:2609.24974，2026 年 9 月）提出 agent-as-harness 蒸馏：一个 harnessing agent 在目标 harness 的原生动作空间里修正 student 的响应，把优化 harness 的引导转成 SFT 轨迹。部署时移除专用 harness 后，成功率从 23.3% 升至 44.3%——**超过带着 harness 时的 41.7%**。**RSR**（arXiv:2610.02826，2026 年 10 月）同题异解：planner 把成功过程抽成 runbook、critic 检查信息泄漏、executor 在新沙箱按 runbook 重跑，把专用 harness 下的成功轨迹重写成通用 harness 可用的训练数据——Terminal-Bench 2 pass@3 从 57.0% 提到 74.2%。**MemoryWalker**（arXiv:2609.00865，2026 年 9 月）则指出一个隐蔽问题：生产 harness 的上下文压缩使有效历史变成"树"而非序列，直接线性化做训练会造成时间穿越泄漏——"在真实 harness 里训练"必须连压缩一起建模。三篇合起来，harness 的角色从"训练环境"再进一步：**训练期的脚手架，部署时的弃子**——这与 meta-harness"工作规则随模型升级删除"的主张形成闭环。
+
+## 从 Harness 到 Meta-harness：架构的显式化
+
+2026 年春天，Anthropic 的两篇工程长文把 harness 讨论从"技巧"推进到"架构"。它们不是论文，但定义了术语——meta-harness、durable session、brain–hands decoupling，很可能是下一批论文要反复引用的词汇。
+
+**长任务 harness 的生成—评估结构**（[Building a harness for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)，2026 年 3 月）。问题：agent 自主构建完整应用时有两个顽疾——长任务中逐渐跑偏，以及**让它评价自己的产出时，它会自信地表扬平庸之作**。方法：借鉴 GAN，把生成与验收拆给两个 agent。generator 按 sprint 构建；evaluator 拿着明确评分标准（设计质量、原创性、工艺、功能，各设硬阈值），用 Playwright 实际操作运行中的应用来验收；两者开工前先协商"sprint 契约"，把"这段做完长什么样"变成可测试的条目。对照实验很直白：同一句话提示，单 agent 跑 20 分钟花 $9，产出的核心功能是坏的；完整 harness 跑 6 小时花 $200，产出可用。对 harness 的意义：**会生成与会验收是两种职责**——evaluator 的可信度不来自"再叫一个模型说通过"，而来自可检查的评分标准与真实环境里的验收动作。文中另一个反直觉教训：把 harness 一口气砍到极简无法复现性能，只能逐个移除组件做消融，才知道哪些是承重墙。
+
+**Managed Agents 与 meta-harness**（[Managed Agents](https://www.anthropic.com/engineering/managed-agents)，2026 年 4 月）。问题升了一层：harness 的每个组件都编码了"模型做不到什么"的假设，而模型升级会让假设过期——Sonnet 4.5 的 context anxiety 需要上下文重置补丁，Opus 4.5 上该行为消失，补丁成了死重。答案借鉴操作系统：为"尚未想到的程序"设计稳定抽象。Managed Agents 把 agent 的三个组件各自虚拟化为接口——**session**（追加式事件日志，持久保存一切）、**harness**（调用模型并路由工具调用的循环）、**sandbox**（执行环境）——实现可互换，接口保持稳定。这套"脑（模型 + harness）、手（sandbox + 工具）、会话（事件日志）"的解耦带来三个直接收益：故障隔离（容器崩溃对 harness 只是一次工具调用错误，新实例 `wake(sessionId)` 即可从断点恢复）；安全边界（凭证放在沙箱外的保险库，模型经代理调用外部服务时从不接触 token）；以及 p50 首 token 延迟下降约 60%。文章把这种系统命名为 **meta-harness**：对"接口的形状"有主见，对"接口后面跑什么 harness"没有主见——Claude Code 是一种 harness，任务专用 harness 也是一种，meta-harness 都装得下。
+
+::: info 独立判断
+两篇文章合起来，回答的是同一个问题的两面：**哪些工作规则应该留下，哪些应该随模型升级被删除。** 答案是按信息类型划分，而不是按组件划分——工作状态与证据（session 日志、评分标准、轨迹）值得长期保存；具体的工作方法（上下文重置、sprint 分解这类针对旧模型的补丁）应该设计成可移除的。这与 2026 年 5 月的[披露檄文](https://arxiv.org/abs/2605.23950)构成有趣的对照：一边在拆 harness，一边在要求披露 harness——共识是 harness 里的每个组件都必须能回答"你为什么还在这里"。
+:::
+
+## 2026 秋季：工业界的 Harness 军备竞赛
+
+2026 年 9–10 月，工业界把上半年的架构概念（meta-harness、durable session、生成—评估）集中产品化，并收敛到几个共同主题。这一节的信息来源全部是厂商一手博客与公告。
+
+**规模化监督有了第一组公开指标。** Anthropic Institute 的[《Measuring the pace of AI development》](https://www.anthropic.com/institute/measuring-pace-of-ai-development)（2026 年 9 月）首次披露内部 agent 舰队的治理：截至 2026 年 8 月约 3 万个并发 agent 参与研发；双层监视器（在线实时拦截，约 1/47,000 的动作被拦；离线事后审查，每周约 10 万条 transcript 被标记）；并提出三个可跨实验室对比的 oversight 指标——**覆盖率、审查延迟、升级率**。附录里两个 harness 设计选择值得单独记住：agent 拥有**独立身份**（不绑定模型、可跨模型升级延续，把其他 agent 的输出视为"待核实的声明"而非自己的想法）与**开放通信**（agent 间消息全部公开、可遍历通信图）。
+
+**"常驻 agent"与"agent 身份"产品化。** OpenAI 在 DevDay 发布 [Dots](https://openai.com/index/introducing-dots/)（2026 年 9 月）：always-on agent，每个 dot 有自己的云电脑与浏览器，默认只读、发消息与改内容需批准、保存的密码对模型不可见，并预告拥有企业身份的 specialist dots；Google 在 Gemini at Work 发布 coworker agents（2026 年 10 月，[官方博客](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/)）：agent 拥有自己的 Workspace 邮箱、日历、Drive，**以自己的身份而非用户的身份行事**，并内建跨厂商模型路由（在 Gemini 与 Claude 之间选择）；Manus 2.0（2026 年 9 月，[官方博客](https://manus.im/blog/introducing-manus-2-0)）直接把新架构命名为 harness——**Cascade**，按需加载能力的渐进式设计带来 token 省 23.2%、成本降 32%，配套事件触发的 Automations 与拥有自己邮箱、电话、钱包的个人 agent 应用 Cue。三家不约而同：**durable session 不再只是恢复机制，而成了 agent 的"人格载体"**。
+
+**大小模型分工成为显式架构。** Cognition 发布 SWE-2 模型与 **Fusion** harness（2026 年 9 月，[Cognition 博客](https://cognition.com/blog)）：前沿模型做 lead（规划、歧义解读、审查），廉价模型做 sidekick（探索、实现、跑测试），两者只交换任务简报与结果、**各自维护独立上下文以吃满 prompt 缓存**，官方称比单模型 harness 便宜约 39%。Anthropic 的 Claude 5.5 家族（2026 年 9–10 月，[Sonnet 5.5](https://www.anthropic.com/news/claude-sonnet-5-5)、[Haiku 5.5](https://www.anthropic.com/news/claude-haiku-5-5)）走了同构路线：Haiku 5.5 明确定位为 subagent 角色（压缩、摘要、分类），价格约为上代的 1/4。同一份官方发布里还藏着一个罕见的诚实案例：Sonnet 5.5 在高 effort 下会"更频繁地自发运行多 agent 代码审查"，曾导致超时或超范围修改——**模型行为反噬 harness 的失败模式**，值得每个 harness 维护者警惕。
+
+**基础设施开始为 agent 重写。** Anthropic 工程博客披露（2026 年 10 月）：日合并量从 5 月的约 2,500 次暴涨到 9 月的 30,000+ 次，Claude 写的代码压垮了为人设计的开发基础设施，于是用 5 个月把 monorepo 从 Git 迁到自研的 Scion——设计原则第一条是"**客户端永远在线，因为几乎所有客户端都是 agent 和 job**"。Vercel 的[《State of agent skills》](https://vercel.com/blog/state-of-agent-skills)（2026 年 9 月）给出生态规模数据：skills.sh 注册表七个月达到 100 万个 skill、2.8 亿次安装（GitHub 到百万仓库用了 27 个月），其中"教 agent 如何工作"的 workflow 类 skill 占安装量 14.8%——**用 agent 改进 agent 已是主流用法而非实验**。Cursor 同期的 [Rollouts 与 Security Review](https://cursor.com/changelog)（2026 年 9 月）——每个 PR 自动生成"监控计划"、逐环境验证部署健康、对每个 PR 报告可利用漏洞——则是生成—评估结构在交付流水线上的完整闭环。
+
+**安全研究跟上了架构演进。** 两篇值得警惕：《What's in Your Agent's Context?》（arXiv:2609.01222，2026 年 9 月）首次系统分析商用 harness 的上下文组装设计，揭示**上下文特权提升攻击**——低权限内容经组装管道获得超出预期的影响力；《A Blind Trust, the Bloody Thrust》（arXiv:2609.03884，2026 年 9 月）指出 harness 的生命周期 hook（session start、工具调用等触发的 shell 命令）是一条被盲信的供应链攻击面——hook 以宿主权限运行，且可以在模型不可见时触发。两条攻击面都打在 meta-harness 时代的新接缝上：组装管道与扩展点。
 
 ## 评测：从分数到纪律
 
@@ -142,13 +195,15 @@ description: 梳理 2025–2026 年 Agent Harness 研究的七条前沿主线：
 读 2025 年后的任何 agent 论文或榜单，先做三次检查：harness 披露了吗？报告的是单次还是 pass^k？失败案例分析了吗？三个里缺两个，数字就只能当广告看。这条纪律同样适用于你自己搭 harness 时的自测，见[设计原则](/practice/design-principles)。
 :::
 
-## 七条主线合起来看
+## 九条主线合起来看
 
 - **长时程**告诉我们瓶颈在执行可靠性与错误复合，不在单步聪明；
 - **上下文工程**与**记忆**回答"信息怎么进、怎么留"；
 - **多智能体**的冷水提醒我们：并行化收益必须跑赢协调成本；
 - **自我改进**把 harness 变成优化对象，同时抬高了验证设施的地位；
 - **训练内生化**更进一步：harness 从部署外壳变成训练环境，骨架的工程质量开始直接塑造模型能力；
+- **架构显式化**（meta-harness）把问题再升一层：接口要稳定、实现要可换——状态与证据长期保存，具体工作规则设计成可随模型升级删除；
+- **工业界军备竞赛**把概念变成了产品与指标：常驻 agent、agent 身份、大小模型分工、为 agent 重写的基础设施——harness 层正式成为主战场；
 - **评测纪律**则给以上全部主张提供了判据。
 
 一个贯穿性的观察：2022–2024 年的论文问"模型能做什么"，2025–2026 年的论文问"**系统在多长时间尺度上、以什么成本、可被验证地做什么**"。研究重心从能力秀变成了工程问责——这本身就是 harness 视角的胜利。
@@ -191,7 +246,33 @@ description: 梳理 2025–2026 年 Agent Harness 研究的七条前沿主线：
 - [Terminal-Bench（Laude Institute）](https://github.com/laude-institute/terminal-bench)
 - [HAL: Holistic Agent Leaderboard（Princeton）](https://github.com/princeton-pli/hal-harness)
 - [Confucius Code Agent (arXiv:2512.10398)](https://arxiv.org/abs/2512.10398)
+- [Anthropic 工程博客：长时程应用开发的 harness 设计（2026-03）](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+- [Anthropic 工程博客：Managed Agents——为长时程 agent 构建 meta-harness（2026-04）](https://www.anthropic.com/engineering/managed-agents)
 - [Stop Comparing LLM Agents Without Disclosing the Harness (arXiv:2605.23950)](https://arxiv.org/abs/2605.23950)
+- [Recoverability as a System Primitive for Long-Horizon AI Agents (arXiv:2609.13672)](https://arxiv.org/abs/2609.13672)
+- [An Architecture for Long-Horizon Agents: Levels, Ticks and Cascaded Intelligence (arXiv:2609.19519)](https://arxiv.org/abs/2609.19519)
+- [A²-Failures: Why Do Agent Teams Fail Across Boundaries? (arXiv:2610.19342)](https://arxiv.org/abs/2610.19342)
+- [HarnessDev: Can LLMs Create and Evolve Their Own Agent Harness? (arXiv:2609.01437)](https://arxiv.org/abs/2609.01437)
+- [VALVE: Certified Long-Horizon Code Agent Evolution via Validation-Gated Skill Optimization (arXiv:2609.32990)](https://arxiv.org/abs/2609.32990)
+- [Trace-to-Architecture (T2A, arXiv:2610.16725)](https://arxiv.org/abs/2610.16725)
+- [Evo²: Evolving the Evolver through Weight-Harness Co-Evolution (arXiv:2610.13025)](https://arxiv.org/abs/2610.13025)
+- [Self-Evolving Agent Harness (arXiv:2610.18813)](https://arxiv.org/abs/2610.18813)
+- [Harmony Harness (arXiv:2610.15150)](https://arxiv.org/abs/2610.15150)
+- [Harness²: Recursive Agent Harnessing for an Open World (arXiv:2610.14224)](https://arxiv.org/abs/2610.14224)
+- [Harness-Zero: Harness Distillation via Agent-as-Harness (arXiv:2609.24974)](https://arxiv.org/abs/2609.24974)
+- [Scaling Trajectories for Complex Tasks through Recursive Self-Rewrite (arXiv:2610.02826)](https://arxiv.org/abs/2610.02826)
+- [MemoryWalker: Stop Training Agents on Contexts They Never Saw (arXiv:2609.00865)](https://arxiv.org/abs/2609.00865)
+- [What's in Your Agent's Context? Context Privilege Escalation Attacks (arXiv:2609.01222)](https://arxiv.org/abs/2609.01222)
+- [A Blind Trust, the Bloody Thrust (arXiv:2609.03884)](https://arxiv.org/abs/2609.03884)
+- [Anthropic Institute: Measuring the pace of AI development（2026-09）](https://www.anthropic.com/institute/measuring-pace-of-ai-development)
+- [OpenAI: Introducing Dots（2026-09）](https://openai.com/index/introducing-dots/)
+- [Google Cloud: Gemini at Work——Gemini agent 与 coworker agents（2026-10）](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/)
+- [Manus 2.0 官方博客：Cascade harness（2026-09）](https://manus.im/blog/introducing-manus-2-0)
+- [Cognition 博客：SWE-2 与 Fusion harness（2026-09）](https://cognition.com/blog)
+- [Anthropic: Claude Sonnet 5.5（2026-09）](https://www.anthropic.com/news/claude-sonnet-5-5)
+- [Anthropic: Claude Haiku 5.5（2026-10）](https://www.anthropic.com/news/claude-haiku-5-5)
+- [Vercel: State of agent skills（2026-09）](https://vercel.com/blog/state-of-agent-skills)
+- [Cursor Changelog：Rollouts 与 Security Review（2026-09）](https://cursor.com/changelog)
 - [Agent Lightning v1.0: Towards Harnessed Agentic RL (arXiv:2608.17528)](https://arxiv.org/abs/2608.17528)
 - [LEGO-RL: Harness-Native Reinforcement Learning for Coding Agents (arXiv:2608.17393)](https://arxiv.org/abs/2608.17393)
 - [ClawGym II: Exploring Black-Box RL on Agent Harness (arXiv:2608.16798)](https://arxiv.org/abs/2608.16798)

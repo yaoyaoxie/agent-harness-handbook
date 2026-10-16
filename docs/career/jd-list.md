@@ -1,8 +1,8 @@
 ---
 recommended: true
 title: JD 清单：国内外大厂在招岗位
-dataAsOf: 2026-08
-description: 2026 年 8 月国内外 22 家公司 44 个 Agent/LLM 工程在招岗位完整清单：官方全文、官方标题级、聚合站快照三级来源标注，附总览速查表与失效免责说明。
+dataAsOf: 2026-10
+description: 国内外 22 家公司 44 个 Agent/LLM 工程在招岗位完整清单（2026 年 8 月调研、10 月定向复检）：官方全文、官方标题级、聚合站快照三级来源标注，附总览速查表与失效免责说明。
 ---
 
 # JD 清单：国内外大厂在招岗位
@@ -380,11 +380,31 @@ JD 数据的可信度取决于来源，本清单严格分三级，**引用时先
 不要海投清单——按三层光谱先选层：想做模型侧补 RL/后训练，想做 Harness 层吃透本手册组件篇，想做交付层练客户沟通 + 全栈。层选错了，JD 里的每个关键词都会变成面试里的坑。能力项的体系化整理见 [知识图谱](/career/knowledge-map)，对照自身经历的诊断见 [简历分析](/career/resume-analysis)。
 :::
 
+## 2026-10 增量巡检：确认在招与新出现的 Harness 岗位
+
+2026-10-15 对关键官方渠道做了一次定向复检（**抽查而非全面重抓**——8 月清单中的 44 个岗位未逐一核实存活状态，请以各公司 careers 页当前状态为准）。复检确认：harness 类岗位在 9 月继续扩编，且出现了两个 8 月没有的新物种。
+
+**官方渠道确认在招（含 9 月新增）：**
+
+| 公司 | 岗位 | 地点 | 核实来源 |
+| --- | --- | --- | --- |
+| 腾讯 | WorkBuddy-Agent Harness 研发工程师（CSIG） | 深圳 | [官网搜索 "agent"](https://careers.tencent.com/search.html?keyword=agent)（页面显示 2026-09-21 更新） |
+| 腾讯 | WorkBuddy-Agent Harness 算法工程师（CSIG） | 深圳 | 同上 |
+| 腾讯 | WeTalk-大模型应用研发工程师-（Agent Harness）（WXG） | 北京 | 同上（页面显示 2026-09-28 更新） |
+| 阿里巴巴 | AI Agent 应用研发&系统架构（阿里星/A Star 校招，职责含"主导设计高并发、可扩展的 Agent Harness 框架"） | 未标注 | [JD](https://campus-talent.alibaba.com/campus/position/199907740112) |
+| DeepSeek | Agent Harness 团队；另新增 Agent 弹性计算研发工程师 | 北京/杭州 | [官方人才页](https://talent.deepseek.com/)（2026-09-28 快照） |
+| Cursor (Anysphere) | Software Engineer, Agent Harness | SF / NY | [官方 careers](https://cursor.com/careers)（10 月初仍列出） |
+
+**新物种 ⚠️（聚合站镜像，官方站为 JS 应用未直接抓取）：** NVIDIA — Software Engineer, Coding Agent Harness Engineering（New College Grad 2026，Santa Clara）。这是 "Agent Harness" 岗位名第一次出现在芯片厂：JD 要求 "proven track record in building coding agent harnesses" 与 evaluation frameworks 经验，职责是面向推理负载做 harness 层的软硬件协同设计。岗位名从软件公司扩散到硬件厂，是 harness 成为通用工程品类的强信号。
+
+**行业背景（9–10 月，与招聘需求直接相关）：** Cognition 年化收入 9 月 25 日突破 $10 亿、同月以约 $480 亿估值完成新融资；Manus 2.0（9-28）围绕自研 harness "Cascade" 整体重构并推出常驻个人 agent 产品 Cue；OpenAI DevDay（9-29）发布常驻 agent "Dots"；DeepSeek 于 8 月 13 日将内部 harness 开源为 [dsh](https://github.com/deepseek-ai/deepseek-harness)（MIT，"Agent = Model + Harness"）。需求侧的推动力有增无减。
+
 ## 数据说明与免责
 
 - **检索日期：2026 年 8 月**（国内 2026-08-11，国外 2026-08-11 至 08-12）。调研原始记录存于本仓库 `.scratch/jd-research/`（`intl.md` / `cn.md`）。
 - **岗位会下架。** 招聘市场是流动快照：本文写成时 Anthropic 另一知名岗位 "Forward Deployed Engineer, Applied AI"（greenhouse jobs/4985877008）页面已疑似下架未收录。**所有链接以各公司官方 careers 页当前状态为准**，失效请到官方招聘站按岗位名搜索。
 - **2026-08-20 复检**：对全部 43 条外链做了可用性巡检，5 个岗位已关闭（OpenAI FDE 纽约、OpenAI Applied AI 研究工程师、Microsoft 医疗 FDE、Amazon Agentic WorkSpaces、Notion FDE 日本——后者为聚合站快照 404），正文中已逐一标注「已下线」；其余链接仍可访问。岗位关闭不影响 JD 内容的参考价值——技能画像是慢变量。
+- **2026-10-15 定向复检**：抽查腾讯、阿里校招、DeepSeek、Cursor 等关键官方渠道（结果见上文增量巡检一节），确认 harness 类岗位 9 月继续扩编；8 月清单未逐一重抓，个别岗位可能已下架，请以官方站为准。
 - 国内岗位薪资普遍未披露；标注 ⚠️ 的快照条目（含蚂蚁、MiniMax 的薪资数字）未经官方确认，请勿作为谈薪依据。
 - 聚合站快照可能滞后于官方更新；若官方页与快照冲突，以官方页为准。
 
