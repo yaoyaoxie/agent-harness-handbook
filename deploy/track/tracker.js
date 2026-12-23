@@ -1,5 +1,5 @@
 /*!
- * tracker.js v2 — 轻量自托管访问统计（无 Cookie、无指纹）
+ * tracker.js v3 — 轻量自托管访问统计（无 Cookie、无指纹）
  *
  * 接入方式（一行代码）：
  *   <script defer src="https://harness.zhigouread.com/t/tracker.js" data-site="你的项目名"></script>
@@ -7,10 +7,13 @@
  * v2 新增（对接入方透明，无需改代码）：
  *   - 停留时长：页面隐藏/关闭时上报本次停留秒数
  *   - 滚动深度：记录本次访问最深滚动到页面的百分之几
+ * v3 新增：
+ *   - UTM source / medium / campaign / content 统一随事件上报
+ *   - data-event 点击事件与 window.AgentStats.track() 自定义事件
  *
  * 原理：向采集端点发 GET 图片请求，参数携带页面/来源/停留/深度。
  *       GET 图片不受 CORS 限制，支持任意第三方域名页面。
- * 隐私：不写 Cookie、不读 localStorage、不做设备指纹。
+ * 隐私：不写 Cookie、不读 localStorage、不做设备指纹；只上报页面、来源、UTM 和显式事件。
  */
 (function () {
   'use strict';
@@ -36,12 +39,25 @@
   var maxDepth = 0;       // 本次最深滚动百分比
   var leaveSent = false;  // leave 事件只发一次
 
+  function queryParam(name) {
+    var params = new URLSearchParams(w.location.search);
+    return params.get(name) || '';
+  }
+
+  function safeEventName(name) {
+    return String(name || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 64);
+  }
+
   function baseQuery() {
     return 's=' + encodeURIComponent(site) +
            '&p=' + encodeURIComponent(w.location.pathname + w.location.search) +
            '&r=' + encodeURIComponent(d.referrer || '') +
            '&w=' + (w.screen && screen.width || 0) +
-           '&l=' + encodeURIComponent(n.language || '');
+           '&l=' + encodeURIComponent(n.language || '') +
+           '&us=' + encodeURIComponent(queryParam('utm_source')) +
+           '&um=' + encodeURIComponent(queryParam('utm_medium')) +
+           '&uc=' + encodeURIComponent(queryParam('utm_campaign')) +
+           '&ut=' + encodeURIComponent(queryParam('utm_content'));
   }
 
   function fire(q) {
@@ -80,6 +96,22 @@
     if (t > 7200) t = 7200;   // 截断异常值（后台挂太久）
     fire(baseQuery() + '&e=leave&t=' + t + '&d=' + maxDepth);
   }
+
+  function track(name, value) {
+    var eventName = safeEventName(name);
+    if (!eventName) return;
+    fire(baseQuery() + '&e=event&n=' + encodeURIComponent(eventName) +
+         '&v=' + encodeURIComponent(String(value || '').slice(0, 120)));
+  }
+
+  w.AgentStats = w.AgentStats || {};
+  w.AgentStats.track = track;
+
+  d.addEventListener('click', function (event) {
+    var target = event.target && event.target.closest ? event.target.closest('[data-event]') : null;
+    if (!target) return;
+    track(target.getAttribute('data-event'), target.getAttribute('data-event-value') || '');
+  });
 
   // 滚动深度（被动监听，节流）
   var ticking = false;

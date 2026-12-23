@@ -1,4 +1,4 @@
-﻿# Update-Stats.ps1 v4 — 解析 Nginx access.log，生成网站访问统计看板
+# Update-Stats.ps1 v5 — 解析 Nginx access.log，生成网站访问统计看板
 # v4 新增：会话分析（人均页数/跳出率/入口页面）、新访客 vs 回访客、近 7 日环比、设备与微信分布
 # 每 5 分钟由计划任务调用，也可手动执行：powershell -ExecutionPolicy Bypass -File C:\stats\Update-Stats.ps1
 
@@ -36,7 +36,8 @@ function GeoLabel($country, $region, $city) {
 }
 
 $pattern = '^(\S+) \S+ \S+ \[([^\]]+)\] "(\S+) (\S+) [^"]*" (\d{3}) (\S+) "([^"]*)" "([^"]*)"'
-$botRe = '(?i)bot|spider|crawler|slurp|curl|wget|python|go-http-client|okhttp|headless|scanner|checker|ctwatch|recordedfuture|symbian|nokia|scrapy|httpclient|axios|node-fetch|java/|libwww|win-acme'
+$botRe = '(?i)bot|spider|crawler|slurp|curl|wget|python|go-http-client|okhttp|headless|scanner|checker|ctwatch|recordedfuture|symbian|nokia|scrapy|httpclient|axios|node-fetch|java/|libwww|win-acme|googleother|heritrix|cyberconvoy|infrawatch|censys|fingerprint|zgrab|internet-measurement|iphone os 13_2|chrome/([3-9][0-9]|1[01][0-9]|12[0-9])\.|^mozilla/5\.0$|^-$'
+$noisePathRe = '(?i)^/(?:\.env|\.git(?:/|$)|wp-admin(?:/|$)|wp-login\.php$|phpmyadmin(?:/|$)|actuator(?:/|$)|server-status$|config(?:/|$)|backup(?:/|$))'
 $selfIPs = @{ '127.0.0.1' = $true; '43.156.82.156' = $true }
 
 $daily    = @{}
@@ -88,6 +89,13 @@ Get-Content $logPath | ForEach-Object {
                   ($uri -notlike '/assets/*')
         if (-not $isPage) { return }
 
+        $pagePath = ($uri -split '\?')[0]
+        if ($pagePath -match $noisePathRe) {
+            $daily[$day].Noise++
+            $noiseReq++
+            return
+        }
+
         if ($ua -match $botRe) {
             $daily[$day].Noise++
             $noiseReq++
@@ -103,7 +111,7 @@ Get-Content $logPath | ForEach-Object {
         $ipPV[$ip]++
         if (-not $firstSeen.ContainsKey($ip)) { $firstSeen[$ip] = $dayK }
 
-        $path = ($uri -split '\?')[0]
+        $path = $pagePath
         if (-not $topPages.ContainsKey($path)) { $topPages[$path] = 0 }
         $topPages[$path]++
 
@@ -176,25 +184,24 @@ function Get-Geo($ip) { if ($geo.ContainsKey($ip)) { return $geo[$ip] }; return 
 $totalSessions = 0
 $bounceSessions = 0
 $landingPages = @{}
-$byIp = $events | Group-Object IP
-foreach ($g in $byIp) {
-    $sorted = $g.Group | Sort-Object DT
-    $sessionPages = 0
-    $lastDT = $null
-    foreach ($e in $sorted) {
-        if ($null -eq $lastDT -or ($e.DT - $lastDT).TotalMinutes -gt 30) {
-            # 新会话开启：先结算上一个会话
-            if ($sessionPages -gt 0 -and $sessionPages -eq 1) { $bounceSessions++ }
-            $totalSessions++
-            $sessionPages = 0
-            if (-not $landingPages.ContainsKey($e.Path)) { $landingPages[$e.Path] = 0 }
-            $landingPages[$e.Path]++
-        }
-        $sessionPages++
-        $lastDT = $e.DT
+$sessionPages = 0
+$lastIP = $null
+$lastDT = $null
+foreach ($e in @($events | Sort-Object IP, DT)) {
+    $newSession = ($null -eq $lastIP -or $e.IP -ne $lastIP -or $null -eq $lastDT -or ($e.DT - $lastDT).TotalMinutes -gt 30)
+    if ($newSession) {
+        if ($sessionPages -eq 1) { $bounceSessions++ }
+        $totalSessions++
+        $sessionPages = 0
+        if (-not $landingPages.ContainsKey($e.Path)) { $landingPages[$e.Path] = 0 }
+        $landingPages[$e.Path]++
     }
-    if ($sessionPages -eq 1) { $bounceSessions++ }
+    $sessionPages++
+    $lastIP = $e.IP
+    $lastDT = $e.DT
 }
+if ($sessionPages -eq 1) { $bounceSessions++ }
+if ($totalSessions -gt $events.Count) { $totalSessions = $events.Count }
 $pagesPerSession = 0
 $bounceRate = 0
 if ($totalSessions -gt 0) {
@@ -320,14 +327,12 @@ foreach ($kv in ($referers.GetEnumerator() | Sort-Object Value -Descending | Sel
     $refRows.Add(("<tr><td class='num'>{0}</td><td class='path'>{1}</td><td class='num'>{2}</td></tr>" -f $i, [System.Web.HttpUtility]::HtmlEncode($kv.Key), $kv.Value))
 }
 
-# 最近访问
+# 最近访问：公开看板不展示 IP/UA
 $recentRows = New-Object System.Collections.Generic.List[string]
 $tail = $recent | Select-Object -Last 20
 $tail = $tail[($tail.Count - 1)..0]
 foreach ($v in $tail) {
-    $uaShort = $v.UA
-    if ($uaShort.Length -gt 40) { $uaShort = $uaShort.Substring(0, 40) + '…' }
-    $recentRows.Add(("<tr><td class='muted'>{0}</td><td class='path'>{1}</td><td>{2}</td><td class='path'>{3}</td><td class='muted ua'>{4}</td></tr>" -f $v.Time, $v.IP, [System.Web.HttpUtility]::HtmlEncode((Get-Geo $v.IP)), [System.Web.HttpUtility]::HtmlEncode($v.URI), [System.Web.HttpUtility]::HtmlEncode($uaShort)))
+    $recentRows.Add(("<tr><td class='muted'>{0}</td><td>{1}</td><td class='path'>{2}</td></tr>" -f $v.Time, [System.Web.HttpUtility]::HtmlEncode((Get-Geo $v.IP)), [System.Web.HttpUtility]::HtmlEncode($v.URI)))
 }
 
 $generatedAt = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
@@ -339,6 +344,9 @@ $html = @"
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>访问统计 · Agent Harness 手册</title>
+<script src="/stats/assets/stats-boot.js?v=20261223-2"></script>
+<link rel="stylesheet" data-stats-style href="/stats/assets/stats-dashboard.css?v=20261223-2">
+<script type="module" src="/stats/assets/stats-dashboard.js?v=20261223-2"></script>
 <style>
   body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #f6f7f9; color: #2c3e50; }
   .wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
@@ -366,11 +374,30 @@ $html = @"
   .hbar { width: 70%; background: #4a7ddb; border-radius: 3px 3px 0 0; }
   .hlabel { font-size: 10px; color: #8a94a6; margin-top: 4px; }
   .note { color: #8a94a6; font-size: 12px; margin-top: 20px; line-height: 1.8; }
+  .tabs { display: flex; gap: 6px; margin: 0 0 24px; padding-bottom: 10px; border-bottom: 1px solid #e2e6eb; overflow-x: auto; }
+  .tab { color: #5a6472; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; padding: 8px 12px; border-radius: 6px; }
+  .tab:hover { background: #eef1f5; }
+  .tab.active { color: #fff; background: #2c3e50; }
+  @media (max-width: 600px) {
+    .wrap { padding: 20px 12px 48px; }
+    table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    th, td { white-space: nowrap; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>访问统计 · Agent Harness 手册</h1>
+  <nav class="tabs" aria-label="统计项目">
+    <a class="tab active" href="/stats/" aria-current="page">Agent Harness</a>
+    <a class="tab" href="/stats/sites/zhigou-read/">知构</a>
+    <a class="tab" href="/stats/sites/waimao-handbook/">外贸手册</a>
+    <a class="tab" href="/stats/sites/paiban/">排版</a>
+    <a class="tab" href="/stats/sites/chengzhang/">成长</a>
+    <a class="tab" href="/stats/sites/rsiclub/">RSI 知识域</a>
+    <a class="tab" href="/stats/sites/goutong/">沟通知识域</a>
+    <a class="tab" href="/stats/sites/">全部项目</a>
+  </nav>
+  <h1>访问统计 · Agent 工程与评测实验室</h1>
   <div class="sub">数据来源：服务器 Nginx 访问日志 · 每 5 分钟更新 · 生成于 $generatedAt</div>
   <div class="cards">
     <div class="card"><div class="label">今日 PV</div><div class="value">$todayPV</div></div>
@@ -426,11 +453,11 @@ $html = @"
   </table>
   <h2>最近访问</h2>
   <table>
-    <tr><th>时间</th><th>IP</th><th>地域</th><th>页面</th><th>UA</th></tr>
+    <tr><th>时间</th><th>地域</th><th>页面</th></tr>
     $($recentRows -join "`n")
   </table>
   <div class="note">
-    PV = 真实访客的页面浏览量（不含静态资源，已排除爬虫/扫描与系统流量）；UV = 独立访客数（按 IP 去重）。<br>
+    PV = 真实访客的页面浏览量（不含静态资源，已排除爬虫/扫描与系统流量）；UV = 独立访客数（按 IP 去重）。公开看板不展示 IP、UA 或访问明细中的可识别字段。<br>
     会话 = 同一访客 30 分钟内连续的浏览；跳出率 = 只看 1 页就结束的会话占比；回访客 = 今天之前来过的访客。<br>
     地域由免费 GeoIP（ip-api.com）按 IP 查询，中国境内为运营商级近似；设备场景按 UA 判定，微信内打开可通过「微信内置浏览器」识别（微信不带来源域名）。<br>
     爬虫/噪音 = UA 含 bot/curl/scanner 等特征的页面访问；总请求 = 含静态资源的全部请求。
@@ -441,4 +468,4 @@ $html = @"
 "@
 
 $html | Out-File "$outDir\index.html" -Encoding utf8
-Write-Output "stats v4 updated: $todayKey PV=$todayPV UV=$todayUV sessions=$totalSessions bounce=$bounceRate% new=$todayNew back=$todayBack geoNew=$lookupCount"
+Write-Output "stats v5 updated: $todayKey PV=$todayPV UV=$todayUV sessions=$totalSessions bounce=$bounceRate% new=$todayNew back=$todayBack geoNew=$lookupCount"

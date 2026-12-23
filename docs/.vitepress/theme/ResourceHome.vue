@@ -13,28 +13,28 @@ const CATEGORY_ICONS: Record<string, string> = {
   资源: '📚'
 }
 
-// 学习路径：本站内容的三条主线，与 /guide/paths 对应
+// 结果路径：先从 Agent 问题进入，再进入 Harness 方法论
 const PATHS = [
   {
-    icon: '🎯',
-    name: '求职冲刺',
-    duration: '约 2 周',
-    desc: '1–3 个月内要面试：直奔 JD 对标、简历改写与面试题库，每一页都对着大厂考点。',
-    link: '/guide/paths'
+    icon: '🧱',
+    name: '构建一个 Agent',
+    duration: '从零开始',
+    desc: '理解 Agent Loop、工具调用、上下文和审批，做出一个真正能完成任务的最小 Agent。',
+    link: '/practice/build-your-own'
   },
   {
-    icon: '📈',
-    name: '系统转行',
-    duration: '约 6 周',
-    desc: '时间充裕想打牢底子：从导读到实践分周推进，每周有明确的检验标准。',
-    link: '/guide/paths'
+    icon: '🧪',
+    name: '让 Agent 稳定下来',
+    duration: '从失败开始',
+    desc: '从真实失败轨迹建立评测集，定位 Agent 的过程问题、结果问题和成本问题。',
+    link: '/practice/evals-in-practice'
   },
   {
-    icon: '🔖',
-    name: '案头速查',
-    duration: '随用随查',
-    desc: '在职建造者不通读：按「问题 → 页面」索引即查即走，把它当工具书用。',
-    link: '/guide/paths'
+    icon: '💼',
+    name: '形成作品与能力证明',
+    duration: '面向岗位与项目',
+    desc: '把 Agent 项目、评测结果和失败复盘整理成能用于求职、协作和项目交付的证据。',
+    link: '/practice/portfolio-projects'
   }
 ]
 
@@ -90,26 +90,26 @@ const emptyText = computed(() =>
   <div class="rh">
     <!-- Hero -->
     <header class="rh-hero">
-      <p class="rh-kicker">AGENT HARNESS HANDBOOK</p>
-      <h1 class="rh-title">Agent Harness 手册</h1>
+      <p class="rh-kicker">AGENT ENGINEERING · EVALS · HARNESS</p>
+      <h1 class="rh-title">Agent 工程与评测实验室</h1>
       <p class="rh-subtitle">
-        模型之外，让智能体真正干活的那套系统 —— 智能体循环 · 上下文工程 · 工具系统 · 记忆 · 子代理 · 安全边界
+        帮助个人与 AI 团队，把 Agent 从 Demo 做成可评测、可控、可交付的系统。我们用 Harness 拆解底层结构，用评测证明改动是否真的有效。
       </p>
       <div class="rh-actions">
-        <a href="/guide/paths" class="rh-cta primary">选一条学习路径 →</a>
-        <a href="/guide/what-is-harness" class="rh-cta">什么是 Agent Harness</a>
+        <a href="/guide/paths" class="rh-cta primary" data-event="start_agent_path">从一个 Agent 问题开始 →</a>
+        <a href="/guide/what-is-harness" class="rh-cta" data-event="learn_harness">了解 Harness 方法</a>
       </div>
       <p class="rh-metaphor">
-        如果把大语言模型比作引擎，<strong>Harness（骨架 / 挽具）就是把引擎变成一辆车所需要的一切</strong>——传动、转向、仪表盘、刹车。<a href="/guide/what-is-harness">深入了解 →</a>
+        <strong>Agent 是你要解决的问题，Harness 是决定 Agent 能力上限的工程骨架，评测是证明它变好的反馈系统。</strong> <a href="/guide/what-is-harness">深入了解 →</a>
       </p>
     </header>
 
     <!-- 学习路径 -->
     <section class="rh-section">
-      <h2 class="rh-section-title">从哪条路开始</h2>
-      <p class="rh-section-sub">40+ 篇内容不是要你通读的图书馆，而是可以按需组合的路线图</p>
+      <h2 class="rh-section-title">按你的目标开始</h2>
+      <p class="rh-section-sub">先解决一个 Agent 问题，再进入对应的 Harness 方法与实践</p>
       <div class="rh-paths">
-        <a v-for="p in PATHS" :key="p.name" :href="p.link" class="rh-path">
+        <a v-for="p in PATHS" :key="p.name" :href="p.link" class="rh-path" data-event="start_path" :data-event-value="p.name">
           <div class="rh-path-head">
             <span class="rh-path-icon">{{ p.icon }}</span>
             <span class="rh-path-name">{{ p.name }}</span>
@@ -123,8 +123,8 @@ const emptyText = computed(() =>
 
     <!-- 编辑推荐 -->
     <section class="rh-section">
-      <h2 class="rh-section-title">✨ 编辑推荐</h2>
-      <p class="rh-section-sub">只读十篇的话，读这些</p>
+      <h2 class="rh-section-title">✨ 先读这些关键方法</h2>
+      <p class="rh-section-sub">从用户问题进入，理解 Agent 为什么会失败、如何评测和如何改进</p>
       <div class="rh-featured">
         <a
           v-for="(card, i) in featured"
@@ -146,8 +146,8 @@ const emptyText = computed(() =>
 
     <!-- 全站浏览 -->
     <section class="rh-section">
-      <h2 class="rh-section-title">全站内容</h2>
-      <p class="rh-section-sub">按模块浏览，或直接搜索</p>
+      <h2 class="rh-section-title">完整知识库</h2>
+      <p class="rh-section-sub">Harness 是底层方法，案例、论文和实践是验证它的材料</p>
 
       <div class="rh-browse-bar">
         <nav class="rh-cats" aria-label="内容分类">

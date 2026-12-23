@@ -7,8 +7,8 @@ const siteUrl = process.env.SITE_URL || 'https://harness.zhigouread.com'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'Agent Harness 手册',
-  description: '系统拆解 AI 智能体骨架（Agent Harness）的设计与实现：智能体循环、上下文工程、工具系统、记忆、子代理、权限安全与评测',
+  title: 'Agent 工程与评测实验室',
+  description: '帮助个人与 AI 团队把 Agent 从 Demo 做成可评测、可控、可交付的系统；底层方法论是 Agent Harness',
   cleanUrls: true,
   lastUpdated: true,
   base,
@@ -18,28 +18,30 @@ export default defineConfig({
   },
 
   head: [
-    ['meta', { name: 'keywords', content: 'Agent Harness, AI Agent, 智能体, 上下文工程, LLM, Claude Code, SWE-agent' }],
+    ['meta', { name: 'keywords', content: 'AI Agent, Agent 工程, Agent 评测, Agent 生产化, Agent Harness, 上下文工程, LLM, MCP, Claude Code' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Agent Harness 手册' }],
-    ['meta', { property: 'og:description', content: '系统拆解 AI 智能体骨架（Agent Harness）的设计与实现' }],
+    ['meta', { property: 'og:title', content: 'Agent 工程与评测实验室' }],
+    ['meta', { property: 'og:description', content: '帮助个人与 AI 团队把 Agent 从 Demo 做成可评测、可控、可交付的系统' }],
     ['meta', { property: 'og:locale', content: 'zh_CN' }],
     ['meta', { property: 'og:url', content: siteUrl }],
+    ['script', { defer: true, src: 'https://harness.zhigouread.com/t/tracker.js', 'data-site': 'harness' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: `${base}logo.svg` }]
   ],
 
   themeConfig: {
     logo: '/logo.svg',
-    siteTitle: 'Agent Harness 手册',
+    siteTitle: 'Agent 工程与评测实验室',
 
     nav: [
       { text: '首页', link: '/' },
-      { text: '导读', link: '/guide/what-is-harness' },
-      { text: '核心组件', link: '/components/agent-loop' },
-      { text: '经典案例', link: '/case-studies/claude-code' },
+      { text: '开始使用', link: '/guide/paths' },
+      { text: '构建 Agent', link: '/practice/build-your-own' },
+      { text: '评测与稳定性', link: '/practice/evals-in-practice' },
+      { text: '案例拆解', link: '/case-studies/claude-code' },
+      { text: '实践项目', link: '/practice/portfolio-projects' },
+      { text: 'Agent 职业', link: '/career/' },
+      { text: '社区', link: '/community/' },
       { text: '论文精读', link: '/papers/' },
-      { text: '实践指南', link: '/practice/build-your-own' },
-      { text: '求职与 JD 分析', link: '/career/' },
-      { text: '学习论坛', link: '/community/' },
       { text: '资源', link: '/resources/glossary' }
     ],
 
