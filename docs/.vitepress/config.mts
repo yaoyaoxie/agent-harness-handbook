@@ -34,15 +34,55 @@ export default defineConfig({
 
     nav: [
       { text: '首页', link: '/' },
-      { text: '开始使用', link: '/guide/paths' },
-      { text: '构建 Agent', link: '/practice/build-your-own' },
-      { text: '评测与稳定性', link: '/practice/evals-in-practice' },
-      { text: '案例拆解', link: '/case-studies/claude-code' },
-      { text: '实践项目', link: '/practice/portfolio-projects' },
-      { text: 'Agent 职业', link: '/career/' },
-      { text: '社区', link: '/community/' },
-      { text: '论文精读', link: '/papers/' },
-      { text: '资源', link: '/resources/glossary' }
+      {
+        text: '方法论',
+        items: [
+          { text: '学习路径：三条路线', link: '/guide/paths' },
+          { text: '什么是 Agent Harness', link: '/guide/what-is-harness' },
+          { text: '总体架构解剖', link: '/guide/anatomy' },
+          { text: '上下文工程', link: '/components/context-engineering' },
+          { text: '智能体循环 (Agent Loop)', link: '/components/agent-loop' },
+          { text: '评测与可观测性 (Evals)', link: '/components/observability' }
+        ]
+      },
+      {
+        text: '案例与论文',
+        items: [
+          { text: '前沿进展 (2025–2026)', link: '/papers/frontier' },
+          { text: '经典论文精读', link: '/papers/core-papers' },
+          { text: '论文地图', link: '/papers/map' },
+          { text: 'Claude Code 案例', link: '/case-studies/claude-code' },
+          { text: 'Aider 案例', link: '/case-studies/aider' },
+          { text: 'Cursor 案例', link: '/case-studies/cursor' },
+          { text: 'Manus 2.0 案例', link: '/case-studies/manus' }
+        ]
+      },
+      {
+        text: '工程实践',
+        items: [
+          { text: '从零构建一个最小 Harness', link: '/practice/build-your-own' },
+          { text: '从零搭一套 Agent 评测', link: '/practice/evals-in-practice' },
+          { text: '作品集项目', link: '/practice/portfolio-projects' },
+          { text: '框架与平台怎么选', link: '/practice/framework-comparison' },
+          { text: 'Harness 设计原则', link: '/practice/design-principles' },
+          { text: '常见陷阱与反模式', link: '/practice/pitfalls' }
+        ]
+      },
+      {
+        text: '职业与资源',
+        items: [
+          { text: '求职与 JD 分析', link: '/career/' },
+          { text: 'JD 清单 (44 岗位)', link: '/career/jd-list' },
+          { text: 'JD 知识点拆解', link: '/career/knowledge-map' },
+          { text: '能力对标：简历该突出什么', link: '/career/resume-analysis' },
+          { text: '面试题库 (10 道系统设计)', link: '/career/interview-questions' },
+          { text: '核心术语表 (50+ 词条)', link: '/resources/glossary' },
+          { text: '精选资源清单', link: '/resources/awesome' },
+          { text: '系统提示词档案', link: '/resources/prompt-archive' },
+          { text: '下载全站离线手册 (HTML)', link: '/agent-lab-offline.html', target: '_blank' }
+        ]
+      },
+      { text: '社区', link: '/community/' }
     ],
 
     sidebar: {
