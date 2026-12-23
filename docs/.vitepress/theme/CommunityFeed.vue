@@ -1,0 +1,116 @@
+<script setup>
+// 圈子式论坛（单一信息流 + 可选话题标签）。
+// 所有发言进同一条 Twikoo 讨论串；话题标签（#提问 等）只是前端筛选器，
+// 不带标签的发言留在「全部」里，不拦任何人。
+import { ref, onMounted, onUnmounted } from 'vue'
+import { TWIKOO_ENV_ID, TWIKOO_SRC, patchCloudbaseAuth } from './twikoo-env'
+
+const THREAD_PATH = '/community/circle'
+
+const TAGS = [
+  { key: 'all', name: '全部' },
+  { key: '提问', name: '#提问' },
+  { key: '打卡', name: '#打卡' },
+  { key: '碎碎念', name: '#碎碎念' },
+  { key: '许愿', name: '#许愿' }
+]
+
+const active = ref('all')
+const wrap = ref(null)
+const el = ref(null)
+const emptyFilter = ref(false)
+
+// 前端标签筛选：遍历顶层评论，按正文是否含标签显隐。
+// 注意：twikoo.init 会替换掉挂载点元素本身，所以查询和观察都要走外层 wrap。
+function applyFilter() {
+  const root = wrap.value
+  if (!root) return
+  const comments = root.querySelectorAll('.tk-comments-container > .tk-comment')
+  let visible = 0
+  comments.forEach((c) => {
+    const text = c.querySelector('.tk-content')?.textContent || ''
+    const show = active.value === 'all' || text.includes('#' + active.value)
+    c.style.display = show ? '' : 'none'
+    if (show) visible++
+  })
+  emptyFilter.value = comments.length > 0 && visible === 0
+  // 顺手把发布框占位文案改成圈子语境
+  root
+    .querySelector('.tk-input')
+    ?.setAttribute(
+      'placeholder',
+      '随手写点什么… 愿意的话带上话题：#提问 #打卡 #碎碎念 #许愿，没带也不拦你'
+    )
+}
+
+function switchTag(key) {
+  active.value = key
+  applyFilter()
+}
+
+const initError = ref('')
+
+let observer = null
+
+async function initTwikoo() {
+  if (!window.twikoo || !el.value) return
+  el.value.innerHTML = ''
+  patchCloudbaseAuth()
+  try {
+    await window.twikoo.init({ envId: TWIKOO_ENV_ID, el: el.value, path: THREAD_PATH })
+    initError.value = ''
+  } catch (e) {
+    // 多为 CloudBase 控制台未开启「匿名登录」导致，恢复后刷新即可
+    console.warn('[ForumFeed] twikoo init failed:', e)
+    initError.value = '圈子开通中，还差最后一步配置。刷新没好的话，先去微信群里喊一声。'
+  }
+  // 评论异步渲染 / 分页加载后都要重新套用筛选
+  observer?.disconnect()
+  observer = new MutationObserver(() => applyFilter())
+  observer.observe(wrap.value, { childList: true, subtree: true })
+}
+
+onMounted(() => {
+  if (window.twikoo) {
+    initTwikoo()
+    return
+  }
+  let s = document.querySelector('script[data-twikoo]')
+  if (s) {
+    s.addEventListener('load', initTwikoo)
+    return
+  }
+  s = document.createElement('script')
+  s.src = TWIKOO_SRC
+  s.dataset.twikoo = ''
+  s.onload = initTwikoo
+  document.head.appendChild(s)
+})
+
+onUnmounted(() => observer?.disconnect())
+</script>
+<template>
+  <div class="ff">
+    <div class="ff-main">
+      <nav class="ff-tabs" aria-label="按话题筛选">
+        <button
+          v-for="t in TAGS"
+          :key="t.key"
+          class="ff-tab"
+          :class="{ active: active === t.key }"
+          @click="switchTag(t.key)"
+        >
+          {{ t.name }}
+        </button>
+      </nav>
+      <p class="ff-hint">
+        这里是朋友圈，不是办事大厅——随手写，不用选版块、不用管格式。发言即匿名，对事不对人。
+      </p>
+      <div ref="wrap" class="ff-feed-host">
+        <div ref="el" class="ff-feed"></div>
+        <p v-if="initError" class="ff-init-error">{{ initError }}</p>
+        <p v-else-if="emptyFilter" class="ff-empty">这个话题下还没有动态，来第一条？</p>
+      </div>
+    </div>
+  </div>
+</template>

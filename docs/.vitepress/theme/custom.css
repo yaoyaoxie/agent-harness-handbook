@@ -41,7 +41,7 @@
 
   --vp-layout-max-width: 1440px;
   --vp-sidebar-width: 268px;
-  --vp-font-family-base: 'Inter', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --vp-font-family-base: 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif;
   --vp-font-family-mono: 'JetBrains Mono', 'Sarasa Mono SC', 'SF Mono', Menlo, ui-monospace, monospace;
 }
 
@@ -2665,3 +2665,759 @@ html.dark :is(.vp-doc .iw-card, .vp-doc .case-spec-card, .vp-doc .refs-accordion
 .VPSidebar .link.active:hover {
   background: var(--vp-c-bg-soft);
 }
+
+
+/* ==========================================================================
+   VITEPRESS .vp-doc TYPOGRAPHY ISOLATION FOR .dg-wrap & .iw-card
+   ========================================================================== */
+.vp-doc .dg-wrap p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  margin: 0;
+}
+.vp-doc .dg-wrap ul.dg-ul {
+  margin: 6px 0 0 !important;
+  padding-left: 1.15rem !important;
+}
+.vp-doc .dg-wrap ul.dg-ul li {
+  font-size: 12.5px;
+  line-height: 1.6 !important;
+  margin-top: 0 !important;
+  margin-bottom: 3px !important;
+  color: var(--ink-secondary);
+}
+.vp-doc .dg-wrap code {
+  font-size: 0.88em;
+  padding: 1px 5px;
+}
+.vp-doc .iw-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.vp-doc .iw-card li {
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+
+/* ==========================================================================
+   V3 EDITORIAL PARITY LAYER — Matches agent-lab-final-v6.html UI & IA 1:1
+   1. Unified 60px glass header (centered 6-pillar nav + right utility cluster)
+   2. Unified #FAF9F6 canvas left sidebar (kills gray slab, adds soft amber pill)
+   3. Editorial Doc header (read-time + Pxx badge + TL;DR slug)
+   4. Right TOC with live percentage, progress bar, and bottom quick actions
+   ========================================================================== */
+
+:root {
+  --vp-nav-height: 60px;
+  --vp-sidebar-bg-color: var(--bg-canvas);
+  --vp-sidebar-width: 264px;
+}
+
+html.dark {
+  --vp-sidebar-bg-color: var(--bg-canvas);
+}
+
+/* --- 1. UNIFIED FULL-WIDTH 60px FROSTED-GLASS HEADER --- */
+.VPNav {
+  z-index: 50 !important;
+}
+
+.VPNavBar {
+  height: var(--vp-nav-height) !important;
+  background: color-mix(in srgb, var(--bg-canvas) 84%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
+  border-bottom: 1px solid var(--border-hairline) !important;
+}
+
+.VPNavBar .divider,
+.VPNavBar .curtain {
+  display: none !important;
+}
+
+.VPNavBar .wrapper,
+.VPNavBar.has-sidebar .wrapper {
+  padding: 0 24px !important;
+  height: var(--vp-nav-height) !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (max-width: 640px) {
+  .VPNavBar .wrapper,
+  .VPNavBar.has-sidebar .wrapper {
+    padding: 0 16px !important;
+  }
+}
+
+.VPNavBar .container,
+.VPNavBar.has-sidebar .container {
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  height: var(--vp-nav-height) !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+/* Kill VitePress's absolute left gray sidebar box in header */
+.VPNavBar .title,
+.VPNavBar.has-sidebar .title {
+  position: static !important;
+  width: auto !important;
+  height: var(--vp-nav-height) !important;
+  padding: 0 !important;
+  background: transparent !important;
+  flex-shrink: 0 !important;
+}
+
+.VPNavBarTitle .title,
+.VPNavBarTitle.has-sidebar .title {
+  height: var(--vp-nav-height) !important;
+  border-bottom: none !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.015em;
+  gap: 10px;
+}
+
+.VPNavBarTitle .logo {
+  height: 28px !important;
+  width: 28px !important;
+  border-radius: 8px;
+  margin-right: 0 !important;
+}
+
+.VPNavBar .content,
+.VPNavBar.has-sidebar .content {
+  position: static !important;
+  padding: 0 !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: var(--vp-nav-height) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.VPNavBar .content-body,
+.VPNavBar.has-sidebar .content-body {
+  width: 100% !important;
+  height: var(--vp-nav-height) !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+}
+
+/* Reorder desktop nav items: [Menu centered] [View Pill] [Q ⌘K] [Bookmark] [Theme] */
+@media (min-width: 960px) {
+  .VPNavBar .content-body .VPNavBarMenu {
+    order: 1 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+  }
+  .VPNavBar .content-body .ed-view-pill {
+    order: 2 !important;
+  }
+  .VPNavBar .content-body .VPNavBarSearch {
+    order: 3 !important;
+    flex-grow: 0 !important;
+    padding: 0 !important;
+  }
+  .VPNavBar .content-body .ed-nav-fav-btn {
+    order: 4 !important;
+    margin-left: 0 !important;
+  }
+  .VPNavBar .content-body .VPNavBarAppearance {
+    order: 5 !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+  .VPNavBar .content-body .VPNavBarAppearance::before {
+    display: none !important;
+  }
+  .VPNavBar .content-body .VPNavBarExtra {
+    order: 6 !important;
+  }
+}
+
+/* Nav links & dropdown button styling */
+.VPNavBarMenuLink,
+.VPNavBarMenuGroup .button {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--ink-secondary) !important;
+  padding: 0 11px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  border-radius: 8px !important;
+  transition: background-color 0.16s ease, color 0.16s ease !important;
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuGroup .button:hover {
+  background: var(--bg-soft) !important;
+  color: var(--ink-primary) !important;
+}
+
+.VPNavBarMenuLink.active,
+.VPNavBarMenuGroup.active .button {
+  color: var(--brand-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* View Switcher Pill (首页 | 文档 | 社区) */
+.ed-view-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+}
+
+.ed-vp-tab {
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-decoration: none !important;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.ed-vp-tab:hover {
+  color: var(--ink-primary);
+}
+
+.ed-vp-tab.active {
+  background: var(--brand-primary);
+  color: #FFFFFF !important;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 767px) {
+  .ed-view-pill {
+    display: none;
+  }
+}
+
+/* Compact Q ⌘K Search Button */
+@media (min-width: 768px) {
+  .VPNavBarSearch .DocSearch-Button {
+    height: 34px !important;
+    padding: 0 10px !important;
+    border-radius: 10px !important;
+    background: var(--bg-soft) !important;
+    border: 1px solid var(--border-hairline) !important;
+  }
+  .VPNavBarSearch .DocSearch-Button:hover {
+    background: var(--bg-hover) !important;
+    border-color: var(--border-strong) !important;
+  }
+  .VPNavBarSearch .DocSearch-Button-Placeholder {
+    display: none !important;
+  }
+  .VPNavBarSearch .DocSearch-Button-Keys {
+    margin-left: 6px !important;
+    background: var(--bg-elevated) !important;
+    border: 1px solid var(--border-hairline) !important;
+    border-radius: 6px !important;
+    padding: 1px 5px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* --- 2. UNIFIED #FAF9F6 CANVAS LEFT SIDEBAR (All 8 Modules + Counts + Amber Pill) --- */
+@media (min-width: 960px) {
+  .VPSidebar {
+    background-color: var(--bg-canvas) !important;
+    border-right: 1px solid var(--border-hairline) !important;
+    padding-top: calc(var(--vp-nav-height) + 20px) !important;
+    padding-right: 16px !important;
+    padding-bottom: 48px !important;
+    padding-left: max(24px, calc((100vw - 1440px) / 2 + 24px)) !important;
+    width: max(264px, calc((100vw - 1440px) / 2 + 264px)) !important;
+  }
+  .VPSidebar .curtain {
+    display: none !important;
+  }
+  .VPContent.has-sidebar {
+    padding-left: max(264px, calc((100vw - 1440px) / 2 + 264px)) !important;
+    padding-right: max(0px, calc((100vw - 1440px) / 2)) !important;
+  }
+}
+
+/* Top "← 返回首页知识库" pill button */
+.ed-sb-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--ink-secondary) !important;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.ed-sb-back-btn:hover {
+  background: var(--bg-hover);
+  color: var(--ink-primary) !important;
+}
+
+/* Sidebar 8-Section Tree Styling */
+.VPSidebar .group {
+  border-top: none !important;
+  padding-top: 0 !important;
+}
+
+.VPSidebarItem.level-0 {
+  padding-bottom: 6px !important;
+}
+
+.VPSidebarItem.level-0 > .item {
+  padding: 6px 8px !important;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.VPSidebarItem.level-0 > .item:hover {
+  background: var(--bg-soft);
+}
+
+.VPSidebarItem.level-0 > .item .text {
+  font-size: 13.5px !important;
+  font-weight: 650 !important;
+  color: var(--ink-primary) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 0 !important;
+}
+
+.ed-sb-count {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.VPSidebarItem.level-0 > .items {
+  border-left: 1px solid var(--border-hairline) !important;
+  margin-left: 12px !important;
+  margin-top: 4px !important;
+  margin-bottom: 6px !important;
+  padding-left: 10px !important;
+}
+
+.VPSidebarItem.level-1 .link {
+  padding: 6px 10px !important;
+  margin: 1px 0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.VPSidebarItem.level-1 .link .text {
+  font-size: 13px !important;
+  font-weight: 450 !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0 !important;
+  color: var(--ink-secondary) !important;
+  padding: 0 !important;
+}
+
+.VPSidebarItem.level-1 .link:hover {
+  background: var(--bg-soft) !important;
+}
+
+.VPSidebarItem.level-1 .link:hover .text {
+  color: var(--ink-primary) !important;
+}
+
+/* Soft Warm Amber Pill Active State (replaces old left bar) */
+.VPSidebar .VPSidebarItem.is-active > .item > .link,
+.VPSidebar .link.active {
+  background: var(--brand-soft) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.VPSidebar .VPSidebarItem.is-active > .item > .link .text,
+.VPSidebar .link.active .text {
+  color: var(--brand-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* --- 3. EDITORIAL DOCUMENT HEADER, META & TL;DR --- */
+.doc-header {
+  padding-top: 8px;
+}
+
+.breadcrumb {
+  margin-bottom: 12px !important;
+  font-size: 13px !important;
+}
+
+.bc-current {
+  color: var(--ink-primary);
+  font-weight: 550;
+}
+
+.dh-title {
+  font-size: clamp(30px, 3.6vw, 38px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.2 !important;
+}
+
+.ed-meta-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ed-meta-dot {
+  opacity: 0.45;
+}
+
+.ed-meta-id {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+  font-weight: 600;
+  font-size: 11.5px;
+}
+
+.ed-tldr-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ed-tldr-slug {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* --- 4. RIGHT TOC: HEADER + LIVE % + PROGRESS BAR + BOTTOM ACTIONS --- */
+.VPDocAsideOutline .outline-title {
+  display: none !important;
+}
+
+.ed-toc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.ed-toc-title {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.ed-toc-pct {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.ed-toc-track {
+  width: 100%;
+  height: 3.5px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.ed-toc-fill {
+  height: 100%;
+  background: var(--brand-primary);
+  border-radius: 999px;
+  transition: width 0.1s linear;
+}
+
+.VPDocAsideOutline .content {
+  border-left: 1px solid var(--border-hairline) !important;
+  padding-left: 14px !important;
+}
+
+.VPDocAsideOutline .outline-marker {
+  width: 2.5px !important;
+  background-color: var(--brand-primary) !important;
+  border-radius: 999px;
+}
+
+.VPDocAsideOutline .outline-link {
+  font-size: 12.5px !important;
+  line-height: 28px !important;
+  color: var(--ink-muted) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+}
+
+.VPDocAsideOutline .outline-link:hover {
+  color: var(--ink-primary) !important;
+}
+
+.VPDocAsideOutline .outline-link.active {
+  color: var(--brand-primary) !important;
+  font-weight: 600 !important;
+}
+
+.ed-toc-actions {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ed-toc-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ed-toc-action-btn:hover {
+  background: var(--bg-soft);
+  color: var(--ink-primary);
+}
+
+/* Balance 3-column doc grid cleanly */
+@media (min-width: 1280px) {
+  .VPDoc {
+    padding: 32px 24px 96px !important;
+  }
+  .VPDoc .container {
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+  }
+  .VPDoc.has-aside .content-container {
+    max-width: 780px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .VPDoc .aside {
+    max-width: 240px !important;
+    padding-left: 24px !important;
+  }
+}
+
+.ed-vp-tab.active-home {
+  background: var(--bg-elevated);
+  color: var(--ink-primary) !important;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   V3.2 PARITY: 富内容下拉导航 / 翻页卡 / 搜索弹窗换肤 / 外观按钮统一
+   ========================================================================== */
+
+/* 隐藏 VitePress 默认桌面菜单（自定义富面板替代）；移动端仍用默认 VPNavScreen */
+@media (min-width: 960px) {
+  .VPNavBar .content-body .VPNavBarMenu.menu { display: none !important; }
+}
+.ed-main-nav { display: none; }
+@media (min-width: 960px) {
+  .ed-main-nav {
+    order: 1 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+  }
+  .VPNavBar .content-body .ed-view-pill { order: 2 !important; margin-left: 12px !important; }
+}
+
+.ed-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 11px;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  text-decoration: none !important;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.ed-nav-tab:hover { background: var(--bg-soft); color: var(--ink-primary); }
+
+.ed-dd-wrap { position: relative; }
+.ed-dd-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-lg);
+  border-radius: 14px;
+  padding: 8px;
+  min-width: 280px;
+  z-index: 60;
+  transition: opacity 0.18s ease, transform 0.22s var(--ease-out-expo), visibility 0.18s;
+}
+.ed-dd-panel::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -10px; height: 10px;
+}
+.ed-dd-wrap:hover .ed-dd-panel,
+.ed-dd-wrap:focus-within .ed-dd-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.ed-dd-wrap.ed-dd-closed .ed-dd-panel {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.ed-dd-group-title {
+  padding: 8px 12px 5px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+.ed-dd-divider { height: 1px; background: var(--border-hairline); margin: 6px 4px; }
+.ed-dd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+
+.ed-dd-item {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 9px;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease;
+}
+.ed-dd-item:hover { background: var(--bg-soft); }
+.ed-dd-item.rich { padding: 9px 12px; }
+.ed-dd-item-top { display: flex; align-items: center; gap: 7px; }
+.ed-dd-item-title { font-size: 13.5px; font-weight: 550; color: var(--ink-primary); }
+.ed-dd-item.flat .ed-dd-item-title { font-weight: 500; color: var(--ink-secondary); }
+.ed-dd-item:hover .ed-dd-item-title { color: var(--brand-primary); }
+.ed-dd-item-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; line-height: 1.45; }
+.ed-dd-badge {
+  font-family: var(--vp-font-family-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+}
+
+/* 翻页卡（上一页/下一页）对齐 v6 doc-pager */
+.VPDocFooter .pager { border-top: none !important; gap: 12px; }
+.VPDocFooter .pager-link {
+  border: 1px solid var(--border-hairline) !important;
+  border-radius: 14px !important;
+  background: var(--bg-elevated) !important;
+  padding: 14px 18px !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease !important;
+}
+.VPDocFooter .pager-link:hover {
+  border-color: var(--brand-soft-border) !important;
+  box-shadow: var(--shadow-md) !important;
+  transform: translateY(-1px);
+}
+.VPDocFooter .pager-link .desc { color: var(--ink-muted) !important; }
+.VPDocFooter .pager-link .title { color: var(--ink-primary) !important; font-weight: 600 !important; }
+.VPDocFooter .pager-link:hover .title { color: var(--brand-primary) !important; }
+
+/* 外观切换按钮与右侧工具区统一 */
+.VPSwitchAppearance {
+  height: 34px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border-hairline) !important;
+  background: var(--bg-soft) !important;
+  padding: 0 6px !important;
+}
+.VPSwitchAppearance:hover { background: var(--bg-hover) !important; }
+
+/* ⌘K 搜索弹窗向 v6 毛玻璃居中面板靠拢 */
+.VPLocalSearchBox .shell {
+  border-radius: 16px !important;
+  border: 1px solid var(--border-hairline) !important;
+  box-shadow: var(--shadow-lg) !important;
+  background: var(--bg-elevated) !important;
+}
+.VPLocalSearchBox .backdrop { backdrop-filter: blur(6px); }
+.VPLocalSearchBox .search-icon { color: var(--brand-primary); }
+.VPLocalSearchBox mark { background: var(--brand-soft) !important; color: var(--brand-primary) !important; border-radius: 3px; }
+
+/* 首页 footer（对齐 v6） */
+.rh-footer {
+  border-top: 1px solid var(--border-hairline);
+  background: color-mix(in srgb, var(--bg-elevated) 60%, transparent);
+  padding: 36px 24px;
+}
+.rh-footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.rh-footer-inner strong { color: var(--ink-primary); font-weight: 650; }
+.rh-footer-ver { font-family: var(--vp-font-family-mono); font-size: 12px; }

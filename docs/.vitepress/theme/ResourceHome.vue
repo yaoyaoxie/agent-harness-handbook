@@ -459,5 +459,13 @@ function toneClass(cat: string) {
         </div>
       </div>
     </section>
+
+    <!-- FOOTER（对齐 v6） -->
+    <footer class="rh-footer">
+      <div class="rh-footer-inner">
+        <div><strong>Agent 工程与评测实验室</strong> · 把 Agent 从 Demo 做成可评测、可控、可交付的系统</div>
+        <div class="rh-footer-ver">53 / 53 全站视觉与交互完全版 · 2026-12</div>
+      </div>
+    </footer>
   </div>
 </template>
