@@ -244,7 +244,7 @@ description: 为本仓库生成发版 changelog 并打 git tag。当用户要求
 
 ## 权衡与取舍
 
-- **Skill 不是免费的**。元信息虽小，几百个 skill 的 description 累加也会吃掉可观的上下文，并互相稀释触发精度。保持 skill 数量与任务域匹配，定期清理从不触发的 skill。
+- **Skill 不是免费的**。元信息虽小，几百个 skill 的 description 累加也会吃掉可观的上下文，并互相稀释触发精度。保持 skill 数量与任务域匹配，定期清理从不触发的 skill。这条经验在 2026 年 11 月有了消融证据：《Demystifying the Autoresearch Harness》（[arXiv:2611.28244](https://arxiv.org/abs/2611.28244)）把自进化 agent 的技能管理策略单独消融，发现**定期删除长期不用的技能，平均优于合并同类项或提升为常驻规则**——「少而精」不只是上下文卫生，还是可量化的性能变量。
 - **模型触发的本质是模糊的**。description 匹配是语义判断，可能漏触发（该用没用）或误触发（不该用用了）。关键流程不要只依赖自动触发，保留显式调用入口（如 `/skill-name`）。
 - **静态注入胜在确定性**。规则文件每条消息都在，不存在"忘了触发"的问题——对必须每次都生效的约束，这是优点而不是浪费。
 - **Skill 是一把双刃剑的安全面**。skill 里的脚本会以 agent 的权限执行，第三方 skill 相当于供应链依赖；接入外部 skill 前审一遍 `scripts/` 和正文里的指令注入风险。
@@ -268,3 +268,4 @@ description: 为本仓库生成发版 changelog 并打 git tag。当用户要求
 - [Use Agent Skills in VS Code — Microsoft Docs](https://code.visualstudio.com/docs/agent-customization/agent-skills)
 - [Cursor Rules 官方文档 — docs.cursor.com](https://docs.cursor.com/context/rules)（Always / Auto Attached / Agent Requested / Manual 四种规则模式）
 - [The complete guide to building Skills for Claude（Anthropic 官方指南整理版）](https://gist.github.com/include/2f2214a696846749233cccb4bae50065)（frontmatter 字段要求：name 须 kebab-case、description 上限 1024 字符且须含触发条件）
+- [Demystifying the Autoresearch Harness (arXiv:2611.28244)](https://arxiv.org/abs/2611.28244)（技能管理策略消融：定期删除长期不用的技能优于合并）

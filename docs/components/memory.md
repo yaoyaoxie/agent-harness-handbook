@@ -56,6 +56,10 @@ LLM 本身是无状态的：每次调用只看到这一次请求里的 token，�
 
 L1 的管理（压缩、截断、摘要）属于[上下文工程](/components/context-engineering)的范畴；本章聚焦 L2 与 L3——真正需要「设计」的部分。
 
+::: info 2026-11 工业界对照：Anthropic 的生产记忆栈
+Anthropic 在[《The components of agent memory》](https://www.anthropic.com/research/components-of-agent-memory)（2026-11-06）公开了 Claude 生产记忆栈的解剖图，与上面的三层模型几乎一一对应：原始 transcript 对应 L1，会话中随手写下的 memory notes 对应 L2，离线整理出的互链 wiki 加上会话启动时注入的小索引对应 L3。多出来的关键一层是**离线整理班（dreaming）**：在会话间隙回放日志、对照 transcript 纠正笔记错误、把散笔记组织成 wiki。三组数字说明了各层的贡献——在约 35 万个文件的内部语料上，wiki + 搜索得分 61%，纯搜索只有 53%；dreaming 把一项 25 题长期记忆测试从 13% 拉到 48%；Pokémon Red 长程对照里，写满 413 个文件的 agent 只拿到一枚徽章，只维护 9 个文件的拿到四枚——**记忆的价值在组织，不在数量**。写入判据也有了实操分工：显著性标记发生在当下，可靠性裁决交给离线。展开解读见[前沿进展](/papers/frontier)的记忆主线。
+:::
+
 ## 记忆文件模式：从 CLAUDE.md 到 AGENTS.md
 
 2024 到 2026 年，编码 agent 的长期记忆方案出现了一个显著的收敛：**纯文本 Markdown 文件，放在仓库里，会话开始时整体注入**。
@@ -197,6 +201,7 @@ Letta 的贡献在于证明了「**agent 自主管理自己的记忆**」这条�
 - [案例：LangGraph](/case-studies/langgraph)：框架化的 state 与 checkpoint 记忆
 - [实践：常见陷阱](/practice/pitfalls)：记忆污染、上下文膨胀等反模式
 - [论文：核心论文](/papers/core-papers)：MemGPT 等记忆方向的论文脉络
+- [论文：前沿进展](/papers/frontier)：记忆基础设施主线——A-MEM / Mem0 / MemOS 与 Anthropic 生产记忆栈的对照
 
 ## 参考资料
 
@@ -208,6 +213,7 @@ Letta 的贡献在于证明了「**agent 自主管理自己的记忆**」这条�
 - [MemGPT: Towards LLMs as Operating Systems（arXiv:2310.08560）](https://arxiv.org/abs/2310.08560)
 - [Letta 官方文档：Stateful agents 与记忆概念](https://docs.letta.com/guides/agents/memory)
 - [Letta 官方文档：Memory blocks（label/description/limit/read_only）](https://docs.letta.com/guides/agents/memory-blocks)
+- [Anthropic 研究博客：The components of agent memory（2026-11，四层记忆栈与 dreaming 离线整理）](https://www.anthropic.com/research/components-of-agent-memory)
 
 ::: warning 核查说明
 Claude Code 官方 memory 文档（code.claude.com/docs/en/memory）在本次写作时网络抓取失败，文中关于 CLAUDE.md 作用域、`#` 快捷键、`/memory` 命令、auto memory 的描述均来自上方列出的二手资料交叉印证；auto memory 的具体版本号（v2.1.59）仅见于第三方博客，引用时请留意。

@@ -73,6 +73,8 @@ ReAct 的真正遗产不是那个 prompt 模板，而是「观察—思考—行
 | [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) | Northeastern / MIT / Princeton | 2023 | 用语言化的反思替代权重更新，HumanEval pass@1 达 91%（论文报告值） |
 | [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) | CMU / Allen Institute for AI | 2023 | 同一个 LLM 兼任生成者、反馈者与修改者，无需训练即可迭代改进输出 |
 | [Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291) | NVIDIA / Caltech / UT Austin | 2023 | Minecraft 中自动课程 + 可执行代码技能库 + 自我验证，实现终身学习 |
+| [Demystifying the Autoresearch Harness](https://arxiv.org/abs/2611.28244) | — | 2026 | 把自进化科研 agent 的 harness 拆成上下文与技能两个维度消融：context folding 优于滚动摘要（最高 +19.2%），定期删技能优于合并 |
+| [EvoGroup: A Self-Evolving Harness for Group Agents in Shared Contexts](https://arxiv.org/abs/2611.03868) | — | 2026 | 群组 agent 的自进化 harness，EverMemBench 留出集 pass@1 从 71.07% 升到 89.58%，超过人工设计的 Claude Code harness |
 
 ::: warning 读 Reflexion 时注意
 Reflexion 报告的 HumanEval 91% 是在允许迭代尝试与测试反馈的条件下取得的，与单次生成的 80% 基线不是同一赛道的数字。这恰恰说明了 harness 的价值——但引用数据时要说清条件。
@@ -114,6 +116,8 @@ Voyager 的技能库也可以读成一种记忆——只不过存的不是事实
 | [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://arxiv.org/abs/2310.06770) | Princeton | 2023 | 2294 个真实 GitHub issue，把评测从「写函数」推进到「修真实的仓库」，成为行业金标准 |
 | [GAIA: a benchmark for General AI Assistants](https://arxiv.org/abs/2311.12983) | Meta AI / Hugging Face 等 | 2023 | 对人类简单、对 AI 困难的 466 个真实世界问题，需要浏览、推理与工具组合 |
 | [OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments](https://arxiv.org/abs/2404.07972) | 香港大学 / CMU / Salesforce 等 | 2024 | 真实操作系统中的 369 个开放式任务，执行式评估，最佳模型成功率仅 12.24% |
+| [ReproBoundary: How Reliably Can Coding Agents Reproduce AI Research Papers?](https://arxiv.org/abs/2612.03381) | — | 2026 | 复现可靠性基准：47 篇论文固定实验、423 次运行仅 23.9% 执行成功，同一基座模型换 harness 结果显著不同 |
+| [Long-Horizon Security, Short-Horizon Benchmarks](https://arxiv.org/abs/2612.26529) | — | 2026 | 编目 150 个 agent 安全/护栏基准：排名互不一致（Kendall's W = 0.10）、无一落在「部署证据」象限 |
 
 ::: tip 读基准论文的正确姿势
 不要只看 leaderboard 数字，要看三件事：任务从哪来（真实性）、如何判定成功（执行式还是匹配式）、失败案例长什么样（决定 harness 该补什么）。SWE-bench 论文里「Claude 2 只解决 1.96%」的数字之所以重要，是因为它证明了当时的问题不在模型智商而在交互方式。
@@ -186,5 +190,9 @@ Agentless 故意不用 agent loop——不让模型自由决定下一步，只�
 - [AutoCodeRover (arXiv:2404.05427)](https://arxiv.org/abs/2404.05427)
 - [Agentless (arXiv:2407.01489)](https://arxiv.org/abs/2407.01489)
 - [OpenHands (arXiv:2407.16741)](https://arxiv.org/abs/2407.16741)
+- [ReproBoundary (arXiv:2612.03381)](https://arxiv.org/abs/2612.03381)
+- [Long-Horizon Security, Short-Horizon Benchmarks (arXiv:2612.26529)](https://arxiv.org/abs/2612.26529)
+- [Demystifying the Autoresearch Harness (arXiv:2611.28244)](https://arxiv.org/abs/2611.28244)
+- [EvoGroup (arXiv:2611.03868)](https://arxiv.org/abs/2611.03868)
 - [A Survey on LLM based Autonomous Agents (arXiv:2308.11432)](https://arxiv.org/abs/2308.11432)
 - [The Rise and Potential of LLM Based Agents: A Survey (arXiv:2309.07864)](https://arxiv.org/abs/2309.07864)

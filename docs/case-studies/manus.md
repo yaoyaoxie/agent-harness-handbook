@@ -1,6 +1,6 @@
 ---
 title: Manus 案例
-dataAsOf: 2026-10
+dataAsOf: 2026-12
 description: 剖析"通用 AI 智能体"Manus 的 harness：每个任务一台云端虚拟机的隔离执行架构、团队公开的上下文工程六条经验与其背后的成本逻辑、Wide Research 的百 agent 并行实验、Manus 2.0 的 Cascade harness 重写，以及从病毒式发布到 Meta 收购被中国监管叫停再到恢复独立的完整弧线——一个 harness-first 团队如何用上下文工程对抗模型同质化。
 ---
 
@@ -26,8 +26,10 @@ Manus 的特殊之处不在于它演示了什么任务——那些任务 [Devin]
 - **2025 年 12 月**：公司宣称上线 8 个月年化收入（ARR）突破 1 亿美元。
 - **2025 年 12 月 29 日**：Meta 官宣收购 Manus，据报道金额超 20 亿美元，肖弘将出任 Meta 副总裁，产品继续独立运营订阅服务（[澎湃新闻报道](https://www.thepaper.cn/newsDetail_forward_32280629)）。
 - **2026 年 1 月–4 月**：中国方面对该交易启动国家安全审查；2026 年 4 月 27 日，外商投资安全审查工作机制办公室决定禁止该交易并要求双方恢复原状——这是该机制首次被公开用于撤销已完成的跨境交易（[MMLC Group 解读](https://mmlcgroup.com/china-mofcom-meta-2026/)、[Trivium China 分析](https://triviumchina.com/research/china-blocks-metas-manus-acquisition-using-foreign-investment-security-review/)）。据报道，此后 Meta 开始将 Manus 与内部系统隔离并终止整合（[Codersera 的后续追踪](https://codersera.com/blog/manus-ai-2026-status-meta-block-desktop-app/)）。
-- **2026 年 9 月 1 日**：Manus 官方宣布[恢复独立运营](https://manus.im/blog/manus-resumes-independent-operations)，创始团队继续掌舵；公告承认过渡期内部分用户经历了数据备份与服务中断。
+- **2026 年 8 月 11 日**：发布《致 Manus 用户的一封信》，预告将恢复以独立公司形式运营，并提示部分用户在 8 月 23 日前完成数据备份（[财新](https://companies.caixin.com/2026-08-12/102473285.html)、[36氪](https://m.36kr.com/p/3935868177169536)）。
+- **2026 年 9 月 1 日**：Manus 官方宣布[恢复独立运营](https://manus.im/blog/manus-resumes-independent-operations)（"formally resumed independent operations"），创始团队继续掌舵；公告承认过渡期内部分用户经历了数据备份与服务中断。
 - **2026 年 9 月 28 日**：发布 [Manus 2.0](https://manus.im/blog/introducing-manus-2-0)——官方开宗明义"这不是一次版本更新"，核心是自研 agent harness 的最新一代 **Cascade**，配套 Cloud Computer、Automations、Manus Studio 与新应用 Cue（下文详述）；次日上线 [Manus Flex](https://manus.im/blog/introducing-manus-flex)，允许用户自带模型 API key。
+- **2026 年 10 月 8 日**：母公司蝴蝶效应官宣完成超 5 亿美元新一轮融资，博裕投资、IDG 资本领投，老股东腾讯、红杉中国、真格基金继续加持——恢复独立后的首笔融资；据媒体报道投后估值约 40 亿美元（官方未披露估值，记者求证未获回应），另有消息称创始团队与老股东此前以约 20 亿美元从 Meta 手中回购股份（[科创板日报](https://www.cls.cn/detail/2499905)）。
 
 ## Harness 架构：每个任务一台云端 VM
 
@@ -97,7 +99,7 @@ Manus 官方对自己的描述不是"一个 agent"，而是"一台个人云计�
 
 2026 年 9 月 28 日，恢复独立运营不到一个月，Manus 发布 2.0，官方的第一句话是 "Manus 2.0 is not a version update"（[官方博客](https://manus.im/blog/introducing-manus-2-0)）。值得注意的不是这句营销话术，而是它的兑现方式：**发布清单上没有新模型，每一项都是 harness 层的动作**。
 
-排在第一位的是 **Cascade——官方第一次给自研 agent harness 起了产品名**。设计原则延续了那篇上下文工程博客的成本逻辑，方向却是收敛而非堆叠：项目起步保持轻量，只在工作需要时才引入专门能力，而简报、网页、视频、自动化都留在同一个互相连接的项目里。官方数据：在一个测试配置下，Cascade 比上一代系统少用 23.2% 的 token、少花 28.2% 的时间、运行成本低 32%。两点提醒：其一，这是官方单一配置的自测数据，发布时无第三方复测；其二，给 harness 迭代用"省 token、省时间、省钱"标价，本身就是"上下文工程即财务工程"这一命题（见上节）的官方确认——对转售模型 token 的公司，harness 优化省的就是毛利。
+排在第一位的是 **Cascade——官方第一次给自研 agent harness 起了产品名**。设计原则延续了那篇上下文工程博客的成本逻辑，方向却是收敛而非堆叠：项目起步保持轻量，只在工作需要时才引入专门能力，而简报、网页、视频、自动化都留在同一个互相连接的项目里。官方数据：在一个测试配置下，Cascade 比上一代系统少用 23.2% 的 token、少花 28.2% 的时间、运行成本低 32%。两点提醒：其一，这是官方单一配置的自测数据，发布时无第三方复测——第一个第三方横评信号到 12 月才出现：众包设计基准 DesignArena 的 AI 幻灯片榜把 Manus 2.0 列在综合第一（Elo 1315，第三方口径，[新浪科技转引 IT之家](https://k.sina.cn/article_7857201856_1d45362c001908wvm4.html)）；其二，给 harness 迭代用"省 token、省时间、省钱"标价，本身就是"上下文工程即财务工程"这一命题（见上节）的官方确认——对转售模型 token 的公司，harness 优化省的就是毛利。
 
 其余组件都在回答同一个问题——"任务结束后，agent 去哪"：
 
@@ -127,6 +129,8 @@ Manus 的商业设计本身就是一篇 harness 经济学教材。它按积分�
 然后是这个案例最戏剧性的部分。2025 年 12 月 29 日，上线不到 10 个月、宣称 ARR 破 1 亿美元的 Manus 被 Meta 官宣收购，据报道金额超 20 亿美元——Meta 史上第三大收购。值得停下来想的是：**Meta 买的是什么？** 不是模型（Manus 没有），不是用户关系（订阅盘子对 Meta 微不足道），而是一支把通用 agent harness 做到百万级用户生产环境的团队，以及那套重写过四次的工程 know-how。这笔收购本身就是"harness 是独立资产类别"这一命题迄今为止最贵的一次定价。
 
 但故事没有停在那里。2026 年 1 月，中国方面对该交易启动国家安全审查；4 月 27 日，监管机构决定禁止交易并要求恢复原状——首次公开动用外商投资安全审查机制撤销一笔已交割的跨境 AI 交易。一家"洗澡式出海"的公司（中国团队、中国工程资产起步、迁册新加坡、卖给美国巨头）恰好撞在两国技术管制的交叉火力上。2026 年 9 月 1 日，Manus 官方宣布恢复独立运营；27 天后发布 2.0——从被否决的交易到架构级重写的新版本，间隔不到五个月，至少说明那套 harness 工程能力没有随交易一起被冻结。
+
+资本市场很快给"恢复独立"重新定了价：10 月 8 日蝴蝶效应官宣完成超 5 亿美元新融资（博裕、IDG 领投，腾讯、红杉中国、真格基金跟投），媒体披露的投后估值约 40 亿美元——约为创始团队与老股东从 Meta 手中回购股份时估值（约 20 亿美元）的两倍（[科创板日报](https://www.cls.cn/detail/2499905)，估值与回购金额均为第三方口径，官方未确认）。另一边，Meta 在交易被禁后选择自建：2026 年 9 月 8 日推出个人 Agent 产品 Muse，上线 12 天登顶美区 App Store 免费榜，截至 9 月 30 日下载量超 500 万（同来源）；OpenAI 的 Dots 也在同一窗口入场。**买不到的 harness，巨头选择自己造**——通用 agent 从"Manus 一家 viral"变成了巨头与独立公司的正面对撞。
 
 ::: tip 从 Manus 能带走的四条经验
 1. **harness 的迭代速度是战略资产。** 小时级的上下文工程迭代 vs 周级的模型训练迭代，决定了没有自研模型的团队该把筹码押在哪。
@@ -168,3 +172,6 @@ Manus 给出的证据是双向的。正面：它确实靠纯 harness 做到了 G
 - [Manus 官方博客：Manus Resumes Independent Operations（2026-09-01）](https://manus.im/blog/manus-resumes-independent-operations)——恢复独立运营公告
 - [Manus 官方博客：Introducing Manus 2.0（2026-09-28）](https://manus.im/blog/introducing-manus-2-0)——Cascade harness、23.2%/28.2%/32% 自测数据、Cloud Computer、Automations、Manus Studio、Cue
 - [Manus 官方博客：Introducing Manus Flex（2026-09-29）](https://manus.im/blog/introducing-manus-flex)——自带模型 API key，首批合作方 OpenRouter、Fireworks、Modal
+- [财新：Manus 恢复独立公司运营（2026-08-12）](https://companies.caixin.com/2026-08-12/102473285.html)——8 月 11 日《致 Manus 用户的一封信》、数据备份窗口
+- [科创板日报：蝴蝶效应完成超 5 亿美元融资（2026-10-09）](https://www.cls.cn/detail/2499905)——博裕/IDG 领投、约 40 亿美元投后估值（第三方口径）、约 20 亿美元回购、Meta Muse 与 OpenAI Dots 的竞争格局
+- [新浪科技转引 IT之家：DesignArena 幻灯片榜 Manus 2.0 综合第一（2026-12-09）](https://k.sina.cn/article_7857201856_1d45362c001908wvm4.html)——Cascade 发布后首个第三方横评信号（第三方口径）

@@ -9,6 +9,10 @@ description: 剖析 IDE 系 agent 的 harness 设计：Cursor 如何用 Merkle �
 
 Cursor 值得单独解剖的原因在于：它的团队公开了异常多的 harness 工程细节——从代码库索引的 Merkle 树同步，到为什么不用 diff 格式改代码，再到 Tab 模型与 agent 模型的分工。这些官方博客和文档让我们能清晰地看到一个道理：**当宿主环境从终端换成 IDE，harness 的设计空间整体平移了，但问题一个都没少。**
 
+::: warning 时效注记（2026-12 复检）
+Cursor 的公司归属与品牌已变：SpaceX 于 2026 年 8 月 14 日完成对母公司 Anysphere 的收购（全股票交易，隐含估值约 600 亿美元，[网易科技报道](https://www.163.com/dy/article/L4AR3E6O05119GLN.html)）；11 月 30 日产品正式更名 **Grok Build**，官方称已从头重写、速度提升 3–10 倍（[腾讯新闻](https://news.qq.com/rain/a/20261201A04CLP00)）；cursor.com  careers 页已无任何在招岗位（2026-12-23 实测）。本页分析的是 Cursor 时代（2023–2026）的 harness 设计，作为技术解剖仍然成立——产品现状请以 Grok Build 官方渠道为准。
+:::
+
 ## 设计空间：IDE 系 vs 终端系
 
 先建立全局对比。两个产品的底层 agent loop 是同一个物种（思考 → 工具调用 → 观察 → 再思考，见 [Agent Loop](/components/agent-loop)），差异全在 harness 层：

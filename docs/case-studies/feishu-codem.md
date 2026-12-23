@@ -1,6 +1,6 @@
 ---
 title: 飞书 CodeM 案例
-dataAsOf: 2026-10
+dataAsOf: 2026-12
 description: 剖析飞书企业级 AI 研发智能体 CodeM 的 harness 设计：以协作上下文（群聊、文档、项目工作项）而非代码仓库为输入的"组织内嵌"路线、单 Agent 全流程闭环、用完即销的云端沙箱与读/写/执行分级授权、以及把 AI 提效做成组织级可度量指标的管理后台——与 Devin 的"异步远程员工"构成企业落地的两条对照路线。
 ---
 
@@ -11,7 +11,7 @@ description: 剖析飞书企业级 AI 研发智能体 CodeM 的 harness 设计�
 这句话标定了 CodeM 在本站案例谱系里的独特坐标。此前所有案例——[Claude Code](/case-studies/claude-code)、[Devin](/case-studies/devin)、[Muse Code](/case-studies/muse-code)——的上下文起点都是**代码仓库**：agent 读 repo、改 repo、交付 PR。CodeM 的起点是**企业工作流**：它的典型入口不是工程师的终端，而是群聊里的一次 @、飞书项目工作流里的一个节点。它回答的问题因此不是"agent 怎么把代码写对"，而是"**agent 怎么嵌进一个已有分工、流程与问责结构的组织**"。这是 coding agent 案例里一个此前没有样本的命题。
 
 ::: warning 资料来源说明（先读这条）
-CodeM 的公开资料以**官方发布稿与官方更新日志**为主，截至目前没有独立的工程博客或技术论文披露其 harness 细节——这与 [Devin](/case-studies/devin)（Cognition 工程博客）、[Manus](/case-studies/manus)（上下文工程长文）形成鲜明反差。本页已直接核实的部分：官方发布页全文。其余细节（模型策略、沙箱形态、管理后台、9 月更新）来自飞书项目官方 CSDN 账号发布的[与阿里 Qoder CN 的对比稿](https://blog.csdn.net/Feishu_project/article/details/165886626)——它引用官方文档与更新日志、信息量大，但**作者身份决定了它不是中立第三方**，本文引用时均已注明。凡官方未披露的（如 agent 循环结构、上下文压缩策略、模型与 harness 的关系），本文明确标注"未公开"，不做推测。
+CodeM 的公开资料以**官方发布稿与官方更新日志**为主，截至目前没有独立的工程博客或技术论文披露其 harness 细节——这与 [Devin](/case-studies/devin)（Cognition 工程博客）、[Manus](/case-studies/manus)（上下文工程长文）形成鲜明反差。本页已直接核实的部分：官方发布页全文、飞书项目官方更新日志（至 2026 年 10 月）。其余细节（模型策略、沙箱形态、管理后台、9 月更新与 10 月发布会细节）来自飞书项目官方 CSDN / 博客园账号发布的[与阿里 Qoder CN 的对比稿](https://blog.csdn.net/Feishu_project/article/details/165886626)与[与腾讯 CodeBuddy 的对比稿](https://www.cnblogs.com/feishu-project/p/23443955/feishu-codem-vs-code-buddy)——它们引用官方文档与更新日志、信息量大，但**作者身份决定了它不是中立第三方**，本文引用时均已注明。凡官方未披露的（如 agent 循环结构、上下文压缩策略、模型与 harness 的关系），本文明确标注"未公开"，不做推测。
 :::
 
 ## 时间线速览
@@ -19,6 +19,9 @@ CodeM 的公开资料以**官方发布稿与官方更新日志**为主，截至�
 - **2026 年 7 月 15 日**：CodeM 正式发布，开放企业试用申请（[官方发布页](https://project.feishu.cn/home/news/feishu-codem)）。
 - **2026 年 8 月 17 日**：正式纳入飞书 AI 用量套餐——企业购买后成员共享 AI 额度与云沙箱权益（官方发布页）。同月管理后台新增企业与项目空间两级数据报表（据官方系对比稿引述更新日志）。
 - **2026 年 9 月**：系列更新（据官方系对比稿引述更新日志）：任务完成后可从当前上下文继续处理；飞书项目 AI 节点支持中断后保留上下文与中间产物恢复执行；沙箱可 Resume、可直接访问飞书知识库、可以 CodeM 机器人身份创建飞书文档；CLI 支持作为 ACP（Agent Client Protocol）智能体接入第三方客户端。
+- **2026 年 9 月 22 日**：CodeM Workflow 上线——把需求开发拆成需求规格、技术设计、开发实现、人工验收、发布等阶段，每个节点可设准入/准出条件，产物不合格不进入下一阶段，失败自动返工或转人工（据官方系对比稿）。
+- **2026 年 10 月 13 日**：通过信通院《智能原生软件工程 驾驭工程能力成熟度》评估，获全域 L4 协同自治级，为该评估 2026 年度最高级别（据官方系对比稿）。
+- **2026 年 10 月 29 日**：CodeM 新品发布会发布「协作模式」——官方更新日志的表述是"从个人助手升级为云端常驻的团队数字同事"：群里 @ CodeM 即可派活、盯进度，任务跑在同一台共享云端设备上，成员在同一话题下接力协作，自动沉淀组织记忆（[飞书项目官方更新日志](https://project.feishu.cn/home/blogs/newsbriefing)，本页已直接核实；发布会细节如 7×24 待命、自动生成每日工作日记，据官方系对比稿）。
 
 ## 核心命题：上下文不是 repo，是企业工作流
 
@@ -126,3 +129,5 @@ CodeM 目前是本站案例中**官方工程披露最少**的一个，以下 har
 
 - [飞书 CodeM 官方发布页（2026-07-15，本页已直接核实）](https://project.feishu.cn/home/news/feishu-codem)——发布日期、群@启动流程、六种触发入口、沙箱/分级授权/动态 Token/人工确认/留痕、2026-08-17 纳入飞书 AI 用量套餐
 - [飞书项目官方 CSDN：飞书 CodeM vs 阿里 Qoder CN 对比（2026，官方系账号，倾向性需自辨）](https://blog.csdn.net/Feishu_project/article/details/165886626)——单 Agent 全流程闭环、AI 节点"无人值守修 Bug"、云端/自有双形态沙箱、模型策略（glm5.3/deepseekv4pro/豆包 seed、无 BYOK）、管理后台指标（含人工介入率）、8–9 月更新日志（Resume、知识库访问、ACP 接入）
+- [飞书项目官方更新日志（2026 年 10 月条目，本页已直接核实）](https://project.feishu.cn/home/blogs/newsbriefing)——CodeM 从"个人助手"升级为"云端常驻的团队数字同事"
+- [飞书项目官方博客园账号：CodeM vs 腾讯 CodeBuddy 企业版（2026-10-26，官方系账号，倾向性需自辨）](https://www.cnblogs.com/feishu-project/p/23443955/feishu-codem-vs-code-buddy)——CodeM Workflow（2026-09-22）、信通院 L4 评估（2026-10-13）、10 月 29 日协作模式发布会细节

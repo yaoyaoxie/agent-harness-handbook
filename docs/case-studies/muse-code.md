@@ -1,6 +1,6 @@
 ---
 title: Muse Code 案例
-dataAsOf: 2026-10
+dataAsOf: 2026-12
 description: 剖析 Meta 终端 coding agent Muse Code 的 harness：与底座模型 Muse Spark 联合训练的 co-design 范式、扇出到隔离 git worktree 的持久子代理、append-only event log 带来的崩溃恢复与决策留痕、默认开启的 OS 沙箱与审批制，以及"用数据换折扣"的双轨定价——2026 年下半年最有范式意义的一次发布。
 ---
 
@@ -17,7 +17,7 @@ Meta 官方博客（research.meta.ai）与开发者文档在本页写作环境�
 ## 时间线速览
 
 - **2026 年 8 月 5 日**：Muse Code beta 与 Muse Spark 1.2 同步发布，macOS / Linux 终端可用，安装命令为一行 `curl | bash`（[GIGAZINE](https://gigazine.net/gsc_news/en/20260806-meta-muse-code/)、[VentureBeat](https://venturebeat.com/orchestration/meta-enters-the-ai-coding-wars-with-muse-spark-1-2-and-muse-code-with-persistent-async-background-agents)）。
-- **2026 年 8 月 10 日**：据报道扎克伯格宣布计划开源 Muse Spark 1.2 权重；截至 10 月权重仍未放出，应视为"已宣布、未交付"（[Codersera](https://codersera.com/blog/muse-code-complete-guide-2026/)）。
+- **2026 年 8 月 10 日**：据报道扎克伯格宣布计划开源 Muse Spark 1.2 权重；该承诺最终以另一种形态兑现——10 月 15 日 Meta 发布开放权重模型 **Muse Spark Open**（816B 总参、约 42B 激活、1M 上下文、原生多模态，官方称"迄今最强美国开放权重模型"；并非字面上的 Spark 1.2 权重，而是另起的 Open 型号）（[Codersera](https://codersera.com/blog/muse-code-complete-guide-2026/)、[EveryTik 发布报道](https://www.everytik.com/content/articles%3Apc9i2slzo974icbbk56tsgz6)）。
 - **2026 年 9 月 1 日**：正式转正（GA），同日发布 SDK 开发者预览（TypeScript）、同机会话间消息、子代理工作流编排与 $5/$15/$50 三档月度订阅（[AQ](https://aq.dev/agents/muse-code/)）。
 - **2026 年 9 月 2 日**：Muse Spark 1.3 开始向 Muse Code 与 Model API 推送，官方口径为长程与 agentic 表现提升、同等工作约省 20% 工具调用与 25% token（[AQ](https://aq.dev/agents/muse-code/)）。
 - **2026 年 9 月 16 日**：原生 Windows 版本发布，无需 WSL（[jacar.es](https://jacar.es/en/muse-code-meta-terminal-agent/)、[AQ](https://aq.dev/agents/muse-code/)）。

@@ -21,6 +21,10 @@ description: 动手搭建 agent 评测的完整路径：单元级、轨迹级、
 2. **轨迹 vs 结果 → 你不能只测一层。** 最终结果对了不代表过程健康（可能瞎猫碰上死耗子），结果错了也不代表全盘皆输（可能只在最后一步选错参数）。只看终态你无法定位 harness 该改哪里。
 3. **长尾 → 你不可能穷尽测试。** 传统测试追求用例覆盖代码路径，agent 的输入空间是自然语言 × 环境状态，本质上是无限的。评测集的目标从"覆盖"变成"采样真实分布"——这决定了数据集该怎么建（下文展开）。
 
+::: warning 公共榜的分数不是你的分数
+2026 年 12 月的两篇工作给"为什么要自己搭评测"补了硬证据。ReproBoundary（[arXiv:2612.03381](https://arxiv.org/abs/2612.03381)）让 9 种模型-agent 组合复现 47 篇 AI 论文的固定实验，423 次运行里仅 23.9% 达到执行成功标准，且同一基座模型换 harness 结果显著不同——**公开分数是"模型 × harness"的联合测量，落到你的 harness 上必须重测**。《Long-Horizon Security, Short-Horizon Benchmarks》（[arXiv:2612.26529](https://arxiv.org/abs/2612.26529)）编目了 150 个 agent 安全/护栏基准，发现各基准给出的系统排名几乎互不一致（Kendall's W = 0.10），且无一落在"部署证据"象限——安全结论尤其不能抄榜单。两篇合起来，正是本页"评测集从真实失败回流、判定器自己校准"这条纪律的外部理由。
+:::
+
 ## 评测三层：各自断言什么
 
 把"评测 agent"这个笼统诉求拆成三层，每层的断言对象、写法和成本完全不同：
@@ -220,3 +224,5 @@ CI 集成的工程细节只有三个：API key 走 secrets 管理；评测产物
 - [inspect_ai（GitHub）](https://github.com/UKGovernmentBEIS/inspect_ai)——UK AI Security Institute 的 Task/Solver/Scorer 评测框架，前沿实验室系统卡评测的常用底座
 - [Braintrust 官方文档](https://www.braintrust.dev/docs)——生产轨迹转数据集、实验对比的商业平台
 - [OpenAI Evals（GitHub）](https://github.com/openai/evals)——早期开源 eval 框架与注册表，适合参考其 case/判定器的组织方式
+- [ReproBoundary (arXiv:2612.03381)](https://arxiv.org/abs/2612.03381)——47 篇论文复现任务、423 次运行仅 23.9% 执行成功；同一基座模型换 harness 结果显著不同
+- [Long-Horizon Security, Short-Horizon Benchmarks (arXiv:2612.26529)](https://arxiv.org/abs/2612.26529)——150 个安全/护栏基准排名互不一致（Kendall's W = 0.10）的系统性批判

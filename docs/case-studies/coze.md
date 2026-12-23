@@ -1,6 +1,6 @@
 ---
 title: 案例：扣子（Coze）
-dataAsOf: 2026-10
+dataAsOf: 2026-12
 description: 拆解字节跳动扣子的 harness 设计——把循环、工具、记忆、规划、子代理全部做成可视化产品功能的「平台型」路线，与 Claude Code 的 CLI 原语型构成设计空间的两极，以及低代码 harness 的能力天花板在哪里。
 ---
 
@@ -85,10 +85,11 @@ Coze Studio 的开源 README 里有一句很能说明设计意图的话：在扣
 
 扣子的商业化是典型云厂商打法（[官方计费公告](https://docs.coze.cn/guides_billing_rules_adjustment)、[火山引擎专业版控制台](https://console.volcengine.com/common-buy/veCoze_Pro%7C%7C7291580783171539244)）：
 
-- **订阅套餐制**（2025 年 4 月起）：个人免费版 / 个人进阶版 / 团队版 / 企业版四档，包年包月 + 按量付费混合计费，套餐积分从按天发放改为按月发放（2025 年 9 月起存量套餐分批自动升级，见[官方更新动态](https://docs.coze.cn/recent-updates)）；
-- **按量计费的内核未变**：智能体调用 0.002 元/次、知识库 10GB 内免费、模型 token 按豆包定价计，另加每日 500 资源点的免费额度（当日有效），统一用「扣子资源包」抵扣；
+- **订阅套餐制**（2025 年 4 月起）：个人免费版 / 个人进阶版 / 团队版 / 企业版起步，个人线后扩为免费、进阶、高阶、旗舰、尊享多档，包年包月 + 按量付费混合计费，套餐积分从按天发放改为按月发放（2025 年 9 月起存量套餐分批自动升级，见[官方更新动态](https://docs.coze.cn/recent-updates)）。2026 年下半年这套体系连续三变：10 月 29 日《扣子企业版下线公告》宣告现售企业版分阶段退场——企业标准版/旗舰版 11 月 30 日起停止新售，火山引擎旧版套餐（旧个人进阶版/旧企业版/旧团队版）2026 年 12 月 31 日停售，现售企业套餐 2027 年 12 月 31 日起不再支持新售与续费、超期未用自动退款，官方称正在规划新的企业套餐方案（[官方公告](https://docs.coze.cn/enterprise-plan-discontinuation-notice)，本页已直接核实；[36氪报道](https://www.36kr.com/p/4053357449811588)，第三方口径）；11 月 5 日积分单位调整（25 旧积分 = 1 新积分，购买力不变，[官方公告](https://docs.coze.cn/credits-unit-update)）；11 月 14 日个人版调价（如个人进阶版连续包月次月起 39.9 → 45 元/月，功能权益不变，[官方公告](https://docs.volcengine.com/docs/coze/coze-individual-plan-price-adjustment-notice)）；
+- **按量计费的内核未变**：智能体调用 0.002 元/次、知识库 10GB 内免费、模型 token 按豆包定价计，另加每日发放的免费额度（当日有效；2026 年 11 月 5 日起按 25 旧 = 1 新的积分单位折算），统一用「扣子资源包」抵扣；
 - **计费主体分离**：使用扣子官方模型的智能体发布到商店后，消耗由**使用者**承担，开发者不为自己的用户买单——这是典型的平台补贴供给侧、做大生态的策略；
 - 海外版则是面向个人开发者的订阅积分制（Premium lite / Premium / Premium plus 档位，见[深度剖析字节 Coze/扣子](https://mp.weixin.qq.com/s/G6G-fCt6-FWHKrBEt0nVxg)）。
+- **品牌并入 TRAE**（2026 年 12 月 11 日起）：扣子更名「TRAE 轻量版」，官网 coze.cn 迁移至 lite.trae.cn（旧网址过渡期至 2027 年 1 月 7 日），纳入 TRAE 产品与生态体系；新售套餐更名 Lite / Pro / Pro+ / Ultra（对应原个人进阶/高阶/旗舰/尊享），存量套餐权益与已部署的 API 调用地址不受影响（[官方更名公告](https://docs.coze.cn/coze-brand-upgrade-for-team)、[IT之家报道](https://www.ithome.com/1/037/209.htm)）。「扣子」作为独立品牌的时代至此结束。
 
 2025 年 7 月 26 日，字节进一步把核心引擎开源：[Coze Studio（开发平台）与 Coze Loop（罗盘，prompt 调试与评测平台）以 Apache 2.0 协议放上 GitHub](https://github.com/coze-dev/coze-studio)，后端 Golang、前端 React + TypeScript，工作流画布基于开源的 FlowGram 引擎，Agent 运行时基于 CloudWeGo 的 Eino 框架，最低 2 核 4G 可本地部署。开源回答了「平台型 harness 怕被锁定怎么办」的问题——你可以把整套低代码 harness 抱回自己机房。
 
@@ -167,3 +168,9 @@ Q4. 数据合规与私有化是硬要求吗？
 - [扣子官方文档：更新动态](https://docs.coze.cn/recent-updates)——订阅套餐制（2025-04）、积分按月发放（2025-08）、豆包渠道下线（2026-07）等官方变更记录
 - [扣子官方文档：扣子空间常见问题](https://docs.coze.cn/cozespace_coze_app_faq)——2026-05-29 扣子 3.0 发布与核心特性
 - [IT之家：扣子 Coze 3.0 版本上线（2026 年 6 月）](https://www.ithome.com/0/958/372.htm)——多人多 Agent 协作、接入 Claude Code / Codex CLI / OpenClaw 等本地 Agent
+- [扣子官方：企业版下线公告（2026-10-29）](https://docs.coze.cn/enterprise-plan-discontinuation-notice)——企业标准版/旗舰版停止新售与分阶段下线时间表
+- [扣子官方：积分单位调整公告（2026-11-05 生效）](https://docs.coze.cn/credits-unit-update)——25 旧积分 = 1 新积分
+- [火山引擎：个人版套餐价格调整公告（2026-11-12）](https://docs.volcengine.com/docs/coze/coze-individual-plan-price-adjustment-notice)——11-14 起个人进阶/高阶/旗舰/尊享四档调价与积分额度调整
+- [扣子官方：更名 TRAE 轻量版及访问地址变更公告（2026-12-11 生效）](https://docs.coze.cn/coze-brand-upgrade-for-team)——coze.cn → lite.trae.cn、套餐更名 Lite/Pro/Pro+/Ultra
+- [IT之家：扣子品牌 12 月 11 日起升级为 TRAE 轻量版（2026-12-04）](https://www.ithome.com/1/037/209.htm)——纳入 TRAE 产品与生态体系
+- [36氪：字节 AI 大收拢——Coze 企业版退场（2026-11-03）](https://www.36kr.com/p/4053357449811588)——企业版下线的战略背景（第三方口径）

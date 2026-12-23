@@ -19,7 +19,7 @@ Agent Harness 的每一块组件——循环、工具、记忆、规划、评测
 - [阅读路径](/papers/paths) — 三条按目标排好顺序的阅读路线（4 小时 / 2 周 / 1 周）
 - [经典论文精读](/papers/core-papers) — ReAct、MRKL、Toolformer、Reflexion、Generative Agents、Voyager、SWE-agent 七篇逐篇精读：问题、机制、实验结论、对 harness 设计的启示
 - [论文地图](/papers/map) — 按主题分组的完整学术地图，附范式迁移时间轴
-- [前沿进展](/papers/frontier) — 2025–2026 年的六条研究主线：长时程执行、上下文工程、记忆基础设施、多智能体、自我改进、评测纪律
+- [前沿进展](/papers/frontier) — 2025–2026 年的九条研究主线：长时程执行、上下文工程、记忆基础设施、多智能体协作、自我改进、训练内生化、架构显式化、工业界军备竞赛、评测纪律
 - [阅读纪律与 FAQ](/papers/faq) — 论文数字怎么读、引用时要注意什么
 
 ::: tip 一条建议

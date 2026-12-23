@@ -1,8 +1,8 @@
 ---
 recommended: true
 title: JD 清单：国内外大厂在招岗位
-dataAsOf: 2026-10
-description: 国内外 22 家公司 44 个 Agent/LLM 工程在招岗位完整清单（2026 年 8 月调研、10 月定向复检）：官方全文、官方标题级、聚合站快照三级来源标注，附总览速查表与失效免责说明。
+dataAsOf: 2026-12
+description: 国内外 22 家公司 44 个 Agent/LLM 工程在招岗位完整清单（2026 年 8 月调研，10 月、12 月两次定向复检）：官方全文、官方标题级、聚合站快照三级来源标注，附总览速查表与失效免责说明。
 ---
 
 # JD 清单：国内外大厂在招岗位
@@ -42,8 +42,8 @@ JD 数据的可信度取决于来源，本清单严格分三级，**引用时先
 | Cognition | Applied AI Engineer | SF / NYC / London | 官方全文 | [JD](https://jobs.ashbyhq.com/cognition/811c3f5a-b26d-4162-b49b-93890a91794d) |
 | Cognition | Deployed Engineer | SF / NYC / Austin | 官方全文 | [JD](https://jobs.ashbyhq.com/cognition/d72d584c-bb11-4b6a-b043-d81425ea884a) |
 | Cognition | Research Engineer, Post-Training | SF | 官方全文 | [JD](https://jobs.ashbyhq.com/cognition/72d3db28-07d3-4c28-b49f-1bdf6e8e0f10) |
-| Cursor (Anysphere) | Software Engineer, Agent Harness | SF / NY | 官方在招 + 镜像全文 | [JD](https://www.cursor.com/careers) |
-| Cursor (Anysphere) | Software Engineer, Agent Evaluation and Quality | SF / NY | 官方标题级 | [JD](https://www.cursor.com/careers) |
+| Cursor (Anysphere) ⚠️ | Software Engineer, Agent Harness ⚠️ 已下线（2026-12-23 巡检，见下文 Cursor 条目） | SF / NY | 官方在招 + 镜像全文 | [JD](https://www.cursor.com/careers) |
+| Cursor (Anysphere) ⚠️ | Software Engineer, Agent Evaluation and Quality ⚠️ 已下线（2026-12-23 巡检） | SF / NY | 官方标题级 | [JD](https://www.cursor.com/careers) |
 | xAI | Backend Engineer | London | 官方全文 | [JD](https://job-boards.greenhouse.io/xai/jobs/4991448007) |
 | Amazon AWS | Applied Scientist II, AWS Agentic AI | Santa Clara | 官方全文 | [JD](https://amazon.jobs/en/jobs/10431050/applied-scientist-ii-amazon-aws-agentic-ai-aws-ai-fundamental-research) |
 | Amazon AWS | Senior Applied Scientist, Agentic WorkSpaces AI ⚠️ 已下线 | NY / Seattle | 官方全文 | [JD](https://amazon.jobs/en/jobs/10495107/senior-applied-scientist-agentic-workspaces-ai) |
@@ -104,6 +104,8 @@ JD 数据的可信度取决于来源，本清单严格分三级，**引用时先
 ### OpenAI
 
 **Forward Deployed Engineer (FDE)**（New York City）⚠️ 已下线（2026-08-20 巡检）—— 前沿模型在战略客户侧的端到端生产部署负责人。
+
+**2026-12-23 复检：FDE 已回归且转向 Ashby 发布、薪资带官方披露。** OpenAI 现行 FDE 岗（旧金山，每周 3 天办公室）官方披露 $185,000–$300,000 + equity，另有 Forward Deployed Software Engineer（SF/NY/Seattle，7+ 年全栈经验）带宽最高 $325,000（12 月 2 日官方招聘板数据，经[第三方逐条核对](https://dev.to/landedjobs/what-is-a-forward-deployed-engineer-the-2026-guide-to-pay-requirements-and-who-is-hiring-3708)，附官方链接）。以下为 8 月抓取的原 NYC 岗 JD，职责描述仍有参考价值：
 - 职责：① 主导 discovery、technical scoping、system design、build 到 production rollout 全链路；② 以 production adoption 与 "eval-driven feedback that changes product and model roadmaps" 衡量成功；③ 亲自写代码（"Contribute directly in the code"），构建 full-stack 系统；④ 把有效模式沉淀为 tools、playbooks、building blocks；⑤ 与 Product、Research、GRC、Security、GTM 协作。
 - 要求：5+ 年工程或技术部署经验（含客户-facing）；Python/JavaScript 全栈 production 能力；"Have built or deployed systems powered by LLMs or generative models"；NYC hybrid，差旅最高 50%。
 - 薪资：JD 页未显示（第三方整理称 OpenAI SF FDE 区间 $162,000–$280,000，供参考） ｜ [JD](<https://openai.com/careers/forward-deployed-engineer-(fde)-nyc-new-york-city/>) · 官方全文
@@ -146,12 +148,16 @@ JD 数据的可信度取决于来源，本清单严格分三级，**引用时先
 
 ### Cursor（Anysphere）
 
-**Software Engineer, Agent Harness**（SF / NY）—— 与本手册主题直接同名的岗位：Cursor 全线产品 agent 体验的核心团队。
+::: warning 2026-12-23 巡检：公司被收购、产品更名、官网暂无在招岗位
+2026-08-14，SpaceX 以约 $600 亿完成对 Anysphere（Cursor 母公司）的收购（[Wikipedia](https://en.wikipedia.org/wiki/Cursor_(company))、[Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/cursor-name-gone-spacex-just-180245367.html)）；2026-11-30，Cursor 产品更名为 **Grok Build**。2026-12-23 复查 [cursor.com/careers](https://www.cursor.com/careers)：页面显示 "No open positions at this time"——下面两个 harness 岗当前均未列出，招聘入口疑似随收购迁往 SpaceX 体系（SpaceX 官网已出现面向 Grok Build/Grok API 客户交付的 Field Engineer 岗）。**保留下方 8 月抓取的 JD 原文作为技能画像参考**——"Agent Harness" 这个岗位名由 Cursor 首创，但 12 月的市场证据是它已在别处开枝散叶（见文末 2026-12 增量巡检）。
+:::
+
+**Software Engineer, Agent Harness**（SF / NY）⚠️ 已下线（2026-12-23 巡检）—— 与本手册主题直接同名的岗位：Cursor 全线产品 agent 体验的核心团队。
 - 职责：① 构建驱动 agent 体验的核心能力："agent orchestration, tools, guardrails, and model behavior tuning"；② 推进 agent harness 本身："agent loop, tools, prompts, execution environment, capabilities"，支撑 multi-agent coordination；③ 打磨默认 agent 体验（"Auto" 档位）：按需求、能力与成本做 model routing，塑造 agent 的 "personality"；④ 与基座模型厂商端到端发布新模型：integration、evaluation、rollout。
 - 要求：构建过复杂 agentic products 或基础设施；扎实工程功底与 production 交付能力；对模型与 agent 行为有 taste；加分：eval datasets/frameworks、开发者工具经验（未列学历年限硬门槛）。
 - 薪资：未公开 ｜ [官方 careers](https://www.cursor.com/careers) 确认在招；[完整 JD 镜像](https://agentic-engineering-jobs.com/jobs/cursor-anysphere-software-engineer-agent-harness-cmjVtB)（聚合站，已与官方列表交叉确认）。该岗与本手册 [什么是 Agent Harness](/guide/what-is-harness)、[Cursor 案例拆解](/case-studies/cursor) 直接对应。
 
-**Software Engineer, Agent Evaluation and Quality**（SF / NY）—— Agent 评测与质量工程岗。
+**Software Engineer, Agent Evaluation and Quality**（SF / NY）⚠️ 已下线（2026-12-23 巡检）—— Agent 评测与质量工程岗。
 - 仅确认在招标题、部门（Engineering）与地点；完整 JD 未抓取，不虚构职责。
 - [官方 careers](https://www.cursor.com/careers) · 官方标题级
 
@@ -318,11 +324,15 @@ JD 数据的可信度取决于来源，本清单严格分三级，**引用时先
 
 **阿里巴巴（通义实验室）— 大模型 Post-training 算法工程师-通义千问**（地点未确认）—— 官方招聘站可确认岗位名、招聘方与社招通道，页面 JS 渲染正文未抓到。｜ [JD](https://careers-tongyi.alibaba.com/off-campus/position-detail?lang=zh&positionId=7000031509) · 官方标题级
 
-**DeepSeek（深度求索）— Agent 方向在招岗位**（北京/杭州）—— [官方人才页](https://talent.deepseek.com/)仅列出岗位名称/类别/城市，无 JD 正文，不补写。与 Agent/应用工程相关的在招项：
+**DeepSeek（深度求索）— Agent 方向在招岗位**（北京/杭州）—— [官方人才页](https://talent.deepseek.com/)仅列出岗位名称/类别/城市，无 JD 正文，不补写。与 Agent/应用工程相关的在招项（2026-12-23 复查）：
 - **Agent Harness 团队**（全栈开发/算法，北京/杭州）
-- **Agent Infra 研发工程师**（全栈开发/算法，北京/杭州）
-- **服务端开发工程师（线上核心服务/Agent 后端/数据仓库）**（北京/杭州）
-- 另有 Code Agent 数据工程师（模型数据策略，北京）、通用 Agent 数据产品经理（办公/生活/搜索）｜ 官方标题级
+- **Agent 平台开发工程师**（全栈开发/算法，北京/杭州）——12 月复查时在招，8 月清单未收录
+- **Agent 弹性计算研发工程师**（全栈开发/算法，北京/杭州）
+- **Agent 训练框架工程师**（深度学习，北京）——12 月复查时在招，8 月清单未收录
+- **数仓基建工程师**（全栈开发/算法，北京/杭州）
+- 另有 Agent 数据策略工程师（芯片/安全/游戏/具身等，模型数据策略，北京）｜ 官方标题级
+
+注：8 月收录的「Agent Infra 研发工程师」「服务端开发工程师（线上核心服务/Agent 后端/数据仓库）」两个条目在 2026-12-23 复查时已不在官方人才页列表中。
 
 ### 聚合站快照条目（低可信度 ⚠️，注意甄别）
 
@@ -399,12 +409,38 @@ JD 数据的可信度取决于来源，本清单严格分三级，**引用时先
 
 **行业背景（9–10 月，与招聘需求直接相关）：** Cognition 年化收入 9 月 25 日突破 $10 亿、同月以约 $480 亿估值完成新融资；Manus 2.0（9-28）围绕自研 harness "Cascade" 整体重构并推出常驻个人 agent 产品 Cue；OpenAI DevDay（9-29）发布常驻 agent "Dots"；DeepSeek 于 8 月 13 日将内部 harness 开源为 [dsh](https://github.com/deepseek-ai/deepseek-harness)（MIT，"Agent = Model + Harness"）。需求侧的推动力有增无减。
 
+## 2026-12 增量巡检：岗位名继续扩散，第一家“退场”的也出现了
+
+2026-12-23 对关键官方渠道做了第三次定向复检（仍为抽查而非全面重抓）。结论：**harness 设岗的势头没有停，但市场开始分化——有的公司在加岗，有的连公司都被买走了。**
+
+**官方渠道确认在招（12 月仍在更新）：**
+
+| 公司 | 岗位 | 核实来源 |
+| --- | --- | --- |
+| 字节跳动 | Agent Harness 工程师-AI 数据与安全（JD 与 8 月一致） | [官方 JD](https://jobs.bytedance.com/experienced/position/7651517511770818869/detail)（2026-12-23 打开确认） |
+| 小红书 | Agent Harness 工程师（JD 与 8 月一致） | [官方 JD](https://job.xiaohongshu.com/social/position/20778)（2026-12-23 打开确认） |
+| 腾讯 | 混元 AI Agent Harness Engineer（页面显示 2026-12-15 更新）；WorkBuddy-Agent Harness 研发/算法工程师（2026-12-10 更新） | [官网搜索 "harness"](https://careers.tencent.com/search.html?keyword=harness)：共 37 个匹配职位 |
+| DeepSeek | Agent Harness 团队（另新增 Agent 平台开发工程师、Agent 训练框架工程师，见上文条目） | [官方人才页](https://talent.deepseek.com/)（2026-12-23 复查） |
+| Anthropic | Applied AI Engineer（Enterprise Tech $200K–$320K、London £225K–£240K，带宽与 8 月一致）；另在招 Staff FDE $280K–$320K | [JD](https://job-boards.greenhouse.io/anthropic/jobs/5057647008)（2026-12-23 打开确认）；Staff FDE 见 [Greenhouse](https://job-boards.greenhouse.io/anthropic/jobs/5449229008) |
+| OpenAI | FDE 回归（转 Ashby 发布），SF $185K–$300K + equity 官方披露 | [JD](https://jobs.ashbyhq.com/openai/967f94aa-1706-4dba-ac89-bfbc2c38b688)（12-02 第三方逐条核对，附官方链接） |
+
+**三个值得单独说的变化：**
+
+1. **Harness 岗位族长出了产品岗。** 腾讯 WorkBuddy 11–12 月新增「Agent Harness 策略产品经理」（深圳，11-27/12-10 两次更新）——职责是围绕上下文流转与任务执行设计 Agent 策略体系、搭建评测数据集。harness 从纯工程岗扩展成「工程 + 算法 + 产品」的岗位族，这是第一次。
+2. **腾讯 harness 岗 JD 出现新的方向词。** 12 月 10 日更新的 WorkBuddy harness 岗把 **Harness Self-Evolution（harness 闭环自进化）、Long-Horizon（长链路稀疏反馈任务）、Long-term Memory（长期记忆与经验内化）** 写成明确的研究方向——8 月词频表里的「运行时/评测/可观测」之外，「自进化」开始进 JD。
+3. **Cursor 退场，title 扩散到圈外。** Cursor 被 SpaceX 收购、产品更名 Grok Build、careers 页清空（见上文 Cursor 条目）；同期 "Agent Harness" 作为岗位名出现在更多公司：NVIDIA 12 月在招 Senior Software Architect（Agent Harness 方向，[聚合站镜像](https://hiringcafe.com/job/senior-systems-engineer-agentic-ai-nvidia-austin-texas-nf8y5twiftrgouej)，⚠️ 第三方口径）；Savvy、NinjaTech、EnCharge AI、Viktor 等中小厂挂出 "Agent Harness Engineer"（聚合站口径 ⚠️）；Oracle 官方在招 Principal Platform Software Engineer 职责含 "Evolve the agent harness"（[官方 JD](https://careers.oracle.com/en/sites/jobsearch/job/352488)，12-02 发布）；JPMorgan Chase 官方开出 Lead Software Engineer - Agentic AI（Jersey City，$156,750–$215,000，[官方 JD](https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/210806384/)，12-04 发布）——agentic/harness 工程正式进入银行与数据库巨头的官方岗位序列。
+
+**市场量级（第三方口径，方法透明）：** 12 月 2 日对 29 家公司官方招聘板（Greenhouse/Ashby/Lever 公开 API）的逐条统计显示，FDE 族岗位（含 Applied AI、Deployment Strategist 等相邻 title）共 338 个在招，美国 IC 岗官方带宽从 Palantir 的 $135K 到 Figma 的 $376K；Lightcast 数据（Fortune，2026-09）称 FDE 类岗位 1–8 月增长超 1000%、广告薪资中位数 $188K+。来源：[landed 的 FDE 市场盘点](https://dev.to/landedjobs/what-is-a-forward-deployed-engineer-the-2026-guide-to-pay-requirements-and-who-is-hiring-3708)（逐条附官方链接，可信度中—高）。与 10 月复检的「260 个 FDE 岗、中位带宽 $180K–$250K」口径不同、不可直接比较，但方向一致：**带宽没有收缩，上限还在抬高。**
+
+**国内大盘（机构报告口径）：** 脉脉《2026 年度新经济人才趋势报告》（2026-12-15 发布）：1–10 月新发 AI 岗位量同比 +173.1%，占全部新发岗位的 41.6%；AI 岗位平均月薪 60,691 元（同比 +5.7%）；**Agent 开发位居热招技术岗榜首**，Agent 开发、Agent 记忆两类岗位分别扩招 397.7% 和 378.7%；19.5% 的招聘方表示愿为 AI 能力强的求职者突破原定薪资区间。来源：[新京报贝壳财经报道](https://www.sohu.com/a/1115306034_616824)、[AiBase 摘要](https://news.aibase.com/zh/news/32867)。
+
 ## 数据说明与免责
 
 - **检索日期：2026 年 8 月**（国内 2026-08-11，国外 2026-08-11 至 08-12）。调研原始记录存于本仓库 `.scratch/jd-research/`（`intl.md` / `cn.md`）。
 - **岗位会下架。** 招聘市场是流动快照：本文写成时 Anthropic 另一知名岗位 "Forward Deployed Engineer, Applied AI"（greenhouse jobs/4985877008）页面已疑似下架未收录。**所有链接以各公司官方 careers 页当前状态为准**，失效请到官方招聘站按岗位名搜索。
 - **2026-08-20 复检**：对全部 43 条外链做了可用性巡检，5 个岗位已关闭（OpenAI FDE 纽约、OpenAI Applied AI 研究工程师、Microsoft 医疗 FDE、Amazon Agentic WorkSpaces、Notion FDE 日本——后者为聚合站快照 404），正文中已逐一标注「已下线」；其余链接仍可访问。岗位关闭不影响 JD 内容的参考价值——技能画像是慢变量。
 - **2026-10-15 定向复检**：抽查腾讯、阿里校招、DeepSeek、Cursor 等关键官方渠道（结果见上文增量巡检一节），确认 harness 类岗位 9 月继续扩编；8 月清单未逐一重抓，个别岗位可能已下架，请以官方站为准。
+- **2026-12-23 定向复检**：复检字节、腾讯、小红书、DeepSeek、Anthropic、Cursor 等关键官方渠道（结果见上文「2026-12 增量巡检」）。主要状态变化：Cursor 两个 harness 岗随公司被收购、产品更名而下线；DeepSeek 人才页 Agent Infra/服务端开发条目消失，新增 Agent 平台开发、Agent 训练框架两个条目；其余抽查岗位（字节、小红书、腾讯混元、Anthropic 两岗）均在招且 JD 未变。
 - 国内岗位薪资普遍未披露；标注 ⚠️ 的快照条目（含蚂蚁、MiniMax 的薪资数字）未经官方确认，请勿作为谈薪依据。
 - 聚合站快照可能滞后于官方更新；若官方页与快照冲突，以官方页为准。
 

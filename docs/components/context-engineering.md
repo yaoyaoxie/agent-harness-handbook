@@ -103,6 +103,8 @@ Agent 的上下文天然就是"碎片式组装"的：来自不同文档、不同
 
 一个容易被忽略的对冲原则同样来自 Manus：**别把错误清出上下文。** 清理轨迹、隐藏失败，会让模型失去"这件事试过、不行"的证据，从而重复踩坑。失败的工具调用连同报错留在上下文里，是模型自我修正的先决条件。压缩策略要丢的是"冗余的成功细节"，而不是"失败的事实"。
 
+这条"可恢复优于有损"的原则在 2026 年 11 月拿到了第一组消融数据：《Demystifying the Autoresearch Harness》（[arXiv:2611.28244](https://arxiv.org/abs/2611.28244)）把自进化科研 agent 的上下文管理策略单独消融，发现**保留可独立访问的历史尝试记录优于滚动摘要**，其中 context folding（折叠冗长历史、保留可再展开的索引）在全部六个设置上最优，最高超出截断基线 19.2%。它和上面的外置原则是同一条：压缩时丢掉的是内容，留下的是能找回内容的钩子。更完整的消融结果见[前沿进展](/papers/frontier)的自我改进主线。
+
 ## KV cache：为什么稳定前缀值钱
 
 上下文工程不只是质量游戏，还是成本游戏。agent 工作负载有一个独特的经济性：输入极长、输出极短。Manus 报告的平均输入输出比约 **100:1**——每一步都是把整段历史重新 prefill 一遍，只为产出一个几十 token 的工具调用。
@@ -180,3 +182,4 @@ Manus 把这条做成了显式机制：处理复杂任务时，agent 会创建�
 - [Manus: Context Engineering for AI Agents — Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)——KV cache 命中率、mask-don't-remove、文件系统作为上下文、"错误留在上下文里"
 - [LLMs Get Lost in Multi-Turn Conversation (arXiv:2505.06120)](https://arxiv.org/abs/2505.06120)——Microsoft/Salesforce：多轮碎片式信息导致平均 39% 性能下跌
 - [Databricks: Long Context RAG Performance of LLMs](https://www.databricks.com/blog/long-context-rag-performance-llms)——模型在远未填满窗口时性能即开始下滑的实证
+- [Demystifying the Autoresearch Harness (arXiv:2611.28244)](https://arxiv.org/abs/2611.28244)——context folding 优于滚动摘要、最高超出截断基线 19.2% 的消融证据

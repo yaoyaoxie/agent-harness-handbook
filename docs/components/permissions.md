@@ -62,6 +62,8 @@ Claude Code 的权限系统是这条光谱上最完整的参考实现，值得�
 
 规则按工具名 + 参数模式匹配，优先级是 **deny > ask > allow**：哪怕用户已经把 `Bash` 整个放进了白名单，一条 `deny: ["Read(./.env)"]` 仍然能钉死 `.env` 文件的读取。这个优先级方向是对的——规则系统的默认姿态应该是"收紧的权限永远优先于放宽的权限"，否则一条宽 rule 就会悄悄废掉所有安全边界。
 
+这套"三级判定 + 分层配置"的形状正在被其他厂商独立复现：Kimi Code CLI 在 2026 年 11 月的 v2.6.0 把权限规则做成了可持久化配置（会话启动时自动加载用户级与项目级规则，判定同样分为拒绝、询问、放行三级），12 月的 v2.10.0 又加入组织级指令下发——与 Claude Code 的企业管理级 settings 同构。**"护栏从个案判断沉淀为可配置策略"已不是一家之见，而是 2026 年底的行业收敛方向。**完整的版本演化过程（包括 9 月危险命令护栏先加后撤的反复）见 [Kimi Code 案例](/case-studies/kimi-code)。
+
 ### Hooks：不靠模型自觉的护栏
 
 第三层是 [hooks](https://docs.anthropic.com/en/docs/claude-code/hooks)：在工具调用的生命周期的关键节点（`PreToolUse`、`PostToolUse`、`UserPromptSubmit`、`Stop` 等）执行用户配置的 shell 命令，把 harness 的行为挂到确定性的代码上。
@@ -212,6 +214,7 @@ Willison 的判断很直白，也值得全文引用：**我们还不知道如何
 - [子 Agent](/components/subagents)——子代理的权限收敛
 - [可观测性](/components/observability)——权限事件日志与事后审计
 - [Claude Code 案例](/case-studies/claude-code)——四种模式 + hooks + 沙箱的完整产品设计
+- [Kimi Code 案例](/case-studies/kimi-code)——权限规则持久化、三级判定与组织级指令的版本演化样本
 - [OpenHands 案例](/case-studies/openhands)——容器化 sandboxed runtime 的另一种解法
 - [常见陷阱](/practice/pitfalls)——审批疲劳、yolo 滥用等反模式
 

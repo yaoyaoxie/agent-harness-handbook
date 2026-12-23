@@ -1,6 +1,6 @@
 ---
 title: 案例：Dify
-dataAsOf: 2026-10
+dataAsOf: 2026-12
 description: 拆解 Dify 的 harness 设计——把 agent 循环、RAG 管线、工具插件与模型适配层做成「可自托管的中间件」，以及它在 LangGraph（代码框架）与扣子（托管 SaaS）之间的谱系位置。
 ---
 
@@ -79,7 +79,7 @@ Dify 的工具层经历过一次重要的架构重构，理解它对理解「平
 
 双向 MCP 的含义值得停下来想一下：Dify 不再只吞噬外部能力，它自己编排出来的流程也变成了别人 harness 里的[工具](/components/tools)。平台之间开始用同一个协议互插——这是「harness 中间件化」最明确的信号。
 
-2026 年下半年的演进则围绕「把 agent 当一等公民」补基础设施。[v1.17.0](https://github.com/langgenius/dify/releases/tag/1.17.0)（2026 年 8 月）一口气上了四件 harness 味很浓的东西：agent 的 shell/代码执行新增 **E2B 云端沙箱后端**（本地沙箱之外的选项，随附 `docker-compose.e2b.yaml`）；**构建期 Home 快照**——agent 发布时捕获沙箱文件系统状态（已装依赖、准备好的文件），后续运行从快照恢复，保证每次启动环境一致；**工作区级 Skill 管理**——可复用、可版本化的能力包，带 draft → publish → version 生命周期和 Web 编辑器；**上下文感知的历史压缩**——按模型有效窗口分层处理（先清旧工具结果、再摘要旧历史），让长任务不撑爆上下文。同期插件市场完成改版（创作者主页、目录重构），官方还专文讨论插件生态的安全与治理（[Dify 博客](https://dify.ai/blog)）。截至 2026 年 10 月，最新版本为 [v1.17.1](https://github.com/langgenius/dify/releases)（2026 年 9 月 10 日，以修复为主，另含知识库 API key 按数据集授权等权限细化）。
+2026 年下半年的演进则围绕「把 agent 当一等公民」补基础设施。[v1.17.0](https://github.com/langgenius/dify/releases/tag/1.17.0)（2026 年 8 月）一口气上了四件 harness 味很浓的东西：agent 的 shell/代码执行新增 **E2B 云端沙箱后端**（本地沙箱之外的选项，随附 `docker-compose.e2b.yaml`）；**构建期 Home 快照**——agent 发布时捕获沙箱文件系统状态（已装依赖、准备好的文件），后续运行从快照恢复，保证每次启动环境一致；**工作区级 Skill 管理**——可复用、可版本化的能力包，带 draft → publish → version 生命周期和 Web 编辑器；**上下文感知的历史压缩**——按模型有效窗口分层处理（先清旧工具结果、再摘要旧历史），让长任务不撑爆上下文。同期插件市场完成改版（创作者主页、目录重构），官方还专文讨论插件生态的安全与治理（[Dify 博客](https://dify.ai/blog)）。此后保持约两周一个 minor 的节奏：截至 2026 年 12 月，最新版本已到 v1.21.0（1.19.0 于 11 月 4 日、1.20.0 于 11 月 18 日发布，版本号与日期据 [Freedom.Tech 的版本追踪](https://freedom.tech/posts/2026-12-11-dify-1-21-0/)；GitHub API 本机不可达，未能逐条核对 release notes）。
 
 ## 模型中立：把「换模型」做成日常操作
 
@@ -162,6 +162,7 @@ Dify 采用的是「Dify Open Source License」——**基于 Apache 2.0，但�
 - [Dify v1.6.0: Built-in Two-Way MCP Support（官方博客，2025 年 7 月）](https://dify.ai/blog/v1-6-0-built-in-two-way-mcp-support)——原生双向 MCP：消费 MCP 工具与把应用暴露为 MCP server
 - [Why We Redesigned Dify's Agent?（官方博客，2026 年 8 月）](https://dify.ai/blog/why-we-redesigned-dify-agent)——新 Agent 采用 ReAct 循环 + Bash + 隔离沙箱、Build Mode、向 CLI agent 移交任务、workflow 作为协调层的定位
 - [Dify v1.17.0 Release Notes（GitHub，2026 年 8 月）](https://github.com/langgenius/dify/releases/tag/1.17.0)——E2B 沙箱后端、Home 快照、Skill 管理、历史压缩
-- [Dify Releases（GitHub）](https://github.com/langgenius/dify/releases)——版本列表；截至 2026-10 最新为 v1.17.1（2026-09-10）
+- [Dify Releases（GitHub）](https://github.com/langgenius/dify/releases)——版本列表；截至 2026-12 最新约 v1.21.0（12 月中旬）
+- [Freedom.Tech：Dify 1.21.0 版本记录（2026-12-11）](https://freedom.tech/posts/2026-12-11-dify-1-21-0/)——1.19.0（11-04）/1.20.0（11-18）/1.21.0 的发布节奏
 - [Dify Open Source License（仓库 LICENSE 文件）](https://github.com/langgenius/dify/blob/main/LICENSE)——Apache 2.0 附加条款原文：多租户限制与前端标识保留
 - [Building effective agents（Anthropic，2024 年 12 月）](https://www.anthropic.com/engineering/building-effective-agents)——workflow 与 agent 的二分法，Dify 双编排模式的理论对应物

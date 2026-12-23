@@ -1,6 +1,6 @@
 ---
 title: DeepSeek Harness 案例
-dataAsOf: 2026-10
+dataAsOf: 2026-12
 description: 剖析 DeepSeek 开源的 agent harness「dsh」——「Everything is a plugin」不是口号而是架构事实：模型适配器、工具注册表、会话、沙箱、存储乃至 agent 循环本身全部是 Cordis 插件。它与 Claude Code 的垂直整合路线构成设计空间的另一极，也是 meta-harness 思路的第一个大规模开源对照实验。
 ---
 
@@ -10,7 +10,7 @@ description: 剖析 DeepSeek 开源的 agent harness「dsh」——「Everything
 
 它引起轰动的原因不在功能，而在架构宣言：**Everything is a plugin（万物皆插件）**。模型适配器是插件，工具注册表是插件，会话、沙箱、存储是插件，**agent 循环本身也是插件**。支撑这套架构的底座是一个叫 Cordis 的插件内核——一个把"插件架构"本身写成论文（*A Programming Paradigm for Spatiotemporal Composability*）的元框架。
 
-热度数据能说明这个方向踩中了什么：据第三方报道，开源两天 GitHub stars 即达约 9.5 万，六天超过 12 万（[知乎专栏的统计](https://zhuanlan.zhihu.com/p/2073711065519675213)），一个月后来到约 24 万（[博客园](https://www.cnblogs.com/itech/p/23166003)）；开源仅两天，社区就长出了七百多个第三方插件（[aistar.cool 的盘点](https://blog.aistar.cool/blog/dsh-8-plugins-i-installed)）。这些数字全部来自第三方统计，无法逐一复核，但数量级本身已经是信号。
+热度数据能说明这个方向踩中了什么：据第三方报道，开源两天 GitHub stars 即达约 9.5 万，六天超过 12 万（[知乎专栏的统计](https://zhuanlan.zhihu.com/p/2073711065519675213)），一个月后来到约 24 万（[博客园](https://www.cnblogs.com/itech/p/23166003)），四个月后（2026 年 12 月 12 日读数）约 29.4 万 stars、3.7 万 forks，npm 周下载约 71 万（GitHub API 与 npm registry 读数，经[第三方逐版拆解](https://oldbird.run/article/dsh-0-3-0-rc-1/)转引）；开源仅两天，社区就长出了七百多个第三方插件（[aistar.cool 的盘点](https://blog.aistar.cool/blog/dsh-8-plugins-i-installed)），生态基础设施也在补齐——出现了按日扫描新增插件安全性的社区插件中心（[DSH Developer Hub 安全日报](https://www.dsh.so/zh/security-reports/daily/2026-11-14/)，第三方运营）。这些数字全部来自第三方统计，无法逐一复核，但数量级本身已经是信号。
 
 ::: info 为什么这个案例重要
 在 [模型与 Harness](/guide/model-vs-harness) 中我们说 "Agent = Model + Harness"。此前的案例——[Claude Code](/case-studies/claude-code)、[Cursor](/case-studies/cursor)、[Aider](/case-studies/aider)——都是**产品**：harness 是厂商写死的骨架，用户最多在外围扩展。DeepSeek Harness 是第一个把"Agent = Model + Harness"这个公式直接做成**开源运行时**的项目：模型可换，harness 的每一层也可换。它是 [frontier 综述](/papers/frontier)里 Anthropic "meta-harness" 设想的第一个大规模开源对照。
@@ -78,7 +78,7 @@ dsh 的运行时组织形式是**插件树**：启动器按 profile（一份具�
 
 可组合性的账单同样清晰，且 dsh 自己从不掩饰：
 
-- **破坏性变更是常态而非事故。** README 明写 "THERE WILL BE COMPATIBILITY-BREAKING CHANGES"。插件生态越繁荣，内核每次破坏性变更的波及面越大——这是 VS Code 用多年才趟平的治理问题，dsh 把它压缩进了几个月。
+- **破坏性变更是常态而非事故。** README 明写 "THERE WILL BE COMPATIBILITY-BREAKING CHANGES"。插件生态越繁荣，内核每次破坏性变更的波及面越大——这是 VS Code 用多年才趟平的治理问题，dsh 把它压缩进了几个月。发布四个月后这句话仍在字面意义上兑现：2026 年 8 月至 12 月仓库共发布 52 个版本，正式版仍是 0 个；12 月 12 日的 0.3.0-rc.1 一次性移除声明式 `agents` 配置、把 Session 拆成生命周期/数据/前端投影三层、收紧 Node 版本下限（`^24.22.3 || >=26.13.1`）并把 Cordis 内核升到 4.0，旧插件成批需要适配（[更新日志拆解](https://oldbird.run/article/dsh-0-3-0-rc-1/)、[升级避坑指南](https://news.qiniu.com/articles/dsh-0-3-0-rc-1-upgrade-pitfalls-node-24-session-api-plugins)，均为第三方技术分析）。
 - **组合自由意味着组合责任。** 当一切可替换，"我的 agent 为什么行为诡异"的答案空间就从"产品 bug"扩展到了"插件 A × 插件 B × 模型 C 的交互"。调试责任被分散到了一个没有统一质量门槛的生态里——插件质量参差、生态碎片化的风险，社区观察者自己也在提（据[知乎专栏](https://zhuanlan.zhihu.com/p/2073711065519675213)的直言："不是因为它今天能投产，是因为它的架构方向"）。
 - **没有垂直整合，就没有协同调优的复利。** Claude Code 的工具描述是为 Claude 的行为习惯磨出来的；dsh 的模型适配器要同时迁就多家模型的脾气，任何单一模型上的峰值体验都很难追平垂直整合产品。它卖的不是"今天最好用"，是"明天不被锁死"。
 - ** stars 不等于可用性。** 二十几万 stars 投的是架构方向的票，不是生产就绪的票。developer preview 阶段把它当研究对象和二次开发底座是合理的，当生产力工具则需要自担风险。
@@ -112,3 +112,6 @@ dsh 的运行时组织形式是**插件树**：启动器按 profile（一份具�
 - [aistar.cool：开源两天，我装了这 8 个插件](https://blog.aistar.cool/blog/dsh-8-plugins-i-installed)——开源时间（2026-08-13）、两天七百多个社区插件（第三方统计）
 - [知乎专栏：DeepSeek Harness 是个半成品吗](https://zhuanlan.zhihu.com/p/2073711065519675213)——"6 天 121k stars"（第三方统计，本文仅引数量级）
 - [博客园：DeepSeek Harness 桌面端发布](https://www.cnblogs.com/itech/p/23166003)——桌面端 2026 年 9 月底发布、"约 24 万 stars"（第三方统计）
+- [oldbird.run：DeepSeek Harness 0.3.0-rc.1 更新日志拆解（2026-12-12）](https://oldbird.run/article/dsh-0-3-0-rc-1/)——52 个版本 0 正式版、29.4 万 stars / 3.7 万 forks / npm 周下载 71.1 万（GitHub/npm API 读数）、0.3 的破坏性变更清单（第三方技术分析）
+- [七牛云：DSH 0.3.0-rc.1 升级避坑（2026-12-14）](https://news.qiniu.com/articles/dsh-0-3-0-rc-1-upgrade-pitfalls-node-24-session-api-plugins)——Node 下限收紧、Session 三层拆分、声明式 `agents` 配置移除（第三方技术分析）
+- [DSH Developer Hub：插件安全扫描日报](https://www.dsh.so/zh/security-reports/daily/2026-11-14/)——社区插件生态的每日安全扫描（第三方运营）
