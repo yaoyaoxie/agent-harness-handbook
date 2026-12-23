@@ -86,20 +86,7 @@ MRKL 要回答的是一个结构性问题：LLM 什么都懂一点，但**算术
 
 MRKL（Modular Reasoning, Knowledge and Language，发音同 "miracle"）是一个三段式架构：
 
-```
-                 用户问题
-                    │
-             ┌──────▼──────┐
-             │   Router    │  ← LLM 扮演路由器
-             │ (Jurassic-1)│     判断该交给哪个专家
-             └──────┬──────┘
-        ┌───────────┼────────────┐
-        ▼           ▼            ▼
-   ┌─────────┐ ┌──────────┐ ┌──────────┐
-   │ 计算器   │ │ 知识库/   │ │ 通用 LLM │  ← 专家模块
-   │(离散符号)│ │ API 专家  │ │ 兜底专家  │
-   └─────────┘ └──────────┘ └──────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MRKL (2022) · 神经符号模块化架构</div><div class="dg-title">LLM 扮演路由器，按问题类型派发给离散符号或外部专家</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">INPUT</span><span>用户问题</span></div></div><div class="dg-arrow-v"></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">ROUTER</span><span>Router（Jurassic-1）</span></div><div class="dg-desc">LLM 扮演路由器，判断该交给哪个专家模块</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">按需分发</span></div><div class="dg-g3"><div class="dg-box emerald"><div class="dg-label"><span>计算器</span></div><div class="dg-desc">离散符号精确计算</div></div><div class="dg-box sky"><div class="dg-label"><span>知识库 / API 专家</span></div><div class="dg-desc">外部事实检索</div></div><div class="dg-box violet"><div class="dg-label"><span>通用 LLM</span></div><div class="dg-desc">开放问题兜底专家</div></div></div></div></div></div>
 
 - **Router**：一个 LLM，负责把输入路由到合适的专家（expert）。论文给出了训练路由器的方案，但也指出 prompt-based 路由已经可用。
 - **专家模块**：计算器、天气/汇率 API、数据库检索，以及"通用 LLM 兜底专家"。每个专家只管自己擅长的确定性任务。
@@ -165,25 +152,7 @@ ReAct 让 agent 会做事，但**不会在失败后变好**：同样的坑下次
 
 Reflexion 把强化学习的三件套全部"语言化"：
 
-```
-   ┌────────────┐
-   │  Actor     │  ← 生成轨迹（如 ReAct 循环）
-   └─────┬──────┘
-         ▼ 环境给出成败信号（标量/文本）
-   ┌────────────┐
-   │ Evaluator  │  ← 判断这次尝试是否成功
-   └─────┬──────┘
-         ▼ 失败时
-   ┌────────────┐
-   │Self-Reflect│  ← 用 LLM 生成一段自然语言反思：
-   │            │    "我上次错在没检查返回值就继续了……"
-   └─────┬──────┘
-         ▼
-   ┌────────────┐
-   │ 情景记忆    │  ← 反思存入缓冲区，下次尝试时
-   │ (episodic) │    注入提示词，指导新轨迹
-   └────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">REFLEXION (2023) · 语言化自我反思闭环</div><div class="dg-title">不改模型权重，把失败教训写成自然语言存入情景记忆</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">ACT</span><span>1. Actor（行动者）</span></div><div class="dg-desc">生成执行轨迹（如 ReAct 循环）</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">环境给出成败信号（标量 / 文本）</span></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">EVAL</span><span>2. Evaluator（评估器）</span></div><div class="dg-desc">判断这次尝试是否成功</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">失败时触发</span></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">REFLECT</span><span>3. Self-Reflect（自我反思）</span></div><div class="dg-desc">用 LLM 生成自然语言反思：「我上次错在没检查返回值就继续了…」</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">写入缓冲区</span></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">MEMORY</span><span>4. 情景记忆（Episodic Memory）</span></div><div class="dg-desc">下次重试时注入提示词，指导新轨迹避开相同错误</div></div></div></div></div>
 
 三个组件都用同一个 LLM 以不同提示词扮演。**"梯度"变成了文字**：不是参数更新，而是一段写给下次自己的经验教训，存在情景记忆（episodic memory）里。
 

@@ -42,32 +42,7 @@ IDE 系 harness 的本质优势不是"有个图形界面"，而是**编辑器是
 
 根据 Cursor 官方博客[《Secure Codebase Indexing》](https://cursor.com/blog/secure-codebase-indexing)，这套索引管道长这样：
 
-```text
-┌─────────────────── 客户端（本地） ───────────────────┐
-│                                                      │
-│  扫描工作区 ──> 按语法切块（syntactic chunks）          │
-│       │                                              │
-│       ▼                                              │
-│  逐文件计算 SHA-256 ──> 构建 Merkle 树                │
-│  （目录哈希 = 子节点哈希的哈希）                        │
-│       │                                              │
-│       ▼ 只上传哈希，不传代码                            │
-└───────┼──────────────────────────────────────────────┘
-        ▼
-┌─────────────────── 服务端 ───────────────────────────┐
-│  对比客户端与服务端的 Merkle 树：                       │
-│    · 根哈希相同 → 无需任何操作                         │
-│    · 只走哈希不同的分支 → 精确找出变更文件              │
-│       │                                              │
-│       ▼                                              │
-│  变更文件切块 ──> 计算 embedding ──> 写入向量库          │
-│  （未变更的块命中内容缓存，不重算）                      │
-│       │                                              │
-│       ▼                                              │
-│  查询时：embedding 检索相关代码块，回传客户端解密        │
-│  （文件名混淆、代码块加密、服务端不留明文源码）          │
-└──────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">CURSOR INDEXING · Merkle 树增量同步</div><div class="dg-title">客户端与服务端的隐私保护语义索引流程</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">LOCAL</span><span>客户端（本地）</span></div><div style="margin-top:8px;"><div class="dg-flow"><span class="dg-step-pill ">扫描工作区</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">按语法切块</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">逐文件 SHA-256</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">构建 Merkle 树</span></div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">只上传哈希，不上传明文代码</span></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">SERVER</span><span>服务端</span></div><div class="dg-stack" style="margin-top:8px;gap:6px;"><div class="dg-box elevated"><div class="dg-label"><span>1. 对比客户端与服务端 Merkle 树</span></div><div class="dg-desc">根哈希相同则零操作；仅沿哈希不同的分支精确找出变更文件</div></div><div class="dg-box elevated"><div class="dg-label"><span>2. 变更块计算 Embedding 写入向量库</span></div><div class="dg-desc">未变更块直接命中内容缓存，不重算</div></div><div class="dg-box emerald"><div class="dg-label"><span>3. 查询时检索相关块回传客户端解密</span></div><div class="dg-desc">文件名混淆 · 代码块加密 · 服务端不留明文源码</div></div></div></div></div></div></div>
 
 几个工程细节值得展开：
 

@@ -27,24 +27,7 @@ LLM 本身是无状态的：每次调用只看到这一次请求里的 token，�
 
 借鉴认知科学与操作系统的分层思想，实践中有效的记忆系统几乎都收敛到三层结构：
 
-```
-┌──────────────────────────────────────────────────────────┐
-│ L1 上下文内工作记忆 (in-context working memory)            │
-│    当前会话的消息历史、工具结果、scratchpad                 │
-│    延迟：0（已在上下文）  容量：受上下文窗口限制             │
-│    淘汰：压缩 / 截断 / 摘要                                │
-├──────────────────────────────────────────────────────────┤
-│ L2 会话级记忆 (session-level memory)                       │
-│    会话摘要、任务状态、todo 清单、阶段性结论                 │
-│    延迟：极低（文件或小数据）  容量：KB 级                  │
-│    淘汰：会话归档、任务完结即废弃                           │
-├──────────────────────────────────────────────────────────┤
-│ L3 跨会话长期记忆 (long-term memory)                       │
-│    用户偏好、项目约定、沉淀的教训、领域知识                   │
-│    延迟：需显式加载或检索  容量：理论上无限                  │
-│    淘汰：人工编辑 / 冲突合并 / 定期清理                     │
-└──────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MEMORY HIERARCHY · 三层记忆模型</div><div class="dg-title">按访问延迟、容量与淘汰策略分层治理</div></div></div><div class="dg-body"><div class="dg-stack" style="gap:9px;"><div class="dg-box rose"><div class="dg-label"><span class="dg-tag rose">L1</span><span>L1 上下文内工作记忆（in-context working memory）</span></div><div class="dg-desc">当前会话消息历史、工具结果、scratchpad<br/><strong>延迟：</strong>0（已在窗口） · <strong>容量：</strong>受窗口上限约束 · <strong>淘汰：</strong>压缩 / 截断 / 摘要</div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">L2</span><span>L2 会话级记忆（session-level memory）</span></div><div class="dg-desc">会话摘要、任务状态、todo 清单、阶段性结论<br/><strong>延迟：</strong>极低（文件或小数据） · <strong>容量：</strong>KB 级 · <strong>淘汰：</strong>会话归档 / 任务完结即废弃</div></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">L3</span><span>L3 跨会话长期记忆（long-term memory）</span></div><div class="dg-desc">用户偏好、项目约定、沉淀教训、领域知识<br/><strong>延迟：</strong>需显式加载或检索 · <strong>容量：</strong>理论无限 · <strong>淘汰：</strong>人工编辑 / 冲突合并 / 定期清理</div></div></div></div></div>
 
 三层的核心区别不是「存多久」，而是**进入上下文的方式**：
 

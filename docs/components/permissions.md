@@ -70,23 +70,7 @@ Claude Code 的权限系统是这条光谱上最完整的参考实现，值得�
 
 `PreToolUse` 是关键的一个：hook 脚本检查即将执行的工具调用，退出码为 2 即阻断执行，或者以 JSON 返回 `allow` / `deny` / `ask` 的权限决策。它和模型审批的本质区别是：**hook 是代码，每次都执行，没有"模型忘了"这回事。**
 
-```text
-┌──────────────── Claude Code 权限管线 ─────────────────┐
-│  模型请求工具调用                                     │
-│      │                                                │
-│      ▼                                                │
-│  ① PreToolUse hooks ──deny──> 阻断（确定性，不可绕过）│
-│      │ 通过                                           │
-│      ▼                                                │
-│  ② deny 规则匹配? ──yes──> 阻断                       │
-│      │ no                                             │
-│      ▼                                                │
-│  ③ allow 规则 / 模式免审? ──yes──> 直接执行           │
-│      │ no                                             │
-│      ▼                                                │
-│  ④ 弹窗问人 ──批准──> 执行（可沉淀为新规则）          │
-└───────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">PERMISSION PIPELINE · 四道确定性闸口</div><div class="dg-title">Claude Code 工具调用审批管线（从硬拦截到人工确认）</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">REQUEST</span><span>模型请求工具调用</span></div></div><div class="dg-arrow-v"></div><div class="dg-box rose"><div class="dg-label"><span class="dg-tag rose">GATE 1</span><span>① PreToolUse Hooks</span></div><div class="dg-desc">命中 deny 则<strong>确定性阻断（模型无法绕过）</strong></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">通过</span></div><div class="dg-box rose"><div class="dg-label"><span class="dg-tag rose">GATE 2</span><span>② deny 规则匹配？</span></div><div class="dg-desc">命中黑名单则直接阻断</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">未命中</span></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">GATE 3</span><span>③ allow 规则 / 模式免审？</span></div><div class="dg-desc">命中则直接放行执行</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">未命中</span></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">GATE 4</span><span>④ 弹窗问人</span></div><div class="dg-desc">人工批准后执行（可选择沉淀为会话或项目新规则）</div></div></div></div></div>
 
 这条管线体现了两个设计原则，值得抄进任何自研 harness：**deny 永远先于 allow 评估**（护栏不可被宽规则覆盖），以及**确定性的检查放在模型决策之外**（模型可以提议动作，但无权批准自己）。详细的产品设计剖析见 [Claude Code 案例](/case-studies/claude-code)。
 

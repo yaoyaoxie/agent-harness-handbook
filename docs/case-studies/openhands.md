@@ -39,32 +39,7 @@ OpenHands 迭代很快。本文剖析的是其经典架构（对应 2407.16741 �
 
 平台论文把 OpenHands 归纳为三个主组件：**Agent 抽象**（社区可贡献不同实现的 agent，汇入 AgentHub）、**事件流**（event stream，记录动作与观测的历史）、**运行时**（runtime，把动作执行为观测）。
 
-```
-┌─────────────────────────── OpenHands 宿主进程 ───────────────────────────┐
-│                                                                          │
-│   用户 / UI / CLI                                                        │
-│        │  MessageAction / 反馈                                           │
-│        ▼                                                                 │
-│   ┌─────────────┐    step(state)     ┌──────────────┐                    │
-│   │   Agent     │ ◄───────────────── │    State     │                    │
-│   │ (CodeAct等) │                    │  ├ event stream (action+obs 历史) │
-│   └──────┬──────┘                    │  ├ 累计 LLM 成本                  │
-│          │ 返回 Action               │  └ 多 agent 委派元数据            │
-│          ▼                           └──────────────┘                    │
-│   ┌─────────────────── Event Stream ──────────────────┐                  │
-│   │  Action → 派发给 Runtime → Observation 写回事件流 │                  │
-│   └──────────────────────┬────────────────────────────┘                  │
-└──────────────────────────┼───────────────────────────────────────────────┘
-                           │ REST API（动作执行请求）
-                           ▼
-              ┌──── Docker 沙箱容器（每个任务会话一个）────┐
-              │  Action Execution API Server             │
-              │   ├─ bash shell（命令执行）              │
-              │   ├─ Jupyter IPython server（跑 Python） │
-              │   └─ Chromium + Playwright（浏览器）     │
-              │  挂载：用户 workspace 目录               │
-              └──────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">OPENHANDS ARCHITECTURE · 事件流与沙箱分离</div><div class="dg-title">宿主进程（Event Stream）与 Docker 沙箱容器解耦架构</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">HOST</span><span>OpenHands 宿主进程</span></div><div class="dg-g2" style="margin-top:10px;"><div class="dg-box violet"><div class="dg-label"><span>Agent（CodeAct 等）</span></div><div class="dg-desc">接收 step(state)，返回结构化 Action</div></div><div class="dg-box elevated"><div class="dg-label"><span>State（状态快照）</span></div><div class="dg-desc">Event Stream 历史 · 累计 LLM 成本 · 多 Agent 委派元数据</div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">Action → 派发执行 → Observation 写回</span></div><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">CORE</span><span>Event Stream（事件流中心）</span></div><div class="dg-desc">统一抽象所有用户消息、动作与观察，支撑回放与多代理协作</div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">REST API 动作执行请求</span></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">DOCKER</span><span>沙箱容器（每个任务会话一个）</span></div><div class="dg-g3" style="margin-top:8px;"><div class="dg-box elevated"><div class="dg-label"><span>bash shell</span></div><div class="dg-desc">命令行执行</div></div><div class="dg-box elevated"><div class="dg-label"><span>Jupyter IPython</span></div><div class="dg-desc">运行 Python 代码</div></div><div class="dg-box elevated"><div class="dg-label"><span>Chromium + Playwright</span></div><div class="dg-desc">浏览器自动化</div></div></div><div class="dg-desc" style="margin-top:8px;">挂载目录：用户 workspace</div></div></div></div></div>
 
 这个结构里最值得注意的是**职责切分**：agent 只负责「看状态、出动作」，它完全不知道动作是怎么被执行的；runtime 只负责「执行动作、回观测」，它完全不知道动作是谁、为什么发出的。两者通过事件流这个 append-only 的日志解耦。接下来逐块拆解。
 
@@ -195,14 +170,7 @@ OpenHands 语境下「micro」出现在两个层面，读文档时容易混淆�
 | General | 每次会话自动注入 | 非必需 | `repo.md`：仓库结构、构建命令、代码规范 |
 | Keyword-Triggered | 用户消息中出现指定关键词才注入 | 必需（`triggers` 字段） | 涉及特定框架/服务时才加载的专项知识 |
 
-```
-some-repository/
-└── .openhands/
-    └── microagents/
-        ├── repo.md            # 通用仓库指引（常驻）
-        ├── trigger_this.md    # 关键词触发
-        └── trigger_that.md    # 关键词触发
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MICROAGENTS · 仓库内技能目录约定</div><div class="dg-title">OpenHands Microagent 目录结构</div></div></div><div class="dg-body"><div class="dg-tree"><div class="dg-tree-item"><span>some-repository/</span><span class="dg-tree-note">仓库根目录</span></div><div class="dg-tree-item"><span>└── .openhands/microagents/</span><span class="dg-tree-note">Microagent 存放目录</span></div><div class="dg-tree-item"><span>    ├── repo.md</span><span class="dg-tree-note">通用仓库指引（常驻注入）</span></div><div class="dg-tree-item"><span>    ├── trigger_this.md</span><span class="dg-tree-note">关键词命中时触发加载</span></div><div class="dg-tree-item"><span>    └── trigger_that.md</span><span class="dg-tree-note">关键词命中时触发加载</span></div></div></div></div>
 
 ::: tip harness 视角
 microagents 本质是**条件化的上下文注入**：把「什么时候该给模型看什么知识」从一次性的大 system prompt 变成按需加载的模块化知识库。文档也明确提醒——加载的 microagent 会占用上下文窗口，所以关键词触发不是锦上添花，而是控制 prompt 体积的必要手段。这与 Claude Code 的 [skills](/components/skills)、CLAUDE.md 分层加载是同一个思想的不同实现。

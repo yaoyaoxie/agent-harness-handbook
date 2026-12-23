@@ -18,37 +18,7 @@ description: 一张图看懂 Agent Harness 的总体架构：用户、环境、�
 
 一个 Agent Harness 可以分成四层：**用户层、Harness 层、模型层、环境层**。模型只做一件事——给定输入生成输出；其余所有事情都发生在 Harness 层。
 
-```text
-┌─────────────────────────────────────────────────────────────────┐
-│ 用户层   任务下达 · 中途反馈 · 权限审批 · 打断纠偏                 │
-└──────────────────────────────┬──────────────────────────────────┘
-                               ▼
-┌─────────────────────────────────────────────────────────────────┐
-│ Harness 层（本站拆解的全部对象）                                  │
-│                                                                 │
-│   ┌──────────── 智能体循环（agent loop，系统的跳动心脏）────────┐ │
-│   │                                                           │ │
-│   │   组装上下文 ─▶ 调用模型 ─▶ 解析动作 ─▶ 执行 ─▶ 观察回灌   │ │
-│   │       ▲                                            │      │ │
-│   │       └────────────────────────────────────────────┘      │ │
-│   │            直到：任务完成 / 求助人类 / 触发熔断            │ │
-│   └───────────────────────────────────────────────────────────┘ │
-│                                                                 │
-│   循环内组件   上下文工程 · 工具系统 · 规划分解 · 记忆系统        │
-│   扩展组件     子代理编排 · 技能注入                             │
-│   横切组件     权限安全 · 评测观测（每一轮循环都穿过它们）        │
-└──────────────────────────────┬──────────────────────────────────┘
-                               ▼
-┌─────────────────────────────────────────────────────────────────┐
-│ 模型层   LLM：系统里唯一的"思考者"                               │
-│          它每一步看到什么、输出往哪去，全部由 Harness 决定        │
-└──────────────────────────────┬──────────────────────────────────┘
-                               ▼
-┌─────────────────────────────────────────────────────────────────┐
-│ 环境层   文件系统 · 终端 · 浏览器 · 外部 API · 代码仓库            │
-│          工具执行真正作用的地方，观察结果的来源                   │
-└─────────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">ARCHITECTURE OVERVIEW · 四层架构总图</div><div class="dg-title">Agent Harness 总体架构（用户层 → Harness 层 → 模型层 → 环境层）</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">USER</span><span>用户层</span></div><div class="dg-desc">任务下达 · 中途反馈 · 权限审批 · 打断纠偏</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">任务与审批信号</span></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">HARNESS</span><span>Harness 层（本站拆解的全部对象）</span></div><div class="dg-box elevated" style="margin-top:10px;"><div class="dg-label" style="justify-content:center; margin-bottom:10px;"><span class="dg-tag brand">CORE</span><span>智能体循环（Agent Loop，系统的跳动心脏）</span></div><div class="dg-flow"><span class="dg-step-pill ">组装上下文</span><span class="dg-arrow-h">→</span><span class="dg-step-pill brand">调用模型</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">解析动作</span><span class="dg-arrow-h">→</span><span class="dg-step-pill brand">执行</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">观察回灌</span></div><div class="dg-loop-back">↺ 循环迭代，直到：任务完成 / 求助人类 / 触发熔断</div></div><div class="dg-kv-list"><div class="dg-kv"><div class="dg-k">循环内组件</div><div class="dg-v">上下文工程 · 工具系统 · 规划分解 · 记忆系统</div></div><div class="dg-kv"><div class="dg-k">扩展组件</div><div class="dg-v">子代理编排 · 技能注入</div></div><div class="dg-kv"><div class="dg-k">横切组件</div><div class="dg-v">权限安全 · 评测观测（每一轮循环都穿过它们）</div></div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">受控输入与工具协议</span></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">MODEL</span><span>模型层 · LLM</span></div><div class="dg-desc">系统里唯一的「思考者」—— 它每一步看到什么、输出往哪去，全部由 Harness 决定</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">工具调用与观察回传</span></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">ENV</span><span>环境层</span></div><div class="dg-desc">文件系统 · 终端 · 浏览器 · 外部 API · 代码仓库 —— 工具执行真正作用的地方，观察结果的来源</div></div></div></div></div>
 
 读这张图时记住三句话：
 
@@ -194,12 +164,7 @@ description: 一张图看懂 Agent Harness 的总体架构：用户、环境、�
 
 **第 1 步 · 组装第一轮上下文。** 上下文工程产出：
 
-```text
-system:    角色与行为准则 + 工具使用规范（稳定前缀，命中缓存）
-context:   项目约定（记忆） + 速率限制最佳实践（技能，因关键词命中挂载）
-user:      「给这个仓库的登录接口加上速率限制」
-tools:     bash / read_file / edit_file / grep / todo_write 的 schema
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">ROUND 1 PROMPT · 首轮上下文组装结构</div><div class="dg-title">「给登录接口加限流」第 1 轮实际送给 LLM 的四层输入</div></div></div><div class="dg-body"><div class="dg-kv-list"><div class="dg-kv"><div class="dg-k"><code>system</code></div><div class="dg-v">角色与行为准则 + 工具使用规范（稳定前缀，命中缓存）</div></div><div class="dg-kv"><div class="dg-k"><code>context</code></div><div class="dg-v">项目约定（记忆） + 速率限制最佳实践（技能，因关键词命中挂载）</div></div><div class="dg-kv"><div class="dg-k"><code>user</code></div><div class="dg-v">「给这个仓库的登录接口加上速率限制」</div></div><div class="dg-kv"><div class="dg-k"><code>tools</code></div><div class="dg-v">bash / read_file / edit_file / grep / todo_write 的 schema</div></div></div></div></div>
 
 **第 2 步 · 第一次模型调用。** 模型输出一个 tool call，而不是答案：
 
@@ -219,29 +184,7 @@ tools:     bash / read_file / edit_file / grep / todo_write 的 schema
 
 **第 8 步 · 终止与沉淀。** 模型自报完成 + 循环的外部验证（测试全绿、diff 非空）确认 → 循环退出。收尾时：记忆系统把「这个项目用 pytest-xdist，测试命令要带 -n auto」写入项目记忆；评测观测组件记录本次会话共 23 轮循环、41k tokens、2 次用户审批。
 
-```text
-用户任务
-   │
-   ▼
-┌─ loop 第 n 轮 ──────────────────────────────────────────┐
-│  上下文工程组装 prompt（记忆 + 技能 + 历史 + 工具结果）   │
-│        │                                                │
-│        ▼                                                │
-│  LLM 输出：文本 or tool call                            │
-│        │                                                │
-│        ▼                                                │
-│  权限检查 ──拒绝/需审批──▶ 用户 ──▶ 结果回灌             │
-│        │ 放行                                           │
-│        ▼                                                │
-│  工具运行时执行（沙箱 · 超时 · 降噪）                     │
-│        │                                                │
-│        ▼                                                │
-│  观察作为 tool_result 回灌上下文 ──▶ 进入第 n+1 轮       │
-└──────────────────────────────────────────────────────────┘
-   │
-   ▼  模型自报完成 ∧ 外部验证通过
-记忆沉淀 · 事件归档 · 会话结束
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">SINGLE ITERATION · 第 n 轮数据流</div><div class="dg-title">一轮 Agent Loop 的完整执行路径</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">START</span><span>用户任务进入</span></div></div><div class="dg-arrow-v"></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">LOOP</span><span>循环第 n 轮</span></div><div class="dg-stack" style="margin-top:10px;"><div class="dg-box elevated"><div class="dg-label"><span>1. 上下文工程组装 Prompt</span></div><div class="dg-desc">记忆 + 技能 + 历史 + 工具结果</div></div><div class="dg-arrow-v"></div><div class="dg-box violet"><div class="dg-label"><span>2. LLM 输出</span></div><div class="dg-desc">文本回复 或 结构化 tool call</div></div><div class="dg-arrow-v"></div><div class="dg-g2"><div class="dg-box emerald"><div class="dg-label"><span>3a. 权限检查 · 放行</span></div><div class="dg-desc">继续进入工具执行</div></div><div class="dg-box rose"><div class="dg-label"><span>3b. 权限检查 · 拒绝 / 需审批</span></div><div class="dg-desc">中断并询问用户 → 结果回灌上下文</div></div></div><div class="dg-arrow-v"></div><div class="dg-box elevated"><div class="dg-label"><span>4. 工具运行时执行</span></div><div class="dg-desc">沙箱 · 超时保护 · 输出降噪与截断</div></div><div class="dg-arrow-v"></div><div class="dg-box elevated"><div class="dg-label"><span>5. 观察结果回灌上下文</span></div><div class="dg-desc">以 tool_result 追加进历史 → 进入第 n+1 轮</div></div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">模型自报完成 ∧ 外部验证通过</span></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">END</span><span>记忆沉淀 · 事件归档 · 会话结束</span></div></div></div></div></div>
 
 ::: tip 工程上的关键认知
 整条链路里，**唯一不可控的环节是第 2 步的模型采样**；其余每一步都是确定性代码。Harness 工程的本质，就是把所有能确定化的环节都确定化（鉴权、降噪、验证、熔断），让模型只在真正需要判断的地方做判断。

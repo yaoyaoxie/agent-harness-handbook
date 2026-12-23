@@ -35,27 +35,7 @@ Manus 的特殊之处不在于它演示了什么任务——那些任务 [Devin]
 
 Manus 官方对自己的描述不是"一个 agent"，而是"一台个人云计算平台"：**每个会话运行在一台专属的云端虚拟机上**，agent 在 VM 里拥有浏览器、终端、代码执行和文件系统，用户用自然语言调度这台电脑（VentureBeat 报道中引述的公司表述）。
 
-```text
-┌────────────── Manus 云端会话（每个任务一台专属 VM）──────────────┐
-│                                                                │
-│   ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────────┐   │
-│   │  浏览器   │  │ 终端/shell│  │ 文件系统  │  │ 代码执行/办公 │   │
-│   │ 查资料/   │  │ 装依赖/   │  │ 读写产物/ │  │ 表格/幻灯片/  │   │
-│   │ 操作网页  │  │ 跑脚本    │  │ 外置记忆  │  │ 部署网站     │   │
-│   └────┬─────┘  └────┬─────┘  └────┬─────┘  └──────┬───────┘   │
-│        └─────────────┴──────┬──────┴───────────────┘           │
-│                             ▼                                  │
-│              ┌──────────────────────────┐                      │
-│              │   Agent Loop（自研框架，  │  ← 据报道底层调用     │
-│              │   上线后重写过 4 次）      │     Claude 等前沿模型 │
-│              └─────────────┬────────────┘                      │
-│                            ▼                                   │
-│                     todo.md（复诵计划，                          │
-│                     用户界面里实时可见）                           │
-└────────────────────────────┬───────────────────────────────────┘
-                             │ 交付物：网站 / 报告 / 表格 / 幻灯片
-        用户：下达目标后离开，异步等待结果通知
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MANUS VM ARCHITECTURE · 云端专属沙箱</div><div class="dg-title">每个任务一台专属云端虚拟机 + todo.md 复诵机制</div></div></div><div class="dg-body"><div class="dg-box brand"><div class="dg-g4"><div class="dg-box elevated"><div class="dg-label"><span>浏览器</span></div><div class="dg-desc">查资料 / 操作网页</div></div><div class="dg-box elevated"><div class="dg-label"><span>终端 / Shell</span></div><div class="dg-desc">装依赖 / 跑脚本</div></div><div class="dg-box elevated"><div class="dg-label"><span>文件系统</span></div><div class="dg-desc">读写产物 / 外置记忆</div></div><div class="dg-box elevated"><div class="dg-label"><span>代码 / 办公</span></div><div class="dg-desc">表格 / 幻灯片 / 部署网站</div></div></div><div class="dg-arrow-v"></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">LOOP</span><span>Agent Loop（自研框架，上线后重写 4 次）</span></div><div class="dg-desc">底层调用 Claude 等前沿模型，按需加载能力（Cascade harness）</div></div><div class="dg-arrow-v"></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">STATE</span><span>todo.md（复诵计划工件）</span></div><div class="dg-desc">在用户界面中实时可见，对抗长任务目标漂移</div></div></div></div><div class="dg-foot"><strong>用户角色：</strong>下达目标后离开，异步等待结果通知 → <strong>交付物：</strong>网站 / 报告 / 表格 / 幻灯片</div></div>
 
 放进同类产品里对比，Manus 的坐标很清楚：
 

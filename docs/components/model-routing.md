@@ -31,19 +31,7 @@ description: 给哪个步骤配哪个模型，是 harness 里直接影响能力�
 
 Agent 的一次任务不是均质的调用流，而是不同难度步骤的混合体。一个合理的默认分层：
 
-```text
-┌────────────────── 一次 agent 任务里的模型分层 ──────────────────┐
-│                                                                │
-│  规划/重规划 ──────────► 旗舰模型      （次数少、错不起）        │
-│  关键决策点（歧义消解、终审）──► 旗舰模型                         │
-│  常规执行步骤 ──────────► 中档模型      （次数最多、账单主体）    │
-│  工具结果分类/摘要 ─────► 轻量模型      （答案形状确定）          │
-│  子 agent 的窄任务 ─────► 轻量/中档模型 （见 /components/subagents）│
-│  上下文压缩（compaction）─► 专用/轻量模型（高频、机械）           │
-│                                                                │
-│  原则：贵的模型按"决策点"计费，便宜的模型按"吞吐"计费             │
-└────────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MODEL TIERING · 任务步骤 × 模型档位分层</div><div class="dg-title">贵的模型按「决策点」计费，便宜的模型按「吞吐」计费</div></div></div><div class="dg-body"><div class="dg-kv-list"><div class="dg-kv dg-kv-wide"><div class="dg-k">规划 / 重规划</div><div class="dg-v"><span class="dg-tag rose">旗舰模型</span> 次数少、错不起</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">关键决策点（歧义/终审）</div><div class="dg-v"><span class="dg-tag rose">旗舰模型</span> 决定最终质量上限</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">常规执行步骤</div><div class="dg-v"><span class="dg-tag brand">中档模型</span> 次数最多、账单主体</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">工具结果分类 / 摘要</div><div class="dg-v"><span class="dg-tag emerald">轻量模型</span> 答案形状确定</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">子 Agent 窄任务</div><div class="dg-v"><span class="dg-tag sky">轻量 / 中档</span> 见子代理章节</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">上下文压缩 (Compaction)</div><div class="dg-v"><span class="dg-tag emerald">专用 / 轻量</span> 高频且偏机械</div></div></div></div></div>
 
 这个分层在业界早有先例。[规划与任务分解](/components/planning)里讲过 Plan-and-Execute 的一个隐性红利：贵的模型做 planner，便宜的模型做 executor。Cognition 走得更远——在 [Devin 案例](/case-studies/devin)里可以看到，他们专门训练了一个压缩模型来做 compaction，因为长时程 agent 每小时可能触发多次压缩，这是典型的"高频、机械、答案形状确定"的步骤，不值得让旗舰模型做。
 
@@ -66,19 +54,7 @@ Agent 的一次任务不是均质的调用流，而是不同难度步骤的混�
 
 级联把"规则"换成了"置信度"：每个请求先给最便宜的模型，由一个打分器（scorer）判断这次输出是否可信，可信就用，不可信就升级到下一档。
 
-```text
-┌──────────────────── LLM 级联 ────────────────────┐
-│                                                  │
-│  请求 ──► 轻量模型 ──► 打分器 ──可信──► 直接返回   │
-│              │            │                      │
-│              │            └─不可信──► 中档模型 ──► │
-│              │                         打分/升级  │
-│              ▼                                   │
-│         少数难题最终到达旗舰模型                    │
-│                                                  │
-│  期望成本 = Σ (到达该档的概率 × 该档单价)           │
-└──────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">LLM CASCADE · 先小后大、按置信度升级</div><div class="dg-title">期望成本 = Σ（到达该档的概率 × 该档单价）</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-flow"><span class="dg-step-pill ">用户请求</span><span class="dg-arrow-h">→</span><span class="dg-step-pill brand">轻量模型</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">打分器置信度检验</span></div><div class="dg-g2" style="margin-top:10px;"><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">PASS</span><span>可信（多数简单请求）</span></div><div class="dg-desc">直接返回结果，省去高价调用</div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">ESCALATE</span><span>不可信（少数复杂难题）</span></div><div class="dg-desc">升级 → 中档模型 → 打分/再升级 → 旗舰模型兜底</div></div></div></div></div></div>
 
 这条路线的理论奠基是 Stanford 的 FrugalGPT（[arXiv:2305.05176](https://arxiv.org/abs/2305.05176)，TMLR 2024 收录）：在 HEADLINES 等分类任务上，级联能在匹配 GPT-4 精度的同时把成本降低最高 98%，或者在同成本下反超 GPT-4 约 4 个百分点。引用这个数字时必须带上脚注：这些是 2023 年模型代际上的窄分类任务，打分器廉价易训；"98%"不能外推到 agentic 编码这类开放任务上。级联真正的门槛是那个打分器——**判断"这次输出可信吗"本身就是个难题**，在开放式生成任务上，一个可靠的置信度估计器可能比省下的钱还贵。
 

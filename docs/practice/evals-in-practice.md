@@ -29,16 +29,7 @@ description: 动手搭建 agent 评测的完整路径：单元级、轨迹级、
 
 把"评测 agent"这个笼统诉求拆成三层，每层的断言对象、写法和成本完全不同：
 
-```text
-┌────────────────────────────────────────────────────────────┐
-│  结果级   任务成功了吗？（终态断言：文件/测试/DB 状态）       │
-│    ▲       客观、可全自动，但回答不了"为什么"                │
-│  轨迹级   过程健康吗？（步骤序列、效率、无循环、无幻觉调用）   │
-│    ▲       能定位 harness 缺陷，适合程序化启发式规则          │
-│  单元级   单次工具调用对吗？（工具名、参数、调用时机断言）     │
-│    ▲       最便宜、最确定，相当于 agent 世界的"单元测试"      │
-└────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">EVAL PYRAMID · 三层断言金字塔</div><div class="dg-title">从最便宜确定的单元测试，到终态结果验证</div></div></div><div class="dg-body"><div class="dg-stack" style="gap:9px;"><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">TOP · 终态</span><span>结果级（Outcome Evals）</span></div><div class="dg-desc">任务成功了吗？（终态断言：文件 / 测试 / DB 状态）<br/><strong>特点：</strong>客观、可全自动，但回答不了「为什么失败」</div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">MID · 过程</span><span>轨迹级（Trajectory Evals）</span></div><div class="dg-desc">过程健康吗？（步骤序列、效率、无死循环、无幻觉调用）<br/><strong>特点：</strong>能定位 Harness 缺陷，适合程序化启发式规则</div></div><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">BASE · 单步</span><span>单元级（Unit Evals）</span></div><div class="dg-desc">单次工具调用对吗？（工具名、参数、调用时机断言）<br/><strong>特点：</strong>最便宜、最确定，相当于 Agent 世界的「单元测试」</div></div></div></div></div>
 
 | 层 | 断言对象 | 典型判定 | 类比传统测试 | 何时写 |
 |---|---|---|---|---|

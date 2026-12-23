@@ -60,18 +60,7 @@ Kimi Code 把工作模式做成四个显式档位（外加一个实验档），�
 
 Desktop 版的结构（据[官方发布稿](https://www.kimi.com/news/kimi-code-desktop)，以下功能描述均逐字核对于该页）是"一个窗口装下整个交付环"：
 
-```text
-┌─────────────────────── Kimi Code Desktop ───────────────────────┐
-│  会话区（工具调用、思考过程、每轮修改的文件全程可见）              │
-│    · 文件路径一点即开，支持预览                                    │
-│    · 截图标注：框选屏幕区域 + 评论，直接发给 Agent                  │
-│  右侧面板：按文件/按轮次审阅 diff，可预览 Markdown/HTML 等         │
-│  内置终端：直接跑构建、测试、格式检查，看 Git 命令输出               │
-│  内置浏览器：Agent 可直接操作浏览器做页面交互与效果验证；            │
-│    用户可标注网页元素，自动捕获元素信息 + 截图 + 评论                │
-│  Git 状态区：当前分支、领先/落后、文件变化、关联 PR 状态             │
-└─────────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">KIMI CODE DESKTOP · 工作台解剖</div><div class="dg-title">把终端、浏览器、Diff 审阅与截图标注收进同一界面</div></div></div><div class="dg-body"><div class="dg-g2"><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">CHAT</span><span>会话区</span></div><div class="dg-desc">工具调用、思考过程与每轮修改全程可见；文件路径一点即开；支持框选屏幕区域截图标注直发 Agent</div></div><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">DIFF</span><span>右侧审阅面板</span></div><div class="dg-desc">按文件 / 按轮次审阅 diff，即时预览 Markdown / HTML 产物</div></div><div class="dg-box elevated"><div class="dg-label"><span class="dg-tag elevated">SHELL</span><span>内置终端</span></div><div class="dg-desc">直接运行构建、测试、格式检查与 Git 命令输出</div></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">BROWSER</span><span>内置浏览器</span></div><div class="dg-desc">Agent 直接操作验证页面效果；用户点选网页元素自动捕获元素信息 + 截图 + 评论</div></div></div><div class="dg-box slate" style="margin-top:10px;"><div class="dg-desc" style="margin:0;"><strong>Git 状态区：</strong>实时展示当前分支、领先/落后提交数、文件变化与关联 PR 状态</div></div></div></div>
 
 从 harness 视角，这里有两个值得点名的设计。
 

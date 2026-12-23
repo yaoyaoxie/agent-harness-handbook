@@ -88,28 +88,7 @@ Anthropic 在同一篇博客里给出了几个对比案例：
 
 把以上原则放在一起，一次工具调用在 harness 里的完整生命周期长这样：
 
-```text
-┌──────────────── 一次工具调用的解剖 ────────────────┐
-│                                                    │
-│  ① schema 进 system prompt                         │
-│     (名字/描述/参数 —— 模型的选择依据)               │
-│              │                                     │
-│              ▼                                     │
-│  ② 模型输出结构化调用 {name, args}                   │
-│              │                                     │
-│              ▼                                     │
-│  ③ harness 校验 + 权限闸门 —— 见 /components/permissions │
-│              │                                     │
-│              ▼                                     │
-│  ④ 真实执行（文件/网络/数据库）                      │
-│              │                                     │
-│              ▼                                     │
-│  ⑤ 结果回灌上下文 —— 高信号字段、错误指引、截断       │
-│              │                                     │
-│              ▼                                     │
-│  ⑥ 模型基于观察继续 agent loop 的下一轮                 │
-└────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">TOOL CALL ANATOMY · 六步生命周期</div><div class="dg-title">一次工具调用从 Schema 注入到观察回灌的全过程</div></div></div><div class="dg-body"><div class="dg-stack" style="gap:6px;"><div class="dg-box sky"><div class="dg-label"><span>① Schema 进 System Prompt</span></div><div class="dg-desc">名字 / 描述 / 参数定义 —— 这是模型决定怎么选工具的唯一依据</div></div><div class="dg-box violet"><div class="dg-label"><span>② 模型输出结构化调用</span></div><div class="dg-desc"><code>{ name, args }</code></div></div><div class="dg-box rose"><div class="dg-label"><span>③ Harness 校验 + 权限闸门</span></div><div class="dg-desc">参数校验、白名单、高危操作拦截审批</div></div><div class="dg-box brand"><div class="dg-label"><span>④ 真实环境执行</span></div><div class="dg-desc">文件 / 网络 / 数据库 / 沙箱命令</div></div><div class="dg-box emerald"><div class="dg-label"><span>⑤ 结果回灌上下文</span></div><div class="dg-desc">高信号字段提取 · 可行动的错误指引 · 超长截断</div></div><div class="dg-box elevated"><div class="dg-label"><span>⑥ 模型继续下一轮 Loop</span></div><div class="dg-desc">基于观察结果决策下一步或结束任务</div></div></div></div></div>
 
 注意 ① 和 ⑤ 都是"文本进上下文"——工具的两端本质上都是 prompt 设计，只有 ④ 是传统软件工程。这就是为什么工具设计同时需要后端思维和 prompt 思维。
 
@@ -144,22 +123,7 @@ Anthropic 在同一篇博客里给出了几个对比案例：
 
 MCP 是 Anthropic 于 2024 年 11 月 25 日[开源发布的协议](https://www.anthropic.com/news/model-context-protocol)，目标是给"AI 应用连接外部工具与数据"定一个统一标准。架构是经典的 host/client/server：harness（host）里的 client 与各个 MCP server 建立会话，server 通过 JSON-RPC 2.0 暴露三类原语——**tools**（可调用函数）、**resources**（可读取的数据）、**prompts**（可复用的指令模板）。传输可以是本地 stdio，也可以是远程 HTTP。
 
-```text
-┌────────────── Host（你的 harness）──────────────┐
-│                                                 │
-│   Agent Loop                                    │
-│      │                                          │
-│      ▼                                          │
-│   ┌─────────┐  JSON-RPC   ┌───────────────┐
-│   │ Client  │ ══════════> │ MCP Server A  │ ──> 本地文件系统
-│   │         │  (stdio)    │ (tools/资源)   │
-│   │         │ ══════════> │ MCP Server B  │ ──> GitHub API
-│   │         │  (HTTP)     │               │
-│   └─────────┘ ══════════> │ MCP Server C  │ ──> 数据库
-│                           └───────────────┘     │
-└─────────────────────────────────────────────────┘
-        一套协议，N 个 server，即插即用
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MCP ARCHITECTURE · 一套协议连接 N 个 Server</div><div class="dg-title">Host / Client / Server 三层解耦（JSON-RPC stdio / HTTP）</div></div></div><div class="dg-body"><div class="dg-box brand"><div class="dg-label" style="margin-bottom:10px;"><span class="dg-tag brand">HOST</span><span>Host（你的 Harness 宿主进程）</span></div><div class="dg-g2" style="align-items:center;"><div class="dg-box elevated"><div class="dg-label"><span class="dg-tag elevated">CLIENT</span><span>Agent Loop → MCP Client</span></div><div class="dg-desc">通过标准 JSON-RPC（stdio / HTTP）统一收发工具发现与调用请求</div></div><div class="dg-stack" style="gap:6px;"><div class="dg-box sky"><div class="dg-label"><span>MCP Server A</span></div><div class="dg-desc">→ 本地文件系统（tools / 资源）</div></div><div class="dg-box emerald"><div class="dg-label"><span>MCP Server B</span></div><div class="dg-desc">→ GitHub API</div></div><div class="dg-box violet"><div class="dg-label"><span>MCP Server C</span></div><div class="dg-desc">→ 数据库查询</div></div></div></div></div></div><div class="dg-foot">生态价值：一套标准协议，把 N 个 Agent × M 个工具的定制集成降维成 <strong>N + M</strong>。</div></div>
 
 它解决的是经典的 **M×N 集成问题**：M 个 agent 应用 × N 个外部系统，没有协议就是 M×N 个定制连接器；有了协议，每边各实现一次，复杂度降到 M+N。社区常拿它类比 USB-C 或 LSP（Language Server Protocol 给所有编辑器统一了接语言后端的界面，MCP 给所有 agent 统一了接工具的界面）——这个类比基本准确。
 

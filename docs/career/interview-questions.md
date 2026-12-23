@@ -14,17 +14,7 @@ description: 基于 44 份真实在招 JD（2026 年 8 月调研，10 月、12 �
 
 先给一张考点地图，看清这 10 道题盖住了什么：
 
-```text
-┌─────────────────── 面试考点地图（对应 JD 词频） ───────────────────┐
-│                                                                  │
-│  Harness 本体    Q1 agent loop · Q3 死循环 · Q9 长任务漂移        │
-│  上下文与状态    Q2 compaction · Q7 记忆系统                      │
-│  工具与集成      Q6 注入防御 · Q8 MCP                             │
-│  评测与架构判断  Q4 评测体系 · Q5 多智能体取舍 · Q10 模型选型      │
-│                                                                  │
-│  横切考点：每一道都在暗中考察「失败模式的一手体感」                  │
-└──────────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">INTERVIEW MAP · 10 道题考点分布</div><div class="dg-title">面试考点地图（严格对应 44 份 JD 词频）</div></div></div><div class="dg-body"><div class="dg-g2"><div class="dg-box brand"><div class="dg-label"><span>Harness 本体</span></div><div class="dg-desc">Q1 Agent Loop · Q3 死循环 · Q9 长任务漂移</div></div><div class="dg-box sky"><div class="dg-label"><span>上下文与状态</span></div><div class="dg-desc">Q2 Compaction · Q7 记忆系统</div></div><div class="dg-box emerald"><div class="dg-label"><span>工具与集成</span></div><div class="dg-desc">Q6 注入防御 · Q8 MCP 协议</div></div><div class="dg-box violet"><div class="dg-label"><span>评测与架构判断</span></div><div class="dg-desc">Q4 评测体系 · Q5 多智能体取舍 · Q10 模型选型</div></div></div></div><div class="dg-foot"><strong>横切考点：</strong>每一道题的最后一句追问，都在暗中考察「失败模式的一手体感」。</div></div>
 
 ## Q1：设计一个 agent loop
 

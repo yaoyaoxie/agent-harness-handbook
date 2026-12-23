@@ -32,23 +32,7 @@ Dify 官方的自我定位是「开源 LLM 应用开发平台」，把 harness �
 
 Dify 画布上并存着两种编排范式，这个二分不是偶然的产品决策，它几乎逐字对应 Anthropic《Building effective agents》里的著名区分——**workflow（LLM 沿预定义路径被编排）与 agent（LLM 动态指挥自己的流程）**。
 
-```text
-Dify 画布上的两种编排范式：
-
-  Workflow（Chatflow）                Agent / Agent 节点
- ┌─────────┐                        ┌──────────────┐
- │ 开始     │                        │   LLM        │
- │   ↓      │                        │   ↓     ↑    │
- │ 知识检索  │      节点按人画的       │ 思考 → 工具调用 │   循环方向
- │   ↓      │      拓扑依次执行，     │   ↓     ↑    │   由模型在
- │ LLM 生成 │      模型只在节点内     │ 观察 → 再思考  │   运行时决定
- │   ↓      │      干活，不决定路由   │              │
- │ 条件分支  │ → 人预置的分叉         │  Function Calling │
- │   ↓      │                        │  或 ReAct 策略   │
- │ 结束     │                        └──────────────┘
- └─────────┘
-  拓扑由人画死，可控可审计              循环拓扑由模型即兴，灵活
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">DIFY PARADIGMS · 两种编排画布对比</div><div class="dg-title">Workflow（Chatflow）vs Agent / Agent 节点</div></div></div><div class="dg-body"><div class="dg-g2"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">DETERMINISTIC</span><span>Workflow（Chatflow）</span></div><div class="dg-desc">拓扑由人画死，可控可审计</div><div class="dg-stack" style="margin-top:8px;"><div class="dg-flow"><span class="dg-step-pill ">开始</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">知识检索</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">LLM 生成</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">条件分支</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">结束</span></div><div class="dg-desc" style="margin-top:8px;">模型只在节点内干活，路由和分叉由开发者预置。</div></div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">AGENTIC</span><span>Agent / Agent 节点</span></div><div class="dg-desc">循环拓扑由模型即兴决定，灵活</div><div class="dg-stack" style="margin-top:8px;"><div class="dg-flow"><span class="dg-step-pill brand">LLM 思考</span><span class="dg-arrow-h">→</span><span class="dg-step-pill brand">工具调用</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">观察</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">再思考</span></div><div class="dg-desc" style="margin-top:8px;">支持 Function Calling 或 ReAct 策略，运行时自主决定下一步。</div></div></div></div></div></div>
 
 这个对照和 [LangGraph 案例](/case-studies/langgraph) 里「受控循环 vs 自由循环」的张力是同构的，区别只在载体：LangGraph 用代码表达这张谱系，Dify 把它做成了画布上的两个按钮。实践中 Dify 用户的常见落点也是混合架构——外层 Workflow 管确定性流程，中间嵌入一个 Agent 节点处理不可预知的子任务，这正是「图负责可治理的部分，loop 负责不可预知的部分」的分层思路。
 

@@ -43,27 +43,7 @@ while not done:
 
 「模型想一步」听起来简单，但一轮迭代里 harness 要干六件事，每一件都有真实的工程决策：
 
-```text
-                 ┌─────────────────────────── 一轮迭代 ───────────────────────────┐
-                 │                                                              │
-                 ▼                                                              │
-   ┌──────────────────┐   ┌───────────────┐   ┌────────────────────────────┐    │
-   │ 1. 组装上下文      │──▶│ 2. 调用模型    │──▶│ 3. 解析输出                 │    │
-   │ system prompt    │   │ 流式接收       │   │ tool call 参数校验          │    │
-   │ 历史消息(可压缩)  │   │ 超时/重试      │   │ 无 tool call → 终止判断     │    │
-   │ 工具 schema      │   │ 可被打断       │   └─────────────┬──────────────┘    │
-   │ 记忆/检索结果     │   └───────────────┘                 │                   │
-   └──────────────────┘                                     ▼                   │
-                                              ┌────────────────────────────┐    │
-                 ┌────────────────────────────│ 4. 权限检查 → 执行工具       │────┘
-                 │                            │ 超时 / 沙箱 / 并发          │
-                 ▼                            └────────────────────────────┘
-   ┌──────────────────┐   ┌────────────────────────────┐
-   │ 6. 检查终止条件    │◀──│ 5. 追加观察                  │
-   │ 完成? 超预算?      │   │ 结果截断/摘要后进 history     │
-   │ 熔断? 人工打断?    │   │ 更新成本/步数计数器           │
-   └──────────────────┘   └────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">AGENT LOOP · 单轮迭代 6 步解剖</div><div class="dg-title">从组装上下文到终止判断的完整环形结构</div></div></div><div class="dg-body"><div class="dg-g3"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">STEP 1</span><span>1. 组装上下文</span></div><div class="dg-desc">System Prompt · 历史消息（可压缩）· 工具 Schema · 记忆/检索结果</div></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">STEP 2</span><span>2. 调用模型</span></div><div class="dg-desc">流式接收 · 超时/重试 · 支持人工打断</div></div><div class="dg-box elevated"><div class="dg-label"><span class="dg-tag elevated">STEP 3</span><span>3. 解析输出</span></div><div class="dg-desc">tool call 参数校验 · 无 tool call → 终止判断</div></div><div class="dg-box rose"><div class="dg-label"><span class="dg-tag rose">STEP 6</span><span>6. 检查终止条件</span></div><div class="dg-desc">完成？超预算？触发熔断？人工打断？</div></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">STEP 5</span><span>5. 追加观察</span></div><div class="dg-desc">结果截断/摘要后进 history · 更新成本/步数计数器</div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">STEP 4</span><span>4. 权限检查 → 执行工具</span></div><div class="dg-desc">超时保护 · 沙箱隔离 · 并发控制</div></div></div><div class="dg-loop-back">↺ 执行路径：1 → 2 → 3 → 4 → 5 → 6 →（未终止则返回 1 继续下一轮）</div></div></div>
 
 **1. 组装上下文。** 每轮开头，harness 把 system prompt、对话历史、工具定义、记忆检索结果拼成一次完整的模型调用。上下文不是只增不减的——超限时要做压缩或截断，这是 [上下文工程](/components/context-engineering) 的核心问题。
 

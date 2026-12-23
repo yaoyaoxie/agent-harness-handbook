@@ -229,12 +229,7 @@ system prompt 从 200 词膨胀到 3,000 词，里面塞满"非常重要：""永
 
 很多问题在 prompt 层**根本没有解**：
 
-```
-"agent 总是选错工具"     → 根因是 50 个工具的选择空间，不是措辞
-"agent 忘记早期约束"     → 根因是 context rot，不是提醒不够多
-"agent 调错参数格式"     → 根因是工具 schema 设计歧义，不是示例不够
-"agent 死循环"           → 根因是没有终止条件，prompt 喊破喉咙也没用
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">ROOT CAUSE MAP · 症状 vs 真正病根</div><div class="dg-title">别在 Prompt 上打补丁：四大高频症状的结构性根因</div></div></div><div class="dg-body"><div class="dg-kv-list"><div class="dg-kv dg-kv-wide"><div class="dg-k">"agent 总是选错工具"</div><div class="dg-v">根因是 50 个工具的选择空间，不是措辞</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">"agent 忘记早期约束"</div><div class="dg-v">根因是 context rot，不是提醒不够多</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">"agent 调错参数格式"</div><div class="dg-v">根因是工具 schema 设计歧义，不是示例不够</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">"agent 死循环"</div><div class="dg-v">根因是没有终止条件，prompt 喊破喉咙也没用</div></div></div></div></div>
 
 往 prompt 里加补丁，本质是把结构性债务转成上下文噪音——还顺便加速了 context rot。
 

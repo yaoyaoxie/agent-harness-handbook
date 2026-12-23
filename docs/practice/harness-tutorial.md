@@ -41,21 +41,7 @@ AUTO_APPROVE=1 python3 examples/v3_with_planning_memory.py
 
 `v1_minimal_loop.py` 约 110 行，整个 harness 只有一个 `agent_loop` 函数加两个内联工具（`echo`、`read`）。它完整走通五环节：
 
-```text
-┌──────────────────────────────────────────────────────┐
-│              v1：最小 agent loop                     │
-│                                                      │
-│  ①组装上下文 ──> ②调模型 ──> ③解析 JSON 决策          │
-│      ▲                            │                  │
-│      │                       ┌────┴────┐             │
-│      │                  是工具调用   宣告完成          │
-│      │                       │          │            │
-│  ⑤回写结果 <── ④执行工具     │          ▼            │
-│                (if/elif 分派)       返回最终答案      │
-│                                                      │
-│  循环外：MAX_STEPS 硬上限、格式错误回喂               │
-└──────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">TUTORIAL V1 · 可运行的最小骨架</div><div class="dg-title">先跑通 ①→②→③→④→⑤ 再逐版加厚</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-flow"><span class="dg-step-pill ">① 组装上下文</span><span class="dg-arrow-h">→</span><span class="dg-step-pill brand">② 调模型</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">③ 解析 JSON 决策</span></div><div class="dg-g2" style="margin-top:10px;"><div class="dg-box brand"><div class="dg-label"><span>分支 A：是工具调用</span></div><div class="dg-desc">④ 执行工具（if/elif 分派） → ⑤ 回写结果 → 回到 ①</div></div><div class="dg-box emerald"><div class="dg-label"><span>分支 B：宣告完成</span></div><div class="dg-desc">返回最终答案，结束循环</div></div></div></div></div><div class="dg-foot"><strong>循环外：</strong><code>MAX_STEPS</code> 硬上限 · JSON 格式错误自动回喂重试</div></div>
 
 核心代码就是这些（有删节）：
 

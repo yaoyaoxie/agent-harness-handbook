@@ -61,18 +61,7 @@ Agent harness 的一切设计决策——上下文怎么组装、工具怎么描
 
 工程上不必自己造轮子：OpenTelemetry 的 GenAI 语义约定（semantic conventions）已经标准化了 `gen_ai.*` 属性体系——`gen_ai.system`、`gen_ai.request.model`、`gen_ai.usage.input_tokens`、tool call 的 span 结构等。让 harness 直接吐 OTLP span，下游接任何兼容的后端都行，避免被某个平台锁死。
 
-```text
-┌───────────────────── Agent Run (trace) ──────────────────────┐
-│  span: llm.call#1   model=opus-4.6   in=12k out=0.4k 2.1s    │
-│  span: tool.read    path=src/auth.py              ok 12ms    │
-│  span: llm.call#2   model=opus-4.6   in=31k out=1.2k 4.8s    │
-│  span: tool.bash    cmd="pytest -x"          FAIL 8.2s       │
-│  span: llm.call#3   model=opus-4.6   in=48k out=2.0k 6.4s ←─ ┼─ 失败定位点
-│  span: tool.edit    path=src/auth.py              ok 9ms     │
-│  ...                                                         │
-│  outcome: resolved=false  cost=$1.87  steps=34               │
-└──────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">TRACE WATERFALL · 单次执行轨迹示例</div><div class="dg-title">通过 Span 级别耗时、Token 与状态秒级定位失败点</div></div></div><div class="dg-body"><div class="dg-stack" style="gap:6px;"><div class="dg-trace-row"><span class="dg-tag violet">llm.call#1</span><span>model=opus-4.6 &nbsp; in=12k out=0.4k</span><span style="text-align:right;color:var(--ink-muted);">2.1s</span></div><div class="dg-trace-row"><span class="dg-tag sky">tool.read</span><span>path=src/auth.py</span><span style="text-align:right;color:#059669;">ok · 12ms</span></div><div class="dg-trace-row"><span class="dg-tag violet">llm.call#2</span><span>model=opus-4.6 &nbsp; in=31k out=1.2k</span><span style="text-align:right;color:var(--ink-muted);">4.8s</span></div><div class="dg-trace-row err"><span class="dg-tag rose">tool.bash</span><span>cmd="pytest -x"</span><span style="text-align:right;color:#E11D48;font-weight:700;">FAIL · 8.2s</span></div><div class="dg-trace-row err"><span class="dg-tag rose">llm.call#3</span><span>in=48k out=2.0k ← 失败定位点</span><span style="text-align:right;color:var(--ink-muted);">6.4s</span></div><div class="dg-trace-row"><span class="dg-tag sky">tool.edit</span><span>path=src/auth.py</span><span style="text-align:right;color:#059669;">ok · 9ms</span></div></div></div><div class="dg-foot"><strong>Outcome 汇总：</strong><code>resolved=false</code> · <code>cost=$1.87</code> · <code>steps=34</code></div></div>
 
 ## 主流 benchmark：各自测什么
 
@@ -158,23 +147,7 @@ benchmark 管「能力」，上线后还要管「运营」。agent 产品的监�
 
 把上面所有零件组装成一个闭环：
 
-```text
-┌────────────────────────────────────────────────────────────┐
-│                  evals 驱动迭代闭环                         │
-│                                                            │
-│   ① 收集失败样本 ◄──────────── 生产轨迹 / 人工标注          │
-│        │                                                   │
-│   ② 固化成 eval 用例（任务 + 环境快照 + 判定器）             │
-│        │                                                   │
-│   ③ 改 harness（prompt/工具/上下文策略）                     │
-│        │                                                   │
-│   ④ 全量跑 eval 套件（N 次/任务，报均值+方差+pass^k）        │
-│        │                                                   │
-│   ⑤ 轨迹级归因：新失败 vs 旧失败，是不是换了个死法            │
-│        │                                                   │
-│   ⑥ 达标则发布，轨迹入库存档 ──────► 回到 ①                  │
-└────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">EVAL-DRIVEN LOOP · 六步迭代飞轮</div><div class="dg-title">把每一次线上踩坑转化为永久回归护栏</div></div></div><div class="dg-body"><div class="dg-g3"><div class="dg-box rose"><div class="dg-label"><span class="dg-tag rose">STEP 1</span><span>① 收集失败样本</span></div><div class="dg-desc">来自生产轨迹 / 人工标注</div></div><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">STEP 2</span><span>② 固化成 Eval 用例</span></div><div class="dg-desc">任务 + 环境快照 + 判定器</div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">STEP 3</span><span>③ 改 Harness</span></div><div class="dg-desc">调整 Prompt / 工具 / 上下文策略</div></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">STEP 6</span><span>⑥ 达标发布归档</span></div><div class="dg-desc">轨迹入库 → 回到 ① 持续飞轮</div></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">STEP 5</span><span>⑤ 轨迹级归因</span></div><div class="dg-desc">新失败 vs 旧失败：是不是换了个死法</div></div><div class="dg-box elevated"><div class="dg-label"><span class="dg-tag elevated">STEP 4</span><span>④ 全量跑套件</span></div><div class="dg-desc">N 次/任务，报均值 + 方差 + pass^k</div></div></div><div class="dg-loop-back">↺ 执行方向：① → ② → ③ → ④ → ⑤ → ⑥ → ①</div></div></div>
 
 几条从实践里长出来的纪律：
 

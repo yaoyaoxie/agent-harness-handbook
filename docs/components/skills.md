@@ -91,39 +91,13 @@ RAG 的展开讨论见[上下文工程](/components/context-engineering)与[记�
 
 如果说 MCP 解决的是「agent 能调用什么**工具**」，Skills 解决的是「agent 知道**怎么做**」：把一个领域的工作流程、检查清单、配套脚本和模板打包成一个可移植的文件夹。一个 skill 的最小形态只是一个带 frontmatter 的 Markdown 文件；完整形态是一个目录：
 
-```
-pdf-processing/
-├── SKILL.md          # 必需：frontmatter（元信息）+ 正文（操作指令）
-├── scripts/          # 可选：可执行脚本，agent 直接运行而非逐行阅读
-│   └── extract_tables.py
-├── references/       # 可选：按需加载进上下文的参考文档
-│   └── FORMAT_SPEC.md
-└── assets/           # 可选：模板等直接使用的资源，不进入上下文
-    └── report_template.docx
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">SKILL PACKAGE · 目录结构示例</div><div class="dg-title">一个标准 Agent Skill 能力包的四部分组成</div></div></div><div class="dg-body"><div class="dg-tree"><div class="dg-tree-item"><span>pdf-processing/</span><span class="dg-tree-note">技能根目录</span></div><div class="dg-tree-item"><span>├── SKILL.md</span><span class="dg-tree-note">必需：YAML frontmatter 元信息 + 正文操作指令</span></div><div class="dg-tree-item"><span>├── scripts/</span><span class="dg-tree-note">可选：可执行脚本（直接运行，不逐行塞入上下文）</span></div><div class="dg-tree-item"><span>│   └── extract_tables.py</span><span class="dg-tree-note">提取表格脚本</span></div><div class="dg-tree-item"><span>├── references/</span><span class="dg-tree-note">可选：按需加载进上下文的参考文档</span></div><div class="dg-tree-item"><span>│   └── FORMAT_SPEC.md</span><span class="dg-tree-note">格式规范文档</span></div><div class="dg-tree-item"><span>└── assets/</span><span class="dg-tree-note">可选：直接使用的模板资源，不进入上下文</span></div><div class="dg-tree-item"><span>    └── report_template.docx</span><span class="dg-tree-note">输出模板文件</span></div></div></div></div>
 
 ### 核心设计：渐进式披露（progressive disclosure）
 
 Skills 最精妙的设计是加载策略——不是所有内容一次性进上下文，而是分三层，成本逐级递增、按需深入：
 
-```
-┌─────────────────────────────────────────────────────────┐
-│ 第 1 层：元信息（始终常驻）                                │
-│   SKILL.md 的 YAML frontmatter：name + description      │
-│   每个 skill 约几十~上百 token，启动时全量进入系统提示      │
-│   用途：让模型知道"有这个技能、什么时候该用"               │
-├─────────────────────────────────────────────────────────┤
-│ 第 2 层：正文指令（触发时加载）                             │
-│   SKILL.md 的 Markdown 正文：工作流程、检查清单、约束       │
-│   模型判断任务与 description 匹配时才读入，通常数千 token   │
-├─────────────────────────────────────────────────────────┤
-│ 第 3 层：捆绑资源（按需引用）                               │
-│   references/ 里的文档：模型需要细节时自行 Read 对应文件    │
-│   scripts/ 里的脚本：模型像调命令一样执行，                │
-│     代码本身不进上下文，只有输出进                         │
-│   assets/ 里的模板：作为文件被复制/填写，不进上下文         │
-└─────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">PROGRESSIVE DISCLOSURE · 三层渐进式披露</div><div class="dg-title">花多少上下文干多少活，避免几十个技能撑爆窗口</div></div></div><div class="dg-body"><div class="dg-stack" style="gap:9px;"><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">ALWAYS ON</span><span>第 1 层：元信息（始终常驻）</span></div><div class="dg-desc"><code>SKILL.md</code> 的 YAML frontmatter（name + description）<br/>每个 skill 仅几十~上百 token，启动时全量进系统提示，让模型知道「有这个技能、何时该用」</div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">ON MATCH</span><span>第 2 层：正文指令（触发时加载）</span></div><div class="dg-desc"><code>SKILL.md</code> Markdown 正文：工作流程、检查清单、约束<br/>仅当模型判断任务与 description 匹配时才读入（通常数千 token）</div></div><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">ON DEMAND</span><span>第 3 层：捆绑资源（按需引用）</span></div><div class="dg-desc"><code>references/</code> 模型自行 Read · <code>scripts/</code> 像命令一样运行（代码不进上下文，只有输出进）· <code>assets/</code> 文件级模板不进上下文</div></div></div></div></div>
 
 这三层恰好对应三种知识成本：元信息是**目录索引**，便宜到可以全量常驻；正文是**操作手册**，用到才翻开；资源是**资料室**，脚本甚至根本不必被「读」——执行 `python scripts/extract_tables.py` 比让模型把脚本内容读进上下文再心算执行，既省 token 又可靠。
 

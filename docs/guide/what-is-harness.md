@@ -56,29 +56,7 @@ Agent = Model + Harness
 Harness = 上下文工程 + 工具系统 + 控制循环 + 记忆 + 权限护栏 + 观测性
 ```
 
-```
-┌─────────────────────────── Harness ───────────────────────────┐
-│                                                               │
-│   ┌─────────────┐   ┌─────────────┐   ┌───────────────────┐   │
-│   │ 上下文工程   │   │  工具系统    │   │   记忆 / 状态     │   │
-│   │ (prompt组装, │   │ (读写/shell/ │   │ (压缩/笔记/持久化) │   │
-│   │  压缩, 注入) │   │  搜索/MCP...) │   │                   │   │
-│   └──────┬──────┘   └──────┬──────┘   └─────────┬─────────┘   │
-│          └─────────────────┼────────────────────┘             │
-│                            ▼                                  │
-│                    ┌───────────────┐                          │
-│                    │  Agent Loop   │   ← 控制循环：思考→行动    │
-│                    │ (驱动与停止)   │      →观察→再思考         │
-│                    └───────┬───────┘                          │
-│                            ▼                                  │
-│                    ┌───────────────┐                          │
-│                    │      LLM      │   ← 唯一不属于 harness    │
-│                    │   (Model)     │      的部分               │
-│                    └───────────────┘                          │
-│                                                               │
-│   权限 / 人类审批 / 沙箱 / 日志观测（横切关注，贯穿以上全部）      │
-└───────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">HARNESS ANATOMY · 核心组成图</div><div class="dg-title">包裹 LLM 的完整系统：只有模型本身不属于 Harness</div></div></div><div class="dg-body"><div class="dg-box brand"><div class="dg-label" style="margin-bottom:10px;"><span class="dg-tag brand">HARNESS</span><span>智能体挽具（除模型外的全部工程）</span></div><div class="dg-g3"><div class="dg-box elevated"><div class="dg-label"><span>上下文工程</span></div><div class="dg-desc">Prompt 组装、压缩、注入</div></div><div class="dg-box elevated"><div class="dg-label"><span>工具系统</span></div><div class="dg-desc">读写 / Shell / 搜索 / MCP</div></div><div class="dg-box elevated"><div class="dg-label"><span>记忆 / 状态</span></div><div class="dg-desc">压缩 / 笔记 / 持久化</div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">共同输入每轮循环</span></div><div class="dg-box elevated"><div class="dg-label"><span class="dg-tag elevated">LOOP</span><span>Agent Loop（控制循环）</span></div><div class="dg-desc">驱动与停止：思考 → 行动 → 观察 → 再思考</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">仅通过受控接口调用</span></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">MODEL</span><span>LLM（Model）</span></div><div class="dg-desc">唯一不属于 Harness 的部分，只负责推理生成</div></div><div class="dg-box dashed" style="margin-top:10px; text-align:center;"><div class="dg-desc" style="margin:0;"><strong>横切关注（贯穿以上全部）：</strong>权限 · 人类审批 · 沙箱 · 日志观测</div></div></div></div></div>
 
 注意这个定义的两个边界：
 

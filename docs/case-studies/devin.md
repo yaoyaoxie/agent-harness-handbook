@@ -31,23 +31,7 @@ Devin 发布博客中对系统本身的描述只有几句话，但每一句都�
 - **浏览器**：读文档、查资料、验证自己部署的页面——把"学习不熟悉的技术"变成运行时能力而非训练时记忆；
 - **规划器（Planner）**：发布博客称之为"long-term reasoning and planning"，支撑"需要数千个决策的复杂工程任务"，并能在每一步"召回相关上下文、随时间学习、修正错误"。
 
-```text
-┌─────────────── Devin 云端沙箱（每个任务一台隔离 VM）───────────────┐
-│                                                                  │
-│   ┌─────────┐  ┌──────────┐  ┌──────────┐  ┌───────────────┐     │
-│   │  Shell  │  │ 代码编辑器 │  │  浏览器   │  │    Planner    │     │
-│   │ 装依赖/  │  │ 读写代码  │  │ 读文档/   │  │ 长时程规划/    │     │
-│   │ 跑测试   │  │          │  │ 验证页面  │  │ 进度与上下文   │     │
-│   └────┬────┘  └────┬─────┘  └────┬─────┘  └───────┬───────┘     │
-│        └────────────┴──────┬──────┴────────────────┘             │
-│                            ▼                                     │
-│                     ┌────────────┐                               │
-│                     │    LLM     │  ← 模型只是这台"电脑"的操作员    │
-│                     └────────────┘                               │
-└───────────────────────────────┬──────────────────────────────────┘
-                                │ 交付物：PR / 部署结果 / 报告
-        入口：Slack / Web / IDE / API ──► 用户角色：派活 + 验收
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">DEVIN SANDBOX · 云端全自主架构</div><div class="dg-title">每个任务一台隔离 VM：LLM 只是这台「电脑」的操作员</div></div></div><div class="dg-body"><div class="dg-box brand"><div class="dg-g4"><div class="dg-box elevated"><div class="dg-label"><span>Shell</span></div><div class="dg-desc">装依赖 / 跑测试</div></div><div class="dg-box elevated"><div class="dg-label"><span>代码编辑器</span></div><div class="dg-desc">读写与修改代码</div></div><div class="dg-box elevated"><div class="dg-label"><span>浏览器</span></div><div class="dg-desc">读文档 / 验证页面</div></div><div class="dg-box elevated"><div class="dg-label"><span>Planner</span></div><div class="dg-desc">长时程规划与进度</div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">统一汇聚为操作接口</span></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">MODEL</span><span>LLM（模型）</span></div><div class="dg-desc">自主指挥四件套完成端到端开发任务</div></div></div></div><div class="dg-foot"><strong>入口：</strong>Slack / Web / IDE / API（用户派活 + 验收） → <strong>交付物：</strong>PR / 部署结果 / 报告</div></div>
 
 这个设计与 [OpenHands](/case-studies/openhands) 的架构几乎同构——并不奇怪，OpenHands 的前身 OpenDevin 就是社区对 Devin 的开源复刻。两者的共识是：**长时程软件任务的工具集必须覆盖人类工程师的完整工作面**，只在聊天框里生成代码的 agent 走不远。区别在于 OpenHands 把这套架构做成了可自托管、可审计的开源平台，而 Devin 把沙箱、调度、入口全部闭源产品化。
 
@@ -113,19 +97,7 @@ Fusion 的解法是两个技术：
 
 结果：在其 FrontierCode 基准上，Fusion 以约低 35%（后续数据至 60%）的成本维持前沿级表现；内部试用中 88% 的合并 PR 由自动路由器全程驱动。
 
-```text
-┌──────────────────── Devin Fusion 的双 agent 结构 ─────────────────┐
-│                                                                  │
-│   ┌──────────────┐         委派/监控/回收        ┌──────────────┐ │
-│   │  主 Agent     │ ───────────────────────────► │   Sidekick   │ │
-│   │ (前沿模型)    │ ◄─────────────────────────── │  (便宜模型)   │ │
-│   │ 计划/歧义/终审 │          结果与状态           │  具体执行     │ │
-│   └──────┬───────┘                               └──────┬───────┘ │
-│          │  各自的持久上下文，独立缓存                     │        │
-│          ▼                                              ▼        │
-│     上下文压缩点 ──────► 趁机切换模型（cache miss 本来就要发生）     │
-└──────────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">DEVIN FUSION · Lead / Sidekick 双模型分工</div><div class="dg-title">各自维护独立上下文以吃满 Prompt 缓存</div></div></div><div class="dg-body"><div class="dg-g2"><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">LEAD</span><span>主 Agent（前沿模型）</span></div><div class="dg-desc">负责：规划 · 歧义解读 · 终审<br/>持久上下文独立维护</div></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">SIDEKICK</span><span>Sidekick（便宜模型）</span></div><div class="dg-desc">负责：代码探索 · 具体执行 · 跑测试<br/>持久上下文独立维护</div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">委派 / 监控 / 回收结果与状态</span></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">OPTIMIZATION</span><span>上下文压缩点顺手切换模型</span></div><div class="dg-desc">因为压缩时 Cache Miss 本来就要发生，借机完成成本与能力切换</div></div></div></div>
 
 把 Fusion 和"Don't Build Multi-Agents"放在一起读，才能读出 Cognition 的真实立场：**可以多 agent，但上下文必须连续、决策权必须集中**。Sidekick 恰恰遵守了那两条原则——主 agent 保留全部关键决策与完整视野，sidekick 是被严格委派的执行臂。这不是打脸，是把原则贯彻到了模型选型层面。
 

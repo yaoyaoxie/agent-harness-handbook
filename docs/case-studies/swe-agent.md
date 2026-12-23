@@ -119,30 +119,7 @@ This is how your edit would have looked if applied
 
 把这些组件拼起来，SWE-agent 的运行循环是一个典型的 ReAct 式 thought–action–observation 循环：
 
-```text
-┌─────────────────────────────────────────────────────────────┐
-│                        任务输入                              │
-│   GitHub issue 描述 + 仓库环境 + ACI 命令手册(system prompt) │
-└───────────────────────────┬─────────────────────────────────┘
-                            ▼
-┌─────────────────────────────────────────────────────────────┐
-│   LM 推理回合                                               │
-│   Thought: 我需要先定位报错中提到的 validate() 方法          │
-│   Action:  search_dir "def validate" django/db/models        │
-└───────────────────────────┬─────────────────────────────────┘
-                            ▼
-┌─────────────────────────────────────────────────────────────┐
-│   ACI 执行层（harness 本体）                                 │
-│   · 解析动作 → 调用定制命令 / bash                          │
-│   · 裁剪输出（窗口化、截断、行号）                           │
-│   · 防护栏检查（lint、格式校验）                             │
-└───────────────────────────┬─────────────────────────────────┘
-                            ▼
-┌─────────────────────────────────────────────────────────────┐
-│   Observation 回显给 LM → 下一回合……                        │
-│   （直到模型输出 submit，提取 git diff 作为补丁）            │
-└─────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">SWE-AGENT LOOP · 界面即能力 (ACI)</div><div class="dg-title">围绕 Agent-Computer Interface 打造的四段循环</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">INPUT</span><span>1. 任务输入</span></div><div class="dg-desc">GitHub Issue 描述 + 仓库环境 + ACI 命令手册（System Prompt）</div></div><div class="dg-arrow-v"></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">REASON</span><span>2. LM 推理回合</span></div><div class="dg-desc"><code>Thought:</code> 先定位报错中的 validate() 方法 &nbsp; <code>Action:</code> <code>search_dir "def validate" django/db/models</code></div></div><div class="dg-arrow-v"></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">ACI</span><span>3. ACI 执行层（Harness 本体）</span></div><div class="dg-desc">解析动作调用定制命令/bash · 输出窗口化裁剪与行号标注 · lint 与语法防护栏检查</div></div><div class="dg-arrow-v"></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">OUTPUT</span><span>4. Observation 回显 → 下一回合</span></div><div class="dg-desc">持续循环，直到模型输出 <code>submit</code>，提取 <code>git diff</code> 作为最终补丁</div></div></div></div></div>
 
 可以看到，模型侧没有任何特殊训练——全部"智能"都在 ACI 执行层与回显格式里。这正是 harness 的价值主张。
 

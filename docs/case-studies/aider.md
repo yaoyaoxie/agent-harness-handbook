@@ -15,31 +15,7 @@ description: Aider 是最适合研究 harness 细节的开源 CLI 结对编程 a
 
 ## 整体结构：一个围绕「编辑」的循环
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  aider（Python CLI，运行在你的本地 git 仓库中）             │
-│                                                          │
-│   系统提示词（含 edit format 规范）                         │
-│        +                                                 │
-│   repo map（tree-sitter 提取的代码库符号地图，默认 ≤1k token）│
-│        +                                                 │
-│   用户 /add 进会话的文件全文                                │
-│        +                                                 │
-│   对话历史 / lint / test 的错误输出                         │
-│        │                                                 │
-│        ▼                                                 │
-│   LLM ──── 按 edit format 输出编辑 ────► 解析 & 弹性应用     │
-│        ▲                                    │            │
-│        │                                    ▼            │
-│        │                              写入文件            │
-│        │                                    │            │
-│        │                     ┌──────────────┼───────────┐│
-│        │                     ▼              ▼           ▼│
-│        │                  auto-lint     auto-test    git │
-│        │                  （有错则把错误  （同理）    自动 │
-│        └────────反馈────────┘                     commit │
-└──────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">AIDER ARCHITECTURE · CLI 结对编程</div><div class="dg-title">围绕「编辑」的极简闭环（本地 Git 仓库内运行）</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">INPUT</span><span>上下文组装</span></div><div class="dg-desc">系统提示词（含 edit format） + tree-sitter Repo Map (≤1k token) + 用户 /add 文件全文 + 对话与错误日志</div></div><div class="dg-arrow-v"></div><div class="dg-g2"><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">MODEL</span><span>LLM 推理输出</span></div><div class="dg-desc">严格按 edit format 生成代码修改块</div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">APPLY</span><span>解析 & 弹性应用</span></div><div class="dg-desc">容错 diff 应用器写入本地文件</div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">写入文件后自动触发三连</span></div><div class="dg-g3"><div class="dg-box elevated"><div class="dg-label"><span>auto-lint</span></div><div class="dg-desc">有错则截取错误回灌模型</div></div><div class="dg-box elevated"><div class="dg-label"><span>auto-test</span></div><div class="dg-desc">测试失败自动触发修复环</div></div><div class="dg-box emerald"><div class="dg-label"><span>git commit</span></div><div class="dg-desc">自动提交形成无损撤销点</div></div></div><div class="dg-loop-back">↺ lint / test 错误反馈回流上下文，直至通过并完成提交</div></div></div></div>
 
 注意这个图里**没有**的部分：没有任务分解器，没有多代理，没有长期记忆。Aider 把全部赌注押在一件事上——让模型「把代码改对」这个核心动作的成功率最大化。下面我们逐个拆开看。
 
@@ -133,22 +109,7 @@ Aider 官方 leaderboard 持续用 polyglot benchmark（多语言版 Exercism �
 
 地图长这样（aider 自己仓库的节选）：
 
-```
-aider/coders/base_coder.py:
-⋮...
-│class Coder:
-│    abs_fnames = None
-⋮...
-│    @classmethod
-│    def create(
-│        self,
-│        main_model,
-│        edit_format,
-│        io,
-⋮...
-│    def run(self, with_message=None):
-⋮...
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">REPO MAP SAMPLE · tree-sitter 符号地图示例</div><div class="dg-title">只保留类与方法签名，用 ~1k token 替代整库源码</div></div></div><div class="dg-body"><div class="dg-tree"><div class="dg-tree-item"><strong>aider/coders/base_coder.py:</strong><span class="dg-tree-note">文件路径</span></div><div class="dg-tree-item" style="padding-left:18px;"><span>class Coder:</span><span class="dg-tree-note">省略实现体（⋮...）</span></div><div class="dg-tree-item" style="padding-left:32px;"><span>abs_fnames = None</span></div><div class="dg-tree-item" style="padding-left:32px;"><span>@classmethod def create(self, main_model, edit_format, io, ...)</span><span class="dg-tree-note">保留完整签名</span></div><div class="dg-tree-item" style="padding-left:32px;"><span>def run(self, with_message=None):</span></div></div></div></div>
 
 ### 为什么这是天才设计
 

@@ -27,24 +27,7 @@ description: 子代理的本质是上下文隔离与并行化，而不是"多个
 
 单线程 agent 的探索是串行的：查完 A 方向才能查 B 方向。对于宽度优先的任务（"找出 S&P 500 所有科技公司的董事会成员"），串行意味着总耗时等于各方向耗时之和，而且早期方向的选择会路径依赖地污染后续判断。多个子代理并行铺开，每个带着独立上下文独立探索，总耗时约等于最慢的那个方向。Anthropic 的实测（下文详述）表明，这类任务上多智能体架构的收益是压倒性的。
 
-```text
-┌─────────────────────────── 主 Agent 上下文 ───────────────────────────┐
-│  用户任务                                                              │
-│  子任务 A 的描述 ──────────────┐                                       │
-│  子任务 B 的描述 ──────────┐   │   ← 只进：任务描述（几百 token）        │
-│                            ▼   ▼                                       │
-│                     ┌────────────┐ ┌────────────┐                      │
-│                     │ 子代理 A    │ │ 子代理 B    │  ← 各自独立的上下文    │
-│                     │ 独立窗口    │ │ 独立窗口    │    窗口，可并行执行    │
-│                     │ 读 20 个   │ │ 跑 15 条   │                      │
-│                     │ 文件……     │ │ 搜索……     │                      │
-│                     └─────┬──────┘ └─────┬──────┘                      │
-│  结论摘要 A ◄─────────────┘              │                             │
-│  结论摘要 B ◄────────────────────────────┘   ← 只回：摘要（几百 token）  │
-│                                                                        │
-│  数万 token 的中间产物留在子代理上下文里，随其结束而丢弃                   │
-└────────────────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">CONTEXT ISOLATION · 子代理的本质</div><div class="dg-title">主上下文只进几百 Token 描述、只回几百 Token 摘要，中间垃圾随子代理销毁</div></div></div><div class="dg-body"><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">MAIN</span><span>主 Agent 上下文（保持干净）</span></div><div class="dg-desc" style="margin-bottom:10px;">仅注入：用户任务 + 子任务 A / B 简要描述（几百 token）</div><div class="dg-g2"><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">SUB A</span><span>子代理 A（独立上下文窗口）</span></div><div class="dg-desc">读 20 个文件做深度探索…<br/><em>中间产物数万 token 结束即丢弃</em></div></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">SUB B</span><span>子代理 B（独立上下文窗口）</span></div><div class="dg-desc">跑 15 条并行搜索…<br/><em>中间产物数万 token 结束即丢弃</em></div></div></div><div class="dg-box emerald" style="margin-top:10px;"><div class="dg-desc" style="margin:0;"><strong>仅回传主窗口：</strong>结论摘要 A + 结论摘要 B（各几百 token）</div></div></div></div></div>
 
 看清这张图，就能理解子代理的全部经济学：**主上下文是稀缺资产，子代理是消耗品**。委托出去的是意图，收回来的是结论，过程就地焚毁。
 
@@ -96,28 +79,7 @@ Claude Code 的子代理解决的是"上下文保护"，Anthropic 2025 年 6 月
 
 这是一个教科书式的 orchestrator-worker 结构（谱系上对应 Anthropic 在[《Building effective agents》](https://www.anthropic.com/research/building-effective-agents)中定义的 orchestrator-workers 模式）：
 
-```text
-        用户查询："找出 X 领域的所有重要公司"
-                        │
-                        ▼
-              ┌───────────────────┐
-              │   LeadResearcher   │  ← 制定研究策略，把计划写入
-              │   (orchestrator)   │     Memory 防止上下文截断丢失
-              └─────────┬─────────┘
-        ┌───────────────┼───────────────┐
-        ▼               ▼               ▼
-  ┌───────────┐   ┌───────────┐   ┌───────────┐
-  │ Subagent 1 │   │ Subagent 2 │   │ Subagent 3 │  ← 并行执行，各自
-  │ 方向 A 搜索 │   │ 方向 B 搜索 │   │ 方向 C 搜索 │     独立上下文窗口
-  └─────┬─────┘   └─────┬─────┘   └─────┬─────┘
-        └───────────────┼───────────────┘
-                        ▼
-              LeadResearcher 汇总发现，
-              决定是否需要追加研究（可再开子代理）
-                        │
-                        ▼
-              CitationAgent 核对引用来源 → 最终报告
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">ORCHESTRATOR-WORKER · 多智能体研究系统</div><div class="dg-title">Anthropic Research 架构：策略规划 → 并行检索 → 核对引用</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">QUERY</span><span>用户查询："找出 X 领域的所有重要公司"</span></div></div><div class="dg-arrow-v"></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">LEAD</span><span>LeadResearcher（Orchestrator）</span></div><div class="dg-desc">制定研究策略，把计划写入 Memory 防止上下文截断丢失</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">按方向并行派生</span></div><div class="dg-g3"><div class="dg-box violet"><div class="dg-label"><span>Subagent 1</span></div><div class="dg-desc">方向 A 搜索（独立窗口）</div></div><div class="dg-box violet"><div class="dg-label"><span>Subagent 2</span></div><div class="dg-desc">方向 B 搜索（独立窗口）</div></div><div class="dg-box violet"><div class="dg-label"><span>Subagent 3</span></div><div class="dg-desc">方向 C 搜索（独立窗口）</div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">汇总发现，决定是否追加研究</span></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">VERIFY</span><span>CitationAgent</span></div><div class="dg-desc">核对引用来源与出处 → 输出最终报告</div></div></div></div></div>
 
 文章解释了这个架构为什么适合研究任务：**搜索的本质是压缩**——从海量语料中蒸馏出洞见。子代理各自在大语料的不同切片上并行压缩，把最重要的 token 浓缩后返回给 lead agent。独立上下文还带来关注点分离（不同的工具、提示、探索轨迹），降低了路径依赖。
 
@@ -191,34 +153,7 @@ Anthropic 自己也承认这个边界，原文写得很清楚："需要所有 ag
 
 **4. 任务价值付得起 token 溢价吗？** 多智能体 ~15 倍于聊天的 token 成本是 Anthropic 的实测数字，不是理论估计。日常任务用多智能体编排，大概率是在为组织结构图付电费。
 
-```text
-                ┌─────────────────────────┐
-                │      接到一个复杂任务      │
-                └───────────┬─────────────┘
-                            ▼
-                  子任务产物需要互相一致？
-                   （写同一套代码？）
-                     │              │
-                   是│              │否
-                     ▼              ▼
-              ┌───────────┐   单窗口装得下？
-              │ 单线程     │      │        │
-              │ 强 agent   │    是│        │否
-              │ + todo/   │      ▼        ▼
-              │ 记忆/压缩  │  单线程    子任务只读探索、
-              └───────────┘            返回摘要？
-                                        │        │
-                                      是│        │否（需写同一系统）
-                                        ▼        ▼
-                                  委托式子代理   高风险区：
-                                  （Claude Code  Cognition 警告的
-                                   式，低并行）   并行写入架构
-                                        │
-                                  宽度优先 + 高价值？
-                                        ▼
-                              orchestrator-worker
-                              （Research 式，大规模并行）
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MULTI-AGENT DECISION · 什么时候才值得拆？</div><div class="dg-title">三步判断：单线程 vs 委托子代理 vs 大规模并行编排</div></div></div><div class="dg-body"><div class="dg-qlist"><div class="dg-qcard"><div class="dg-qtitle">Q1. 子任务产物需要互相强一致吗？（如写同一套代码）</div><div class="dg-branches"><div class="dg-branch"><div class="dg-v"><strong>是</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">单线程强 Agent</span> 配合 Todo / 记忆 / 压缩</div></div><div class="dg-branch"><div class="dg-v"><strong>否（彼此独立）</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">进入 Q2</span> 继续判断是否需隔离</div></div></div></div><div class="dg-qcard"><div class="dg-qtitle">Q2. 单个上下文窗口装得下吗？</div><div class="dg-branches"><div class="dg-branch"><div class="dg-v"><strong>装得下</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">单线程处理</span> 无协调与 15× token 损耗</div></div><div class="dg-branch"><div class="dg-v"><strong>装不下</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">进入 Q3</span> 评估读写特性</div></div></div></div><div class="dg-qcard"><div class="dg-qtitle">Q3. 子任务是只读探索、只返回摘要吗？</div><div class="dg-branches"><div class="dg-branch"><div class="dg-v"><strong>是</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">委托式子代理（Claude Code 式）</span> 低并行；若宽度优先+高价值再升到 orchestrator-worker</div></div><div class="dg-branch"><div class="dg-v"><strong>否（需同时写同一系统）</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">高风险并行写入区</span> Cognition 强烈警告避免</div></div></div></div></div></div></div>
 
 ::: tip 一条经验法则
 **只读委托安全，并行写入危险。** 子代理去"看"、"查"、"试"、"评"，然后带着摘要回来——这类用途几乎总是净收益。子代理各自"写"同一份产物的一部分——这类用途必须先回答 Cognition 的两条原则，答不上来就退回单线程。这与[规划](/components/planning)里的经验法则同源：分解深度超过 todo list 承载能力时，才轮到子代理出场。

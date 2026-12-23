@@ -38,21 +38,7 @@ dsh 产品文档里有一句关键表述（据[腾讯云开发者社区对架构
 
 dsh 的运行时组织形式是**插件树**：启动器按 profile（一份具名的组装清单）把一层层插件依序挂载，形成一棵可增删、可替换的树。据官方架构文档（经 [DSH Plugin Hub 的架构教程](https://dsh-plugin.org/zh/tutorials/dsh-plugin-tree-architecture)转述），树的第一层是 `dsh-base`——被各种运行方式共同复用的公共能力层；往上才是各运行形态各自的插件层。
 
-```text
-┌─────────────────────── dsh 启动器（按 profile 组装） ───────────────────────┐
-│                                                                            │
-│   运行形态层    Web UI 插件 │ headless 插件 │ SDK 插件 │ ACP 插件 │ TUI 插件 │
-│  ────────────────────────────────────────────────────────────────────────  │
-│   dsh-base（所有运行方式复用的公共层）                                        │
-│     ├─ 模型适配器（插件）      ├─ 工具注册表（插件）                          │
-│     ├─ 会话（插件）            ├─ 沙箱（插件）                                │
-│     ├─ 存储（插件）            ├─ 调度（插件）                                │
-│     └─ Agent 循环（插件）      └─ 技能 / UI（插件）                           │
-│  ────────────────────────────────────────────────────────────────────────  │
-│   Cordis 内核：只负责插件的加载/卸载与依赖关系                                 │
-│   插件之间通过「服务 + 类型化事件 + 可逆副作用」协作                            │
-└────────────────────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">DEEPSEEK HARNESS (dsh) · Everything is a Plugin</div><div class="dg-title">三层可热插拔架构（按 Profile 组装）</div></div></div><div class="dg-body"><div class="dg-stack" style="gap:10px;"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">ENTRY</span><span>运行形态层（按需挂载）</span></div><div class="dg-chip-list"><span class="dg-chip">Web UI 插件</span><span class="dg-chip">headless 插件</span><span class="dg-chip">SDK 插件</span><span class="dg-chip">ACP 插件</span><span class="dg-chip">TUI 插件</span></div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">PLUGINS</span><span>dsh-base（所有运行方式复用的公共插件层）</span></div><div class="dg-g4" style="margin-top:8px;"><span class="dg-chip">模型适配器</span><span class="dg-chip">工具注册表</span><span class="dg-chip">会话管理</span><span class="dg-chip">沙箱</span><span class="dg-chip">存储</span><span class="dg-chip">调度</span><span class="dg-chip brand">Agent 循环</span><span class="dg-chip">技能 / UI</span></div></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">KERNEL</span><span>Cordis 内核</span></div><div class="dg-desc">只负责插件加载/卸载与依赖关系；插件间通过「服务 + 类型化事件 + 可逆副作用」协作</div></div></div></div></div>
 
 官方架构参考对 Cordis 的角色描述得很克制（[dsh 官方文档 Architecture 一章](https://deepseek-harness.github.io/deepseek-harness/en/reference/)）：插件向一个共享 context 贡献**服务（services）**、**类型化事件（typed events）**和**可逆副作用（reversible effects）**；"产品的每一部分都是插件"。Cordis 源自 Koishi 聊天机器人生态（据 [DataCamp 的梳理](https://www.datacamp.com/zh/blog/what-is-deepseek-harness)）——一个久经考验的插件内核被移植到了 agent runtime 上。
 

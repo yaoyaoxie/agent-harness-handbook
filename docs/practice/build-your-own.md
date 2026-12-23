@@ -18,21 +18,7 @@ harness 的每一个组件都应该"挣得自己的位置"。我们先写一个*
 
 剥掉一切产品级装饰，agent loop 只干七件事（[什么是 Agent Harness](/guide/what-is-harness) 里已经给过伪代码，这里是它的可运行版本）：
 
-```text
-┌──────────────────────────────────────────────────────┐
-│                  最小 agent loop                     │
-│                                                      │
-│  ①组装上下文 ──> ②调模型 ──> ③解析输出                │
-│      ▲                            │                  │
-│      │                       ┌────┴────┐             │
-│      │                  是工具调用   宣告完成          │
-│      │                       │          │            │
-│  ⑤回写结果 <── ④执行工具     │          ▼            │
-│                    （含审批闸口）     返回最终答案      │
-│                                                      │
-│  循环外：步数上限兜底、异常回喂、输出截断               │
-└──────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MINIMAL HARNESS · 130 行 Python 核心结构</div><div class="dg-title">剥掉一切框架装饰后，Agent Loop 的五个核心环节</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-flow"><span class="dg-step-pill ">① 组装上下文</span><span class="dg-arrow-h">→</span><span class="dg-step-pill brand">② 调模型</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">③ 解析输出</span></div><div class="dg-g2" style="margin-top:10px;"><div class="dg-box brand"><div class="dg-label"><span>分支 A：是工具调用</span></div><div class="dg-desc">④ 执行工具（含审批闸口） → ⑤ 回写结果 → 回到 ① 下一轮</div></div><div class="dg-box emerald"><div class="dg-label"><span>分支 B：宣告完成</span></div><div class="dg-desc">退出循环，返回最终答案给用户</div></div></div></div></div><div class="dg-foot"><strong>循环外兜底护栏：</strong>步数硬上限（<code>MAX_STEPS</code>）· 异常结构化回喂 · 超长输出截头去尾截断</div></div>
 
 下面分四步把这个图写成代码。每一步只解决一个问题，不提前优化。
 

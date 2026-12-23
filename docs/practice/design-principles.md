@@ -67,18 +67,7 @@ HumanLayer 的 Dex Horthy 仿照著名的「十二要素应用（12-Factor App�
 
 一个常见的复杂度阶梯：
 
-```
-复杂度 ↑        可预测性 ↓        调试难度 ↑
-
-单次 LLM 调用          翻译、分类、抽取
-    │
-固定 workflow          RAG、提示链、路由
-    │  (步骤可预知，控制流在代码里)
-单 agent 循环          编码助手、深度研究
-    │  (步骤不可预知，控制流在模型里)
-多 agent 系统          并行研究、长时任务
-    (决策分散，上下文碎片化——慎用)
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">COMPLEXITY SPECTRUM · 能简单就别复杂</div><div class="dg-title">复杂度 ↑ · 可预测性 ↓ · 调试难度 ↑</div></div></div><div class="dg-body"><div class="dg-axis-labels"><span>最简单 / 可预测</span><span>最复杂 / 难调试</span></div><div class="dg-axis-track"></div><div class="dg-g4"><div class="dg-box emerald"><div class="dg-label"><span>1. 单次 LLM 调用</span></div><div class="dg-desc">翻译、分类、抽取<br/>（无循环）</div></div><div class="dg-box sky"><div class="dg-label"><span>2. 固定 Workflow</span></div><div class="dg-desc">RAG、提示链、路由<br/>（控制流在代码里）</div></div><div class="dg-box brand"><div class="dg-label"><span>3. 单 Agent 循环</span></div><div class="dg-desc">编码助手、深度研究<br/>（控制流在模型里）</div></div><div class="dg-box rose"><div class="dg-label"><span>4. 多 Agent 系统</span></div><div class="dg-desc">并行研究、长时任务<br/>（决策分散，慎用）</div></div></div></div></div>
 
 **正例**：SWE-agent 用的是一个相当朴素的单 agent 循环——模型在一个专为它设计的命令行界面里逐步操作。它的论文关注点不是架构多精巧，而是 agent-计算机接口（ACI）的设计如何让简单循环发挥出强性能。
 
@@ -94,27 +83,7 @@ HumanLayer 的 Dex Horthy 仿照著名的「十二要素应用（12-Factor App�
 
 **理由**：这是职责分离（separation of concerns）在 agent 时代的版本。模型的长处是开放世界中的模糊判断，短处是确定性执行；代码正好相反。把约束写进提示词（「请不要删除任何文件」）是把确定性工作推给了最不适合做它的组件——模型会以某个概率违反它，而这个概率在上下文变长、任务变复杂时会升高。把约束写进 harness（工具层直接没有 `delete` 权限）才是工程意义上的保证。
 
-```
-┌─────────────────────────────────────────────┐
-│                  用户意图                     │
-└──────────────────┬──────────────────────────┘
-                   ▼
-┌─────────────────────────────────────────────┐
-│  模型层：决策                                │
-│  「下一步做什么？」「这个结果够好吗？」          │
-│  「需要问用户吗？」                           │
-└──────────────────┬──────────────────────────┘
-                   ▼ 提出动作（tool call）
-┌─────────────────────────────────────────────┐
-│  Harness 层：约束                            │
-│  · 权限：这个工具允许调吗？                   │
-│  · 预算：步数/token/时间超了吗？              │
-│  · 护栏：这个动作需要人批准吗？               │
-│  · 状态：把结果和错误组织好喂回去             │
-└──────────────────┬──────────────────────────┘
-                   ▼ 执行或拒绝
-               外部环境
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">DIVISION OF LABOR · 职责清晰分离</div><div class="dg-title">让模型做决策，让 Harness 做不可绕过的确定性约束</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">INTENT</span><span>用户意图</span></div></div><div class="dg-arrow-v"></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">DECIDE</span><span>模型层：决策</span></div><div class="dg-desc">「下一步做什么？」「这个结果够好吗？」「需要问用户吗？」</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">提出动作（tool call）</span></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">CONSTRAIN</span><span>Harness 层：约束</span></div><ul class="dg-ul"><li><strong>权限：</strong>这个工具允许调用吗？</li><li><strong>预算：</strong>步数 / Token / 时间超限了吗？</li><li><strong>护栏：</strong>这个动作需要人类批准吗？</li><li><strong>状态：</strong>把结果和错误结构化组织并喂回去</li></ul></div><div class="dg-arrow-v"><span class="dg-arrow-note">执行或拒绝</span></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">ENV</span><span>外部环境</span></div><div class="dg-desc">文件系统 / Shell / 数据库 / 网络 API</div></div></div></div></div>
 
 **正例**：Claude Code 的权限体系把「这个 Bash 命令能不能跑」的裁决放在 harness 的权限层，配合允许列表、目录边界和人工确认钩子——模型可以自由决策，但越界的动作在执行前被确定性拦截。详见[权限与人机协同](/components/permissions)。
 
@@ -221,13 +190,7 @@ evals 不需要一步到位建成平台。二十个你亲手标注过的真实�
 
 **理由**：自主性与风险不是线性关系。让 agent 自由探索一个只读代码库，风险接近零；让它自由执行数据库迁移，一次失误就是灾难。合理的护栏设计是分级的：
 
-```
-风险低 ◄────────────────────────────────► 风险高
-只读操作        可逆写操作        不可逆/高爆炸半径
-(read/grep)    (edit/test)      (rm/deploy/发消息)
-   │               │                  │
-完全自治      自治+事后审计      人工批准后才能执行
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">AUTONOMY BY REVERSIBILITY · 按不可逆性配比护栏</div><div class="dg-title">风险越低越自治，爆炸半径越大越需人工确认</div></div></div><div class="dg-body"><div class="dg-axis-labels"><span>风险低 · 可完全撤销</span><span>风险高 · 不可逆 / 高爆炸半径</span></div><div class="dg-axis-track"></div><div class="dg-g3"><div class="dg-box emerald"><div class="dg-label"><span>只读操作</span></div><div class="dg-desc"><code>read</code> / <code>grep</code><br/><strong>策略：</strong>完全自治</div></div><div class="dg-box brand"><div class="dg-label"><span>可逆写操作</span></div><div class="dg-desc"><code>edit</code> / <code>test</code><br/><strong>策略：</strong>自治 + 事后审计</div></div><div class="dg-box rose"><div class="dg-label"><span>不可逆 / 高风险</span></div><div class="dg-desc"><code>rm</code> / <code>deploy</code> / 发消息<br/><strong>策略：</strong>人工批准后才能执行</div></div></div></div></div>
 
 这与 12-Factor Agents 第 7 条（用工具调用联系人类）的设计一脉相承：「请求人类批准」本身被建模成一个工具调用，agent 可以在任何它判断需要的时候发起，harness 把暂停、通知、等待、恢复的状态管理接住——人不是循环里被动的瓶颈，而是被显式设计进去的一环。
 

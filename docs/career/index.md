@@ -37,24 +37,7 @@ JD 是会下架的。这份调研是 2026 年 8 月中旬招聘市场的一张**
 
 国外 17 个岗位的 title 分布呈现清晰的三层：
 
-```text
-┌─────────────────────────── 国外 Agent/LLM 工程岗版图 ──────────────────────────┐
-│                                                                                │
-│  客户交付层（最热门）                                                            │
-│    Applied AI Engineer / Forward Deployed Engineer (FDE)                       │
-│    Anthropic×2 · OpenAI · Microsoft · Cognition×2 · Notion                     │
-│    职责核心：把模型/产品部署进客户环境，沉淀 playbook 与可复用资产                    │
-│                                                                                │
-│  Harness 核心层（与本手册直接同名）                                                │
-│    Software Engineer, Agent Harness / Agent Evaluation                         │
-│    Cursor（Anysphere）——agent loop、tools、guardrails、model routing            │
-│                                                                                │
-│  研究与模型层                                                                    │
-│    Research Engineer / Applied Scientist                                       │
-│    OpenAI · DeepMind · Cognition Post-Training · Amazon×2                      │
-│    职责核心：后训练、RLHF、agentic 数据与算法，普遍要求硕士/博士                     │
-└────────────────────────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">GLOBAL JOB MAP · 国外 17 岗位三层版图</div><div class="dg-title">国外 Agent / LLM 工程岗分层结构</div></div></div><div class="dg-body"><div class="dg-stack" style="gap:10px;"><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">DELIVERY</span><span>客户交付层（最热门）</span></div><div class="dg-desc">Applied AI Engineer / Forward Deployed Engineer (FDE)<br/><strong>代表公司：</strong>Anthropic×2 · OpenAI · Microsoft · Cognition×2 · Notion<br/><strong>职责核心：</strong>把模型/产品部署进客户环境，沉淀 playbook 与可复用资产</div></div><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">HARNESS</span><span>Harness 核心层（与本手册直接同名）</span></div><div class="dg-desc">Software Engineer, Agent Harness / Agent Evaluation<br/><strong>代表公司：</strong>Cursor（Anysphere）—— agent loop、tools、guardrails、model routing</div></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">RESEARCH</span><span>研究与模型层</span></div><div class="dg-desc">Research Engineer / Applied Scientist<br/><strong>代表公司：</strong>OpenAI · DeepMind · Cognition Post-Training · Amazon×2<br/><strong>职责核心：</strong>后训练、RLHF、agentic 数据与算法，普遍要求硕士 / 博士</div></div></div></div></div>
 
 几个值得注意的信号：
 

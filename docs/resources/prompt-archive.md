@@ -9,18 +9,7 @@ description: 一份带评注的系统提示词逆向档案：收录 Claude Code�
 
 先说这份档案的正确用法：**它不是拿来照抄的模板库，而是用来观察工业界如何做取舍的标本集。** 直接抄一份 Claude Code 的提示词几乎一定是错的——它的每一条纪律都对应着它自己的工具集、运行环境和模型。正确读法是追问：这条规则在防什么失败模式？它把哪件事从"运行时逻辑"下放给了"提示词纪律"？为什么这个产品选了和竞品相反的答案？
 
-```text
-        一份 coding agent 系统提示词的典型分层
-┌──────────────────────────────────────────────────┐
-│ 身份与安全边界   "You are X..." / "NEVER ..."      │
-│ 行为风格契约     简洁度、输出格式、何时闭嘴          │
-│ 工具使用政策     何时用哪个工具、并行纪律、禁用项     │
-│ 规划纪律        todo list 的触发条件与状态机        │
-│ 环境快照        cwd、git status、日期、已装依赖      │
-│ 人机协作闸口     何时必须停下来问用户                │
-└──────────────────────────────────────────────────┘
-   每一层都是一个独立的 harness 设计决策，可以单独评判
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">SYSTEM PROMPT LAYERS · 典型六层结构</div><div class="dg-title">每一层都是一个独立的 Harness 设计决策，可以单独评判</div></div></div><div class="dg-body"><div class="dg-kv-list"><div class="dg-kv"><div class="dg-k">身份与安全边界</div><div class="dg-v">"You are X..." / "NEVER ..."</div></div><div class="dg-kv"><div class="dg-k">行为风格契约</div><div class="dg-v">简洁度、输出格式、何时闭嘴</div></div><div class="dg-kv"><div class="dg-k">工具使用政策</div><div class="dg-v">何时用哪个工具、并行纪律、禁用项</div></div><div class="dg-kv"><div class="dg-k">规划纪律</div><div class="dg-v">Todo List 的触发条件与状态机</div></div><div class="dg-kv"><div class="dg-k">环境快照</div><div class="dg-v">cwd、git status、日期、已装依赖</div></div><div class="dg-kv"><div class="dg-k">人机协作闸口</div><div class="dg-v">何时必须停下来问用户</div></div></div></div></div>
 
 ::: warning 先读这段免责声明
 以下所有材料（Manus 官方博客除外）均为**社区逆向工程或泄漏产物，不是官方发布**。这意味着：一，**时效性**——产品提示词迭代极快，档案里的版本几乎必然落后于线上版本；二，**准确性**——逆向提取可能丢失动态注入的部分（运行时拼装的上下文、用户级配置），也可能混入提取者的拼接错误；三，**合规性**——部分材料游走在服务条款边缘，jujumilk3 仓库的 README 明确要求投稿人附可验证来源、不收敏感商业代码以规避 DMCA 下架。引用时请务必带上采集日期，并把任何单条结论当作"某时刻的快照"而非"该产品的现状"。

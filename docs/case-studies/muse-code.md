@@ -47,21 +47,7 @@ Muse Code 的执行层由三个机制组成，彼此咬合：
 
 **四个后台观察者（observer）。** 主会话旁常驻四个各盯一个质量维度的观察者：记忆召回、技能召回、目标跟踪（默认开）与验证（默认关）；观察者只提建议，由协调器决定是否注入主代理的下一轮。代价是它们各自产生模型调用——三个默认开启的观察者意味着主会话之外的额外 token 开销（[Codersera](https://codersera.com/blog/muse-code-complete-guide-2026/)）。
 
-```text
-┌──────────── muse 会话（本地单二进制；仅模型推理走 Meta 云端）────────────┐
-│                                                                      │
-│   主 agent（Muse Spark，1M 上下文窗口）                                │
-│     │  ┌────── 持久后台子代理（会话级，不随单个任务销毁）──────────┐     │
-│     │  │ worker 并行执行 ｜ reviewer 背后验证 ｜ observer×4 建议   │     │
-│     │  └────────────────────────────────────────────────────────┘     │
-│     │  并行扇出：每个子代理一个 git worktree（.muse/worktrees/）        │
-│     ▼                                                                 │
-│   append-only event log ← 每次模型调用/工具运行/审批/编辑全部追加        │
-│     ＝ 会话唯一事实源 → 崩溃恢复、精确回放、双击 Esc 倒带                │
-└──────────────────────────────────────────────────────────────────────┘
-   默认 OS 沙箱（macOS Seatbelt / Linux bubblewrap，无法 enforcement 则拒跑）
-   ＋ 分级审批（on-request / untrusted / never）＋ 网络默认 proxy-only
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MUSE CODE · Co-design + 持久子代理</div><div class="dg-title">本地单二进制会话架构（仅模型推理走 Meta 云端）</div></div></div><div class="dg-body"><div class="dg-box brand"><div class="dg-stack"><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">MAIN</span><span>主 Agent（Muse Spark · 1M 上下文）</span></div><div class="dg-desc">与底座模型联合训练（Co-design）</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">并行扇出：每个子代理独占隔离 git worktree（.muse/worktrees/）</span></div><div class="dg-g3"><div class="dg-box elevated"><div class="dg-label"><span>worker</span></div><div class="dg-desc">并行执行子任务</div></div><div class="dg-box elevated"><div class="dg-label"><span>reviewer</span></div><div class="dg-desc">后台验证审查</div></div><div class="dg-box elevated"><div class="dg-label"><span>observer ×4</span></div><div class="dg-desc">旁路观察与建议</div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">全部操作追加写入</span></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">EVENT LOG</span><span>Append-Only Event Log</span></div><div class="dg-desc">模型调用 / 工具运行 / 审批 / 编辑全部追加 ＝ 会话唯一事实源 → 崩溃恢复、精确回放、双击 Esc 倒带</div></div></div></div></div><div class="dg-foot"><strong>安全基线：</strong>默认 OS 沙箱（macOS Seatbelt / Linux bubblewrap，无法 enforcement 则拒跑）+ 分级审批（on-request / untrusted / never）+ 网络默认 proxy-only</div></div>
 
 把这套设计和 [Claude Code](/case-studies/claude-code) 的子代理放在一起看，分歧很清晰：Claude Code 的子代理是**隔离上下文的临时工**，Muse Code 的是**常驻的职能团队**。前者的理由是上下文纪律（见[子代理](/components/subagents)），后者的理由是省去重复建上下文的开销——哪种更优尚无公开基准裁决，但"持久 vs 一次性"已经成为 2026 年子代理设计的显性分叉。
 

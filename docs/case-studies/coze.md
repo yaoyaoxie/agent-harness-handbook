@@ -40,21 +40,7 @@ Coze Studio 的开源 README 里有一句很能说明设计意图的话：在扣
 
 **3. 多 Agent 模式 —— 路由 + 分工的图。** 官方文档描述：在画布上添加多个 Agent 节点并连接，每个节点有独立的提示词、插件和工作流；「开始」节点根据用户输入和各节点的**适用场景描述**把任务分发下去（[扣子官方文档：多 Agent 模式](https://docs.coze.cn/guides_multiagent)）。本质是 supervisor 路由模式的可视化版本——和 LangGraph 的图异曲同工，但节点间连线的语义是「任务移交」而非「状态流转」。
 
-```text
-扣子的三档控制流（自由度递增，可控性递减）：
-
- 工作流                    单 Agent                  多 Agent
-┌─────────┐             ┌──────────┐            ┌──────────┐
-│ LLM 节点 │             │  人设     │            │ 开始节点  │
-│    ↓     │             │  prompt  │            │ (路由分发) │
-│ 插件节点  │             │    ↓     │            └────┬─────┘
-│    ↓     │             │ 内置循环  │                 │ 按"适用场景"
-│ 代码节点  │             │ ↓      ↑ │            ┌────┴────┐
-│    ↓     │             │ 插件调用  │            ▼         ▼
-│ 条件分支  │             └──────────┘         Agent A   Agent B
-└─────────┘              平台管循环，           （独立人设/插件/工作流）
- 人定流程                你只管人设               模型决定移交给谁
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">COZE CONTROL MODES · 自由度递增 / 可控性递减</div><div class="dg-title">扣子（Coze）平台的三档控制流</div></div></div><div class="dg-body"><div class="dg-g3"><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">LOW FREEDOM</span><span>1. 工作流</span></div><div class="dg-desc">LLM 节点 → 插件节点 → 代码节点 → 条件分支<br/><strong>人定流程</strong>（最可控）</div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">BALANCED</span><span>2. 单 Agent</span></div><div class="dg-desc">人设 Prompt → 内置循环 ⇄ 插件调用<br/><strong>平台管循环，你只管人设</strong></div></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">HIGH FREEDOM</span><span>3. 多 Agent</span></div><div class="dg-desc">开始节点路由 → Agent A / Agent B（各自独立人设/插件/工作流）<br/><strong>模型决定移交给谁</strong></div></div></div></div></div>
 
 ::: info 一个值得注意的缺位
 三档里**没有** Claude Code 那种「模型自己维护 todo list、自己决定步数上限」的交织式规划。扣子的 agent 在单次对话内循环，但跨会话的规划状态、可审批的计划工件并不在产品菜单上。低代码平台倾向于把「任务结构」前置给搭建者画好（工作流），而不是留给运行时的模型即兴发挥——这与它的目标用户（非工程师）完全自洽。
@@ -118,23 +104,7 @@ Coze Studio 的开源 README 里有一句很能说明设计意图的话：在扣
 
 ## 判断框架：什么时候平台型 harness 是对的
 
-```
-Q1. 搭建者会写代码吗？
-    ├─ 不会 / 不想 ──────────────→ 平台型是唯一现实选项
-    └─ 会，且任务开放 ───────────→ 代码型 harness 上限更高
-
-Q2. 任务的流程能事先画出来吗？
-    ├─ 能（客服、表单、流水线）──→ 工作流：可控、可审、便宜
-    └─ 不能（调研、编程、探索）──→ 自由 agent，别硬套平台
-
-Q3. 你需要触达终端用户的渠道吗？
-    ├─ 需要（豆包/飞书/微信生态）→ 平台的分发价值 > 锁定成本
-    └─ 不需要（内部工具/CI）─────→ 自建 harness + API 更自由
-
-Q4. 数据合规与私有化是硬要求吗？
-    ├─ 是 ──────────────────────→ Coze Studio 开源自部署，或自建
-    └─ 否 ──────────────────────→ 托管 SaaS 省事
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">DECISION GUIDE · 要不要选扣子等低代码平台？</div><div class="dg-title">四个问题判断平台型 vs 代码型路线</div></div></div><div class="dg-body"><div class="dg-qlist"><div class="dg-qcard"><div class="dg-qtitle">Q1. 搭建者会写代码吗？</div><div class="dg-branches"><div class="dg-branch"><div class="dg-v"><strong>不会 / 不想</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">平台型</span> 唯一现实选项</div></div><div class="dg-branch"><div class="dg-v"><strong>会，且任务开放</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">代码型 Harness</span> 长期上限更高</div></div></div></div><div class="dg-qcard"><div class="dg-qtitle">Q2. 任务的流程能事先画出来吗？</div><div class="dg-branches"><div class="dg-branch"><div class="dg-v"><strong>能（客服 / 表单 / 流水线）</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">工作流</span> 可控、可审、便宜</div></div><div class="dg-branch"><div class="dg-v"><strong>不能（调研 / 编程 / 探索）</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">自由 Agent</span> 别硬套重型平台</div></div></div></div><div class="dg-qcard"><div class="dg-qtitle">Q3. 你需要触达终端用户的渠道吗？</div><div class="dg-branches"><div class="dg-branch"><div class="dg-v"><strong>需要（豆包 / 飞书 / 微信生态）</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">平台分发优先</span> 分发价值 > 锁定成本</div></div><div class="dg-branch"><div class="dg-v"><strong>不需要（内部工具 / CI）</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">自建 + API</span> 更自由可控</div></div></div></div><div class="dg-qcard"><div class="dg-qtitle">Q4. 数据合规与私有化是硬要求吗？</div><div class="dg-branches"><div class="dg-branch"><div class="dg-v"><strong>是</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">Coze Studio 自部署 / 自建</span> 保证数据边界</div></div><div class="dg-branch"><div class="dg-v"><strong>否</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">托管 SaaS</span> 省心省运维</div></div></div></div></div></div></div>
 
 反模式也同样清晰：**不要因为在扣子上能搭出来，就把开放任务硬塞进工作流**——你会得到一个几十个节点、处处是「LLM 兜底分支」的怪物，维护成本远超直接写代码。平台上的成功案例几乎都是「流程确定性高 + 分发渠道刚需」的组合，这不是巧合。
 

@@ -24,27 +24,7 @@ description: 上下文是 agent 最稀缺的资源，harness 的核心职责是�
 
 在讨论"怎么管"之前，先解剖一次真实的 agent 请求，看看上下文里到底装了什么：
 
-```text
-┌────────────────────────── 一次 LLM 调用的上下文 ──────────────────────────┐
-│                                                                         │
-│  ① 系统提示（system prompt）                                             │
-│     行为准则、输出格式、工具使用纪律、安全边界          ← 稳定，占固定开销  │
-│                                                                         │
-│  ② 工具 schema                                                          │
-│     每个工具的名称/描述/参数定义，全部序列化在上下文头部   ← 工具越多越臃肿  │
-│                                                                         │
-│  ③ 注入的"环境记忆"                                                       │
-│     CLAUDE.md、用户偏好、记忆文件、日期、工作目录信息      ← 每次请求重复注入 │
-│                                                                         │
-│  ④ 对话历史与工具结果（动态增长的主体）                                     │
-│     user/assistant 消息 + 每一轮工具调用及其返回                          │
-│     ├─ 文件内容、grep 结果、shell 输出（常常一次几千 token）               │
-│     ├─ 错误信息与 stack trace（删掉它们是有争议的决策）                    │
-│     └─ 模型自己此前的推理与计划（todo list 等外化工件）                    │
-│                                                                         │
-│  ⑤ 本轮用户输入                                                          │
-└─────────────────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">CONTEXT ANATOMY · 一次 LLM 调用的 5 层构成</div><div class="dg-title">越靠前越稳定（利于 KV-Cache 命中），越靠后越动态膨胀</div></div></div><div class="dg-body"><div class="dg-stack" style="gap:7px;"><div class="dg-box slate"><div class="dg-label"><span class="dg-tag slate">稳定前缀</span><span>① 系统提示（System Prompt）</span></div><div class="dg-desc">行为准则、输出格式、工具使用纪律、安全边界</div></div><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">固定开销</span><span>② 工具 Schema</span></div><div class="dg-desc">每个工具的名称 / 描述 / 参数定义，全部序列化在头部 —— 工具越多越臃肿</div></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">半静态</span><span>③ 注入的「环境记忆」</span></div><div class="dg-desc">CLAUDE.md、用户偏好、记忆文件、日期与工作目录信息 —— 每次请求重复注入</div></div><div class="dg-box rose"><div class="dg-label"><span class="dg-tag rose">主要膨胀源</span><span>④ 对话历史与工具结果（动态增长主体）</span></div><div class="dg-desc">User/Assistant 消息 + 工具调用返回（文件内容、grep、shell 输出、报错堆栈与 todo list 外化工件）</div></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">最新注意力</span><span>⑤ 本轮用户输入</span></div><div class="dg-desc">当前任务指令或追问</div></div></div></div></div>
 
 这个解剖图里最重要的认识是：**除了第⑤格，其余每一格的内容都由 harness 决定。** 系统提示怎么写、工具暴露哪些、记忆文件注入哪些片段、工具结果原样回灌还是裁剪、历史什么时候压缩——模型对这些一概没有发言权。说"上下文工程是 harness 的核心职责"，就是这个意思。
 

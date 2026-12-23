@@ -14,27 +14,7 @@ description: 深度剖析 Claude Code 的 harness 设计：极简 Unix 风格工
 
 ## 总体结构：一张图看 Claude Code 的 Harness
 
-```text
-┌────────────────────── Claude Code (Harness) ──────────────────────┐
-│                                                                   │
-│  用户输入 ──> system prompt + CLAUDE.md 记忆 + todo list + 历史     │
-│                          │                                        │
-│                          ▼                                        │
-│                 ┌─────────────────┐     Task 工具      ┌────────┐ │
-│                 │    Agent Loop   │ ────────────────> │ 子代理  │ │
-│                 │ 思考→行动→观察   │ <──── 汇总结果 ─── │(独立上下文)│
-│                 └────────┬────────┘                   └────────┘ │
-│                          │                                        │
-│        ┌─────────────────┼─────────────────┐                      │
-│        ▼                 ▼                 ▼                      │
-│   Bash/Read/Edit     Glob/Grep        TodoWrite                   │
-│   Write/WebFetch     (检索类工具)      ExitPlanMode/Task            │
-│        │                                                          │
-│  ──────┴──── 权限模式 + hooks（横切：每次工具调用前后把关）───────── │
-│                          │                                        │
-│                    终端里的真实环境（文件系统/shell/git）            │
-└───────────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">CLAUDE CODE ARCHITECTURE · 终端原语派</div><div class="dg-title">极简 Unix 工具集 + TodoWrite + 权限 Hooks 横切架构</div></div></div><div class="dg-body"><div class="dg-box brand"><div class="dg-stack"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">CONTEXT</span><span>上下文装配</span></div><div class="dg-desc">用户输入 + System Prompt + CLAUDE.md 记忆 + Todo List + 会话历史</div></div><div class="dg-arrow-v"></div><div class="dg-g2"><div class="dg-box elevated"><div class="dg-label"><span class="dg-tag elevated">LOOP</span><span>主 Agent Loop</span></div><div class="dg-desc">思考 → 行动 → 观察（单线程主控）</div></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">SUBAGENT</span><span>子代理（Task 工具）</span></div><div class="dg-desc">独立上下文窗口执行探索，只回传摘要结论</div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">调度极简原语工具集</span></div><div class="dg-g3"><div class="dg-box elevated"><div class="dg-label"><span>执行与编辑</span></div><div class="dg-desc">Bash / Read / Edit / Write / WebFetch</div></div><div class="dg-box elevated"><div class="dg-label"><span>检索类工具</span></div><div class="dg-desc">Glob / Grep</div></div><div class="dg-box elevated"><div class="dg-label"><span>规划与委托</span></div><div class="dg-desc">TodoWrite / ExitPlanMode / Task</div></div></div><div class="dg-box rose" style="margin-top:10px;text-align:center;"><div class="dg-desc" style="margin:0;"><strong>权限模式 + Hooks（横切）：</strong>每次工具调用前后确定性把关</div></div><div class="dg-arrow-v"></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">ENV</span><span>真实终端环境</span></div><div class="dg-desc">文件系统 · Shell · Git 仓库</div></div></div></div></div></div>
 
 对照[解剖图](/guide/anatomy)逐项核对：循环、上下文、工具、规划、记忆、子代理、权限——一个不缺，而且每一个都有明确的实现物可以拆解。下面逐个来。
 

@@ -29,19 +29,7 @@ LangGraph 官方的自我定位是「低层 agent 编排框架（low-level agent
 2. **第二阶段：自由循环（AgentExecutor）**。引入循环，让 LLM 在循环里推理下一步做什么——「本质上就是把 LLM 放进一个 for 循环」。这就是 AutoGPT 那套，也是 Claude Code 主循环的近亲。它最简单，也最激进：**几乎所有决策权都交给了模型**。
 3. **第三阶段：受控循环（LangGraph）**。自由的代价是不可控。生产中你需要的是：循环可以存在，但**循环的拓扑结构由人定义**，模型只在结构允许的范围内做选择。
 
-```
-演化路径：
-
-  Chain (DAG)          AgentExecutor            LangGraph
- ┌────┐   ┌────┐      ┌──────────┐             ┌──────────┐
- │检索 │ → │生成 │      │  LLM     │             │  LLM     │←──┐
- └────┘   └────┘      │ ↓     ↑  │             │    ↓     │   │
-                      │ 工具调用  │             │  条件边   │   │
-                      └──────────┘             │    ↓     │   │
-  无循环，可控           └── 模型全权决定 ──┘      │  工具    │───┘
-  但死板                                        └──────────┘
-                                                有循环，但拓扑由人画
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">EVOLUTION · 控制流三代演化</div><div class="dg-title">Chain (DAG) → AgentExecutor → LangGraph</div></div></div><div class="dg-body"><div class="dg-g3"><div class="dg-box slate"><div class="dg-label"><span class="dg-tag slate">GEN 1</span><span>Chain (DAG)</span></div><div class="dg-desc">检索 → 生成<br/><strong>特点：</strong>无循环，可控但死板</div></div><div class="dg-box rose"><div class="dg-label"><span class="dg-tag rose">GEN 2</span><span>AgentExecutor</span></div><div class="dg-desc">LLM ⇄ 工具调用<br/><strong>特点：</strong>模型全权决定循环与跳转</div></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">GEN 3</span><span>LangGraph</span></div><div class="dg-desc">LLM → 条件边 → 工具 → 回环<br/><strong>特点：</strong>有循环，但拓扑由人显式画出</div></div></div></div></div>
 
 注意一个微妙的事实：**自由循环是 LangGraph 的真子集**。用 LangGraph 复刻一个 ReAct 循环只需要两个节点（模型节点 + 工具节点）加一条条件边。所以这场「哲学之争」不是能不能做，而是**默认值和控制权归谁**。
 
@@ -205,23 +193,7 @@ LangGraph 1.0 时代的官方叙事已经软化：它提供了 `create_agent` �
 
 把决策压缩成四个问题，按顺序问自己：
 
-```
-Q1. 任务的控制流能事先画出来吗？
-    ├─ 能，且步骤相对固定 ──────→ 图/框架收益大（Q2）
-    └─ 不能，路径高度开放 ──────→ 倾向手写 loop（Q4）
-
-Q2. 需要跨进程持久化、断点续跑、人审断点吗？
-    ├─ 需要 ───────────────────→ LangGraph 几乎是现成答案
-    └─ 不需要 ─────────────────→ 手写 DAG/流程代码可能更简单
-
-Q3. 失败的可接受成本是什么？
-    ├─ 错一步 = 资损/合规事故 ──→ 受控循环，每个岔路都要人画
-    └─ 错了重跑就好 ───────────→ 自由循环 + 好工具 + 评测
-
-Q4. 你在押注模型未来的进步吗？
-    ├─ 是，希望自动吃到能力红利 → 薄 harness，少硬编码流程
-    └─ 否，要锁定当前行为 ──────→ 显式状态机，行为冻结在图里
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">DECISION GUIDE · 要不要用 LangGraph？</div><div class="dg-title">四个问题判断应该上状态图还是手写循环</div></div></div><div class="dg-body"><div class="dg-qlist"><div class="dg-qcard"><div class="dg-qtitle">Q1. 任务的控制流能事先画出来吗？</div><div class="dg-branches"><div class="dg-branch"><div class="dg-v"><strong>能，且步骤相对固定</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">图 / 框架收益大</span> 继续看 Q2</div></div><div class="dg-branch"><div class="dg-v"><strong>不能，路径高度开放</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">倾向手写 Loop</span> 继续看 Q4</div></div></div></div><div class="dg-qcard"><div class="dg-qtitle">Q2. 需要跨进程持久化、断点续跑、人审断点吗？</div><div class="dg-branches"><div class="dg-branch"><div class="dg-v"><strong>需要</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">LangGraph</span> 几乎是现成答案</div></div><div class="dg-branch"><div class="dg-v"><strong>不需要</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">手写 DAG</span> 流程代码更简洁</div></div></div></div><div class="dg-qcard"><div class="dg-qtitle">Q3. 失败的可接受成本是什么？</div><div class="dg-branches"><div class="dg-branch"><div class="dg-v"><strong>错一步 = 资损 / 合规事故</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">受控循环</span> 每个岔路都要人画</div></div><div class="dg-branch"><div class="dg-v"><strong>错了重跑就好</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">自由循环</span> 好工具 + 评测更关键</div></div></div></div><div class="dg-qcard"><div class="dg-qtitle">Q4. 你在押注模型未来的进步吗？</div><div class="dg-branches"><div class="dg-branch"><div class="dg-v"><strong>是，希望自动吃能力红利</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">薄 Harness</span> 少硬编码流程</div></div><div class="dg-branch"><div class="dg-v"><strong>否，要锁定当前行为</strong></div><span class="dg-arrow-h">→</span><div class="dg-v"><span class="dg-tag brand">显式状态机</span> 把行为冻结在图里</div></div></div></div></div></div></div>
 
 实践中大量团队的落点是**混合架构**：外层是一个确定性的图（接单 → 分类 → 分流 → 归档），内层某个节点里跑一个自由循环的 agent（「处理这一类工单」）。图负责**可治理的部分**，loop 负责**不可预知的部分**——这也是本站[总体架构解剖](/guide/anatomy)中反复强调的分层思路。
 

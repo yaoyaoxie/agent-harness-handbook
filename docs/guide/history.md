@@ -113,20 +113,7 @@ Agent harness 不是某个人发明的，它是被一连串**失败的解法**�
 
 到 2025 年中，主流 coding agent 在设计上惊人地一致，与 2023 年的 AutoGPT 形成镜像：
 
-```text
-        2023 AutoGPT                     2025 收敛形态
-┌──────────────────────────┐   ┌──────────────────────────┐
-│ 自提示循环，无人值守       │   │ 单 agent loop + 人类在场   │
-│ 宏伟的多步计划            │   │ 轻量 todo list，滚动修订    │
-│ 庞大的专用工具集           │   │ 少量通用原始工具            │
-│ （几十个插件）             │   │ (读/写/grep/bash)          │
-│ 向量数据库存"记忆"         │   │ 一个 markdown 文件 + 压缩   │
-│ 无权限概念，自动执行        │   │ 工具白名单 + 逐条审批       │
-│ 每步重规划                │   │ 模型自主决定下一步          │
-└──────────────────────────┘   └──────────────────────────┘
-     智能在 harness 里               智能留给模型，
-     （结果模型接不住）               harness 做薄做稳
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">PARADIGM SHIFT · 2023 vs 2025–2026</div><div class="dg-title">两年间设计哲学的反转：从「厚骨架」到「薄而稳」</div></div></div><div class="dg-body"><div class="dg-g2"><div class="dg-box rose"><div class="dg-label"><span class="dg-tag rose">旧范式</span><span>2023 AutoGPT 模式</span></div><ul class="dg-ul"><li>自提示循环，无人值守</li><li>宏伟的多步计划</li><li>庞大的专用工具集（几十个插件）</li><li>向量数据库存「记忆」</li><li>无权限概念，自动执行</li><li>每步重规划</li></ul><div class="dg-desc" style="margin-top:8px;font-weight:600;">结论：智能堆在 Harness 里（结果模型接不住）</div></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">新共识</span><span>2025–2026 收敛形态</span></div><ul class="dg-ul"><li>单 Agent Loop + 人类在场</li><li>轻量 Todo List，滚动修订</li><li>少量通用原始工具（读/写/grep/bash）</li><li>一个 Markdown 文件 + 压缩</li><li>工具白名单 + 逐条审批</li><li>模型自主决定下一步</li></ul><div class="dg-desc" style="margin-top:8px;font-weight:600;">结论：智能留给模型，Harness 做薄做稳</div></div></div></div></div>
 
 右列就是今天的默认答案：**harness 保持薄而稳，把判断留给模型，把控制留给人**。值得注意的是左列每一项当年都被认为是"更先进"的设计——演化方向是**减法**，不是加法。
 

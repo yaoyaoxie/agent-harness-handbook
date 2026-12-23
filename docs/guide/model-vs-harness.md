@@ -23,22 +23,7 @@ description: 同一个模型，不同的智能体骨架（harness/scaffold），
 
 **骨架（harness / scaffold）**：围绕模型的那套可执行系统——决定模型每一步看到什么上下文、能调用什么工具、输出如何被解析成动作、失败后如何恢复、何时停下来。骨架是「把潜力兑现成能力」的机制。
 
-```text
-┌────────────────────────────── Harness（骨架）─────────────────────────────┐
-│                                                                          │
-│   上下文装配      工具层         控制循环        记忆         人在回路      │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────┐  ┌──────────┐      │
-│  │ 仓库地图  │  │ bash     │  │ plan →   │  │ 笔记/  │  │ 权限审批 │      │
-│  │ 相关文件  │  │ 文件编辑 │  │ act →    │  │ 检索   │  │ 中断/接管│      │
-│  │ 截断/压缩 │  │ 测试运行 │  │ observe  │  │        │  │          │      │
-│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └───┬────┘  └────┬─────┘      │
-│       └──────────────┴──────┬─────┴────────────┴────────────┘            │
-│                             ▼                                            │
-│                    ┌─────────────────┐                                   │
-│                    │   LLM（模型）    │  ← 只负责「下一步输出什么」      │
-│                    └─────────────────┘                                   │
-└──────────────────────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">SCAFFOLD OVERVIEW · 五大骨架支柱</div><div class="dg-title">Harness（骨架）如何支撑模型（LLM）</div></div></div><div class="dg-body"><div class="dg-box brand"><div class="dg-label" style="margin-bottom:10px;"><span class="dg-tag brand">HARNESS</span><span>决定能力上限的五根支柱</span></div><div class="dg-g5"><div class="dg-box elevated"><div class="dg-label"><span>上下文装配</span></div><div class="dg-desc">仓库地图<br/>相关文件<br/>截断 / 压缩</div></div><div class="dg-box elevated"><div class="dg-label"><span>工具层</span></div><div class="dg-desc">bash<br/>文件编辑<br/>测试运行</div></div><div class="dg-box elevated"><div class="dg-label"><span>控制循环</span></div><div class="dg-desc">plan →<br/>act →<br/>observe</div></div><div class="dg-box elevated"><div class="dg-label"><span>记忆</span></div><div class="dg-desc">笔记<br/>检索<br/>持久化</div></div><div class="dg-box elevated"><div class="dg-label"><span>人在回路</span></div><div class="dg-desc">权限审批<br/>中断 / 接管</div></div></div><div class="dg-arrow-v"><span class="dg-arrow-note">汇聚为模型每一步看到的世界</span></div><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">ENGINE</span><span>LLM（模型）</span></div><div class="dg-desc">只负责「下一步输出什么」</div></div></div></div></div>
 
 行业里对 scaffold 这个词有过精确定义。Anthropic 在 SWE-bench 技术博客里写道：scaffolding「负责生成喂给模型的 prompt、解析模型输出以采取行动、管理交互循环——模型上一步动作的结果会被并入下一个 prompt」，并且明确指出：**「即使使用相同的底层模型，agent 在 SWE-bench 上的表现也会因 scaffolding 的不同而显著变化。」** 这句话是整个 agent 工程领域少有的、被厂商亲手写进技术博客的共识。
 

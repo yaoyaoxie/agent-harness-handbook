@@ -64,15 +64,7 @@ Anthropic 官方最佳实践给出了一张直接的取舍表，本节在它的�
 
 单个文件装不下所有指令时，正确的做法不是写长，而是分层。截至 2026 年中，Claude Code 的分层体系是这样的（越靠下越具体、越晚出现在上下文里）：
 
-```text
-┌──────────────────────────────────────────────────────────┐
-│ 组织级  managed policy（/etc/claude-code/CLAUDE.md 等）    │  ← IT 下发，不可排除
-│ 用户级  ~/.claude/CLAUDE.md + ~/.claude/rules/           │  ← 个人偏好，全项目生效
-│ 项目级  ./CLAUDE.md 或 ./.claude/CLAUDE.md               │  ← 入 git，团队共享
-│ 本地级  ./CLAUDE.local.md                                │  ← gitignore，个人专用
-│ 目录级  子目录里的 CLAUDE.md / .claude/rules/（带 paths）   │  ← 惰性加载：模型读到
-└──────────────────────────────────────────────────────────┘     那个目录的文件才注入
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">CONFIG HIERARCHY · 5 层作用域优先级</div><div class="dg-title">给 Agent 看的持久化配置文件分层（从组织下发到目录惰性加载）</div></div></div><div class="dg-body"><div class="dg-stack" style="gap:7px;"><div class="dg-kv-list"><div class="dg-kv"><div class="dg-k">组织级</div><div class="dg-v"><code>managed policy</code>（/etc/claude-code/CLAUDE.md 等） — IT 下发，不可排除</div></div><div class="dg-kv"><div class="dg-k">用户级</div><div class="dg-v"><code>~/.claude/CLAUDE.md</code> + <code>~/.claude/rules/</code> — 个人偏好，全项目生效</div></div><div class="dg-kv"><div class="dg-k">项目级</div><div class="dg-v"><code>./CLAUDE.md</code> 或 <code>./.claude/CLAUDE.md</code> — 入 Git，团队共享</div></div><div class="dg-kv"><div class="dg-k">本地级</div><div class="dg-v"><code>./CLAUDE.local.md</code> — gitignore，个人专用</div></div><div class="dg-kv"><div class="dg-k">目录级</div><div class="dg-v">子目录 <code>CLAUDE.md</code> / rules（带 paths） — 惰性加载：读到该目录才注入</div></div></div></div></div></div>
 
 加载顺序是从文件系统根部向工作目录走，发现的文件**拼接而非覆盖**——越靠近启动位置的指令越后出现。这个设计有两个直接的写作推论：
 

@@ -34,19 +34,7 @@ CodeM 的公开资料以**官方发布稿与官方更新日志**为主，截至�
 
 触发入口的数量也说明了同一取向。官方发布页列出六种触发方式：**飞书私聊、群内 @、飞书项目 AI 节点、桌面客户端、CLI、Web 管理平台**。注意这个清单的构成——六种入口里只有 CLI 和桌面端是"工程师工位"，其余四种都是**组织角色的入口**：产品经理在群里提需求、TL 在项目看板触发流程、测试在反馈单里唤起修复。harness 的人机接口从"一个人面对一个 agent"变成了"一个组织的多个角色面对同一个 agent 身份"。
 
-```text
-组织层（上下文的来源）                CodeM                     工程层（交付与回填）
-┌───────────────────────┐   ┌──────────────────────────┐   ┌──────────────────┐
-│ 群聊记录 / 需求文档     │   │  单 Agent 一条链路：        │   │ 代码仓库（MR/提审）│
-│ 飞书项目 需求/缺陷/节点 ──► │  需求理解→规划→编码→沙箱    ──► │ 飞书项目 状态回填   │
-│ 六种入口：私聊/群@/     │   │  自验证→提交 MR→状态回填   │   │ 群内通知          │
-│ AI 节点/桌面/CLI/Web   │   │  云端或企业自有沙箱，用完即销│   │                  │
-└───────────────────────┘   │  读/写/执行分级授权＋动态    │   └──────────────────┘
-                            │  Token＋高风险人工确认＋留痕  │
-                            └──────────────────────────┘
-                              管理后台：完成率 / 交付周期 /
-                              人工介入率，三级下钻
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">FEISHU CODEM · 组织内嵌路线</div><div class="dg-title">三列流转：组织协作上下文 → 沙箱执行 → 工程与协同回填</div></div></div><div class="dg-body"><div class="dg-g3"><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">INPUT</span><span>组织层（上下文来源）</span></div><div class="dg-desc">群聊记录 / 需求文档<br/>飞书项目需求 · 缺陷 · 节点<br/>六种入口：私聊 / 群@ / AI 节点 / 桌面 / CLI / Web</div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">AGENT</span><span>CodeM 主链路</span></div><div class="dg-desc">需求理解 → 规划 → 编码 → 沙箱自验证 → 提交 MR → 状态回填<br/>云端/企业沙箱用完即销 · 分级授权 + 动态 Token + 高风险人审留痕</div></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">OUTPUT</span><span>工程层（交付与回填）</span></div><div class="dg-desc">代码仓库（MR / 提审）<br/>飞书项目状态自动回填<br/>群内结果通知</div></div></div></div><div class="dg-foot"><strong>管理后台：</strong>完成率 / 交付周期 / 人工介入率，支持三级下钻度量。</div></div>
 
 ::: info 与"agent 身份"趋势的汇流
 CodeM 以机器人身份存在于飞书通讯录、能被 @、能以自己身份创建文档并回填工作项状态——这是 2026 年秋季"agent 拥有独立身份"产品化浪潮（OpenAI Dots、Google coworker agents、Manus Cue，见[前沿进展](/papers/frontier)）在企业研发场景的同构版本。差别在于：Dots 们的身份载体是个人邮箱与日历，CodeM 的身份载体是**企业的工作流引擎**——它的"人格"本质上是一个流程参与者的角色。

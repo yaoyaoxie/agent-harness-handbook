@@ -14,20 +14,7 @@ description: 一份策展式而非罗列式的 Agent Harness 阅读地图：只�
 - **与手册互证。** 每条资源都对应本手册的某个章节。建议的用法是：先读手册章节建立框架，再读原始资源看一手细节，回来对照两者的异同——不一致的地方往往就是真正值得思考的问题。
 :::
 
-```text
-                        推荐阅读路径
-                                                            
-  ① 建立全局地图          ② 深入单一主题          ③ 对照真实实现
-  Lilian Weng 综述  ──>   Anthropic / Cognition  ──>  读开源仓库代码
-  Chip Huyen 长文         / Manus 工程博客            (SWE-agent 等)
-        │                       │                        │
-        ▼                       ▼                        ▼
-  知道 harness 有哪些部件  知道每个部件怎么设计    知道设计如何落地为代码
-                                                            
-  ④ 读协议与规范原文（MCP / A2A / Agent Skills）——harness 的接口层
-  ⑤ 按 /papers 入口读论文——从工程回到学术脉络
-  ⑥ 订阅社区信源（Latent Space、Simon Willison）——持续跟踪演化
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">READING ROADMAP · 推荐学习与阅读路径</div><div class="dg-title">从工程全局到协议规范与前沿学术脉络</div></div></div><div class="dg-body"><div class="dg-g3" style="margin-bottom:10px;"><div class="dg-box sky"><div class="dg-label"><span>① 建立全局地图</span></div><div class="dg-desc">Lilian Weng 综述 · Chip Huyen 长文<br/><strong>收获：</strong>知道 Harness 有哪些部件</div></div><div class="dg-box brand"><div class="dg-label"><span>② 深入单一主题</span></div><div class="dg-desc">Anthropic / Cognition / Manus 工程博客<br/><strong>收获：</strong>知道每个部件怎么设计</div></div><div class="dg-box emerald"><div class="dg-label"><span>③ 对照真实实现</span></div><div class="dg-desc">读开源仓库代码（SWE-agent 等）<br/><strong>收获：</strong>知道设计如何落地为代码</div></div></div><div class="dg-kv-list"><div class="dg-kv dg-kv-wide"><div class="dg-k">④ 读协议与规范原文</div><div class="dg-v">MCP / A2A / Agent Skills —— Harness 的标准接口层</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">⑤ 按 /papers 读论文</div><div class="dg-v">从工程直觉回到学术脉络</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">⑥ 订阅一手社区信源</div><div class="dg-v">Latent Space · Simon Willison —— 持续跟踪演化</div></div></div></div></div>
 
 ## 一、工程博客与长文
 

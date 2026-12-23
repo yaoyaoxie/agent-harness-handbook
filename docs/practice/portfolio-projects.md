@@ -19,22 +19,7 @@ description: 为求职转型的工程师设计三个难度递进的 Agent 作品
 
 三个项目就是照着这张词频表设计的：
 
-```text
-                三个项目 × JD 词频覆盖图
-┌──────────────┬─────────────────────────────────────┐
-│ 项目一        │ Agent Loop ● 工具 ● 上下文 ● 评测     │
-│ mini harness │ （词频前四名，一次全覆盖）              │
-│  + evals     │                                     │
-├──────────────┼─────────────────────────────────────┤
-│ 项目二        │ 工具/MCP ● 权限安全 ● 工程基本功       │
-│ 生产级        │ （MCP 5 岗、沙盒/权限多点名，          │
-│ MCP server   │  后端能力是所有 JD 的隐性硬门槛）       │
-├──────────────┼─────────────────────────────────────┤
-│ 项目三        │ 多智能体 ● 记忆 ● 可观测              │
-│ multi-agent  │ （9/4/7 岗，架构类岗位的区分度项）      │
-│ /长时程 agent │                                     │
-└──────────────┴─────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">PORTFOLIO MATRIX · 三个项目 × JD 词频覆盖</div><div class="dg-title">按难度递进，逐项点亮招聘市场高频考点</div></div></div><div class="dg-body"><div class="dg-kv-list"><div class="dg-kv dg-kv-wide"><div class="dg-k">项目一 · Mini Harness + Evals</div><div class="dg-v"><span class="dg-tag brand">Agent Loop</span> <span class="dg-tag brand">工具</span> <span class="dg-tag brand">上下文</span> <span class="dg-tag brand">评测</span> — 词频前四名，一次全覆盖</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">项目二 · 生产级 MCP Server</div><div class="dg-v"><span class="dg-tag sky">工具/MCP</span> <span class="dg-tag sky">权限安全</span> <span class="dg-tag sky">工程基本功</span> — MCP 5 岗、沙盒/权限多点名，后端是隐性硬门槛</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">项目三 · Multi-Agent / 长时程</div><div class="dg-v"><span class="dg-tag violet">多智能体</span> <span class="dg-tag violet">记忆</span> <span class="dg-tag violet">可观测</span> — 9/4/7 岗，架构类岗位核心区分度项</div></div></div></div></div>
 
 ::: warning 先立一条军规
 作品集和玩具的区别只有一个：**有没有被认真评测过、有没有处理过真实失败。** 腾讯混元的 JD 要求"对 agentic coding 的能力边界和 failure mode 有切身体感"——体感伪造不出来。下面每个项目的验收标准里都包含"制造故障并记录失败模式"，这不是可选项，是项目的灵魂。只跑通 happy path 的项目，写进简历就是把面试引向你的知识盲区。

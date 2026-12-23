@@ -29,16 +29,7 @@ description: 深入解析 AI Agent 的规划机制：无规划、Plan-and-Execut
 
 最原始的 agent loop：观察 → 行动 → 观察 → 行动……没有独立的规划阶段，每一步都是模型基于当前上下文直接选动作。
 
-```text
-┌─────────────────────────────────────────────┐
-│              纯反应式（ReAct 风格）           │
-│                                             │
-│   观察 ──> 想一步 ──> 做一步 ──> 观察 ──> …  │
-│                                             │
-│   计划只存在于模型的"当下思考"里，             │
-│   没有任何持久化的计划状态                    │
-└─────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MODE 1 · 纯反应式（ReAct 风格）</div><div class="dg-title">计划只存在于模型的「当下思考」里，无持久化状态</div></div></div><div class="dg-body"><div class="dg-flow"><span class="dg-step-pill ">观察</span><span class="dg-arrow-h">→</span><span class="dg-step-pill brand">想一步</span><span class="dg-arrow-h">→</span><span class="dg-step-pill brand">做一步</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">观察</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">……</span></div></div></div>
 
 代表是 ReAct（Reasoning + Acting，Yao 等人 2022 年发表、ICLR 2023 收录的[论文](https://arxiv.org/abs/2210.03629)）：模型交替输出"思考轨迹"（reasoning trace）和"动作"（action）。思考就是规划，但它是一次性的、随生成随丢弃的。
 
@@ -51,21 +42,7 @@ SWE-agent、OpenHands 的基础循环本质上都是这个模式，只是用工�
 
 把规划和执行**拆成两个模块、两次 LLM 调用**：Planner 先生成一份完整的多步计划，Executor 逐步执行，可选的 Replanner 在失败时介入。
 
-```text
-┌──────────────────────────────────────────────────┐
-│              Plan-and-Execute                    │
-│                                                  │
-│  任务 ──> ┌─────────┐  完整计划  ┌──────────┐    │
-│           │ Planner │ ────────> │ Executor │    │
-│           │ (大模型) │  step 1..N │ (可小模型)│   │
-│           └─────────┘           └────┬─────┘    │
-│                 ▲                    │          │
-│                 │  失败/偏离时重新规划  │          │
-│           ┌─────────┐                ▼          │
-│           │Replanner│ <───────  执行结果         │
-│           └─────────┘                           │
-└──────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MODE 2 · Plan-and-Execute（规划与执行分离）</div><div class="dg-title">大模型出完整计划，小模型分步执行，偏离时触发重规划</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-flow"><span class="dg-step-pill ">用户任务</span><span class="dg-arrow-h">→</span><span class="dg-step-pill brand">Planner（大模型）</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">Executor（可小模型，step 1..N）</span></div><div class="dg-arrow-v"><span class="dg-arrow-note">返回执行结果</span></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">REPLAN</span><span>Replanner（重规划器）</span></div><div class="dg-desc">仅在失败 / 偏离 / 环境变化时回连 Planner 更新剩余步骤</div></div></div></div></div>
 
 谱系上可以追溯到 Plan-and-Solve 提示法（Wang 等人 2023 年的[论文](https://arxiv.org/abs/2305.04091)，先让模型制定计划再逐步求解）和 BabyAGI（任务队列 + 任务创建 agent 的循环架构）。LangChain 在 2024 年 2 月的[官方博客](https://www.langchain.com/blog/planning-agents)中系统总结了 plan-and-execute agent 的实现方式。
 
@@ -76,22 +53,7 @@ SWE-agent、OpenHands 的基础循环本质上都是这个模式，只是用工�
 
 规划不是一次性事件，而是**贯穿整个会话的持续活动**：agent 有一份持久化的计划工件（通常是一份 todo list），执行过程中不断增删改——每完成一步就更新状态，发现新信息就插入新任务，方向错了就划掉重写。
 
-```text
-┌──────────────────────────────────────────────┐
-│            交织模式（Claude Code 风格）        │
-│                                              │
-│   ┌───────────────┐                          │
-│   │  Todo List     │ <── 每次执行后回写状态    │
-│   │  (显式工作记忆) │                          │
-│   └──────┬────────┘                          │
-│          │ 每步决策前可见                      │
-│          ▼                                    │
-│   观察 ──> 思考 ──> 行动 ──> 观察 ──> …       │
-│                                              │
-│   规划与执行共享同一个 agent 循环，             │
-│   计划是"活的"，随环境演化                     │
-└──────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">MODE 3 · 交织模式（Claude Code 风格）</div><div class="dg-title">规划与执行共享同一循环，计划是随环境演化的「活工件」</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">EXTERNAL STATE</span><span>Todo List（显式工作记忆）</span></div><div class="dg-desc">每次执行后回写状态 · 每步决策前始终驻留上下文可见</div></div><div class="dg-arrow-v"><span class="dg-arrow-note">双向同步读写</span></div><div class="dg-flow"><span class="dg-step-pill ">观察</span><span class="dg-arrow-h">→</span><span class="dg-step-pill brand">思考</span><span class="dg-arrow-h">→</span><span class="dg-step-pill brand">行动</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">观察</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">……</span></div></div></div></div>
 
 Claude Code 的 TodoWrite + 执行循环是这种模式的标杆实现；它的 plan mode（规划模式下用 `ExitPlanMode` 工具提交计划给用户审批后再动手）则是在交织模式上叠加了一个"关键节点人工审批"的闸口。
 

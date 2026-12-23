@@ -364,21 +364,7 @@ JD 数据的可信度取决于来源，本清单严格分三级，**引用时先
 
 把岗位按"离模型多近"排开，分层非常清晰：
 
-```text
-              44 个在招岗位的三层光谱（2026-08）
- ┌──────────────────┬──────────────────────┬──────────────────────┐
- │  模型侧           │  Harness / Infra 侧   │  应用 / 交付侧        │
- │ （训练与对齐）     │ （本手册主题正对应）   │ （FDE / 业务落地）    │
- ├──────────────────┼──────────────────────┼──────────────────────┤
- │ OpenAI RE        │ Cursor Agent Harness │ Anthropic Applied AI │
- │ Cognition 后训练  │ 字节 Agent Harness   │ OpenAI FDE           │
- │ Amazon 应用科学家 │ 腾讯混元 Harness     │ Cognition Deployed   │
- │ 百度大模型算法    │ 美团 Tabbit Harness  │ Microsoft FDE        │
- │ 蚂蚁 Agent 后训练 │ 小红书 Agent Harness │ Notion FDE           │
- │ 快手基础大模型    │ DeepSeek Harness 团队 │ 字节巨量星图         │
- │ 阿里通义后训练    │ 腾讯评测 Infra       │ Moonshot Growth      │
- └──────────────────┴──────────────────────┴──────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">SPECTRUM · 2026-08 调研快照</div><div class="dg-title">44 个真实在招岗位的三层光谱</div></div></div><div class="dg-body"><div class="dg-g3"><div class="dg-box violet"><div class="dg-label"><span class="dg-tag violet">MODEL</span><span>模型侧</span></div><div class="dg-desc">训练与对齐</div><ul class="dg-ul"><li>OpenAI RE</li><li>Cognition 后训练</li><li>Amazon 应用科学家</li><li>百度大模型算法</li><li>蚂蚁 Agent 后训练</li><li>快手基础大模型</li><li>阿里通义后训练</li></ul></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">CORE</span><span>Harness / Infra 侧</span></div><div class="dg-desc">本手册主题正对应</div><ul class="dg-ul"><li>Cursor Agent Harness</li><li>字节 Agent Harness</li><li>腾讯混元 Harness</li><li>美团 Tabbit Harness</li><li>小红书 Agent Harness</li><li>DeepSeek Harness 团队</li><li>腾讯评测 Infra</li></ul></div><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">APP</span><span>应用 / 交付侧</span></div><div class="dg-desc">FDE / 业务落地</div><ul class="dg-ul"><li>Anthropic Applied AI</li><li>OpenAI FDE</li><li>Cognition Deployed</li><li>Microsoft FDE</li><li>Notion FDE</li><li>字节巨量星图</li><li>Moonshot Growth</li></ul></div></div></div></div>
 
 三个有数据支撑的判断：
 

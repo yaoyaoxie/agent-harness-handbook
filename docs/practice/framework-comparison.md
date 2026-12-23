@@ -13,23 +13,7 @@ description: 做 agent 该选哪个底座？本文把「自己写循环、代码
 
 截至 2026 年中，市面上的底座可以排进一条光谱：
 
-```text
-        你对循环的控制权 ─────────────────────────────► 高
-        从零到能跑的速度 ◄───────────────────────────── 快
-
- ┌───────────────┐  ┌─────────────────────────┐  ┌──────────────────┐
- │  自己写 loop   │  │       代码框架           │  │       平台        │
- │               │  │                         │  │                  │
- │  裸 while 循环 │  │ LangGraph / CrewAI /    │  │ Dify（可自托管）  │
- │  + 模型 API    │  │ Microsoft Agent         │  │ 扣子（托管 SaaS） │
- │               │  │ Framework /             │  │                  │
- │  上下文、工具、│  │ OpenAI Agents SDK /     │  │ 整套 harness 现成，│
- │  停止条件全手写│  │ Claude Agent SDK        │  │ 你只编排与配置    │
- │               │  │                         │  │                  │
- │  例子：本站     │  │ 给你原语和骨架，         │  │ 例子：客服机器人、│
- │  最小 loop     │  │ 循环结构自己搭           │  │ 营销内容流水线    │
- └───────────────┘  └─────────────────────────┘  └──────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">FRAMEWORK SPECTRUM · 三层选型光谱</div><div class="dg-title">控制权越高越自由，平台化越重上线越快</div></div></div><div class="dg-body"><div class="dg-axis-labels"><span>← 从零到能跑的速度：快</span><span>对循环的控制权：高 →</span></div><div class="dg-axis-track" style="background:linear-gradient(90deg, rgba(16,185,129,0.45), rgba(14,165,233,0.45), rgba(217,119,6,0.55));"></div><div class="dg-g3"><div class="dg-box emerald"><div class="dg-label"><span class="dg-tag emerald">LOW CONTROL</span><span>平台（托管 / 自托管）</span></div><div class="dg-desc">Dify（可自托管）· 扣子（托管 SaaS）<br/>整套 Harness 现成，只做编排与配置。<br/><em>例：客服机器人、营销流水线</em></div></div><div class="dg-box sky"><div class="dg-label"><span class="dg-tag sky">BALANCED</span><span>代码框架 / SDK</span></div><div class="dg-desc">LangGraph · CrewAI · MAF · OpenAI Agents SDK · Claude Agent SDK<br/>提供原语与骨架，循环结构自己搭。</div></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">FULL CONTROL</span><span>自己写 Loop</span></div><div class="dg-desc">裸 while 循环 + 模型 API<br/>上下文、工具、停止条件全手写。<br/><em>例：本站 130 行最小 Loop</em></div></div></div></div></div>
 
 三个判断先放在这里，后面展开：
 

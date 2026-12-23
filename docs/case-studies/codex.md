@@ -23,49 +23,7 @@ Codex 不是「一个模型收到问题后直接给答案」，而是一个由 H
 
 ## 交互总览
 
-```
-                 ┌──────────┐
-                 │ 用户输入  │
-                 └────┬─────┘
-                      ▼
-            ┌───────────────────┐
-            │ 输入解析与指令判定  │
-            └─────────┬─────────┘
-                      ▼
-            ┌───────────────────┐
-            │    上下文组装      │
-            └─────────┬─────────┘
-                      ▼
-            ┌───────────────────┐
-            │  任务定界与计划    │
-            └─────────┬─────────┘
-                      ▼
-        ┌──►┌───────────────────┐
-        │   │ 调用 LLM 决策下一步 │
-        │   └─────────┬─────────┘
-        │             ▼
-        │      ┌─────────────┐
-        │      │ 下一步是什么？│
-        │      └──┬───┬───┬──┘
-        │         │   │   │
-        │   需要工具│   │需要用户决定
-        │         ▼   ▼   └──────────► 请求确认或补充 ──► 回到用户输入
-        │  ┌─────────────┐
-        │  │权限与参数检查 │
-        │  └──────┬──────┘
-        │         ▼
-        │   ┌──────────┐     ┌──────────────┐
-        │   │ 执行工具  │────►│ 返回观察结果  │
-        │   └──────────┘     └──────┬───────┘
-        │                           ▼
-        │                   ┌──────────────┐
-        └───────────────────┤更新状态与上下文│◄──────────┐
-                            └──────────────┘           │
-                                                     │
-        可以交付 ──► 验证与完成判定 ──┬─ 未满足 ───────┘
-                                    └─ 已满足 ──► 生成最终答复
-                                                  ──► 记录日志与持久化状态
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">CODEX CLOSED LOOP · Harness 责任边界</div><div class="dg-title">从用户输入到日志持久化的完整闭环流程图</div></div></div><div class="dg-body"><div class="dg-stack"><div class="dg-flow"><span class="dg-step-pill ">用户输入</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">输入解析与指令判定</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">上下文组装</span><span class="dg-arrow-h">→</span><span class="dg-step-pill ">任务定界与计划</span></div><div class="dg-arrow-v"></div><div class="dg-box brand"><div class="dg-label"><span class="dg-tag brand">DECISION</span><span>调用 LLM 决策下一步</span></div><div class="dg-g3" style="margin-top:10px;"><div class="dg-box sky"><div class="dg-label"><span>分支 A：需要工具</span></div><div class="dg-desc">权限与参数检查 → 执行工具 → 返回观察结果 → 更新状态并回环</div></div><div class="dg-box rose"><div class="dg-label"><span>分支 B：需要用户决定</span></div><div class="dg-desc">请求确认或补充信息 → 回到用户输入继续协作</div></div><div class="dg-box emerald"><div class="dg-label"><span>分支 C：可以交付</span></div><div class="dg-desc">验证与完成判定（未满足继续回环）→ 生成最终答复 → 日志与状态持久化</div></div></div><div class="dg-loop-back">↺ 工具观察结果 / 验证未通过，均更新状态与上下文并回到「调用 LLM 决策」</div></div></div></div></div>
 
 这不是固定只跑一遍的流水线。核心是「决策 → 行动 → 观察 → 再决策」的 [Agent Loop](/components/agent-loop)，直到任务完成、需要用户决策、发生不可恢复错误，或达到运行边界。
 

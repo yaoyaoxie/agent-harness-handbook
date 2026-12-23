@@ -18,19 +18,7 @@ description: 从 44 份真实在招 JD（2026 年 8 月调研，10 月、12 月�
 
 把 44 份 JD 的高频要求合并同类项，得到七项能力。前四项是工程侧岗位的硬通货，后三项按岗位方向拉开差距：
 
-```text
-                    Agent 工程岗能力模型（按 JD 词频排序）
-  ┌────────────────────────────────────────────────────────┐
-  │  ① Agent 运行时与工具系统   国内 15 岗提运行时/Harness   │
-  │  ② 评测体系（evals）        国内 12 岗 / 国外 10 岗      │
-  │  ③ 上下文工程与 RAG         国内 10+6 岗 / 国外 3+4 岗   │
-  │  ④ 工程基本功（后端/分布式） 几乎所有 JD 的硬性要求栏     │
-  │  ──────────── 以下按方向分化 ────────────               │
-  │  ⑤ 模型理解与微调           国内 6+5 岗 / 国外 6 岗      │
-  │  ⑥ 安全、权限与边界意识      沙盒 4 岗、权限/注入多点名   │
-  │  ⑦ 产品 sense 与业务闭环    散落在职责描述的高频潜台词    │
-  └────────────────────────────────────────────────────────┘
-```
+<div class="dg-wrap"><div class="dg-head"><div><div class="dg-badge">COMPETENCY MODEL · 按 JD 词频排序</div><div class="dg-title">Agent 工程岗七项核心能力模型</div></div></div><div class="dg-body"><div class="dg-stack" style="gap:7px;"><div class="dg-kv-list"><div class="dg-kv dg-kv-wide"><div class="dg-k">① 运行时与工具系统</div><div class="dg-v"><span class="dg-tag brand">硬通货</span> 国内 15 岗提运行时 / Harness</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">② 评测体系 (Evals)</div><div class="dg-v"><span class="dg-tag brand">硬通货</span> 国内 12 岗 / 国外 10 岗</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">③ 上下文工程与 RAG</div><div class="dg-v"><span class="dg-tag brand">硬通货</span> 国内 10+6 岗 / 国外 3+4 岗</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">④ 工程基本功</div><div class="dg-v"><span class="dg-tag brand">硬通货</span> 后端/分布式，几乎所有 JD 硬性要求栏</div></div></div><div style="text-align:center;font-size:11.5px;color:var(--ink-muted);margin:4px 0;">──── 以下按方向分化 ────</div><div class="dg-kv-list"><div class="dg-kv dg-kv-wide"><div class="dg-k">⑤ 模型理解与微调</div><div class="dg-v">国内 6+5 岗 / 国外 6 岗</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">⑥ 安全、权限与边界</div><div class="dg-v">沙盒 4 岗、权限 / 注入多点名</div></div><div class="dg-kv dg-kv-wide"><div class="dg-k">⑦ 产品 Sense 与闭环</div><div class="dg-v">散落在职责描述的高频潜台词</div></div></div></div></div></div>
 
 值得注意的一个信号：**评测与可观测合计出现的频率，超过了 RAG 和 MCP。** 市场已经在为"能证明 agent 可靠"的能力付溢价，而不是为"会接 API"付溢价。这与本手册反复强调的判断一致：[Harness 决定 agent 的能力上限](/guide/what-is-harness)，而评测是 harness 迭代的方向盘。
 
