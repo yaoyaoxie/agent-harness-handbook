@@ -1,7 +1,7 @@
 // 由 agent-lab-final-v6.html 主脚本改造：数据外置（v6data.ts），导航走 VitePress 路由，搜索全文由构建期注入
 import { ARTICLES, SIDEBAR_GROUPS, KB_ORDER_GROUPS, LEARNING_ORDER_IDS, ORDER_RANK, ORDERED_ARTICLES, ARTICLE_BY_ID, HARNESS_NODES, TIMELINE_DATA, P5_CHECKLIST_ITEMS, FORUM_TOPIC_TEMPLATES, CAT_COLORS } from './v6data'
 
-const RSI_PORTAL_URL = '/rsi/'
+const RSI_PORTAL_URL = 'https://rsi.zhigouread.com/'
     let __navigate = (url) => { window.location.href = url }
 export function attachNavigator(fn) { __navigate = fn }
 

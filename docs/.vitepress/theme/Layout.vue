@@ -784,28 +784,28 @@ watch(() => route.path, sync)
             <div>
               <div class="tf-mod-lbl">直达专题核心工具与台账</div>
               <div class="tf-mod-list">
-                <a href="/rsi/#tools-premortem" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="tools-premortem" class="tf-mod-link">
+                <a href="https://rsi.zhigouread.com/#tools-premortem" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="tools-premortem" class="tf-mod-link">
                   <div class="tf-mod-main">
                     <div class="tf-mod-name">系统风险预检诊断器</div>
                     <div class="tf-mod-sub">勾选 7 项配置测算 A–E 根因，一键导出 SKILL / Checklist</div>
                   </div>
                   <span class="tf-mod-arr">↗</span>
                 </a>
-                <a href="/rsi/#theory-economics" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="theory-economics" class="tf-mod-link">
+                <a href="https://rsi.zhigouread.com/#theory-economics" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="theory-economics" class="tf-mod-link">
                   <div class="tf-mod-main">
                     <div class="tf-mod-name">边际经济学与验证税沙盘</div>
                     <div class="tf-mod-sub">实时测算验证税占比、累计净收益曲线与最优止损轮次</div>
                   </div>
                   <span class="tf-mod-arr">↗</span>
                 </a>
-                <a href="/rsi/#claims-index" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="claims-index" class="tf-mod-link">
+                <a href="https://rsi.zhigouread.com/#claims-index" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="claims-index" class="tf-mod-link">
                   <div class="tf-mod-main">
                     <div class="tf-mod-name">30 项核心命题演化台账 (C1–C30)</div>
                     <div class="tf-mod-sub">支持/反方证据、置信度更新、证伪触发条件与 BibTeX</div>
                   </div>
                   <span class="tf-mod-arr">↗</span>
                 </a>
-                <a href="/rsi/#beyond-library" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="beyond-library" class="tf-mod-link">
+                <a href="https://rsi.zhigouread.com/#theory-taxonomy" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="beyond-library" class="tf-mod-link">
                   <div class="tf-mod-main">
                     <div class="tf-mod-name">X×Y 论文坐标图谱 &amp; RSI100 文献书架</div>
                     <div class="tf-mod-sub">16 代表系统拆解 + 100 篇核心文献筛选与 RIS / CSV 导出</div>
@@ -816,7 +816,7 @@ watch(() => route.path, sync)
             </div>
 
             <div>
-              <a href="/rsi/" target="_blank" rel="noopener noreferrer" data-rsi-portal class="tf-cta-btn">
+              <a href="https://rsi.zhigouread.com/" target="_blank" rel="noopener noreferrer" data-rsi-portal class="tf-cta-btn">
                 <span>进入 RSI 知识域专题站</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
               </a>
