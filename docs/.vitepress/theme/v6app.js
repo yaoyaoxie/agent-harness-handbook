@@ -572,8 +572,15 @@ export { initGlobal, initHome, applyViewDom, buildDynamicTOC, renderDocSidebar, 
     }
 
     function toggleBookmarkById(id) {
-      if (bookmarks.has(id)) { bookmarks.delete(id); showToast('已移出收藏夹'); }
-      else { bookmarks.add(id); showToast('已加入收藏夹'); }
+      const art = ARTICLES.find(a => a.id === id);
+      const label = art ? art.title : id;
+      if (bookmarks.has(id)) {
+        bookmarks.delete(id); showToast('已移出收藏夹');
+        if (window.AgentStats) window.AgentStats.track('bookmark_remove', label);
+      } else {
+        bookmarks.add(id); showToast('已加入收藏夹');
+        if (window.AgentStats) window.AgentStats.track('bookmark_add', label);
+      }
       localStorage.setItem('agent-lab-favs', JSON.stringify([...bookmarks]));
       updateBookmarkBadges();
       renderKB();
