@@ -369,10 +369,6 @@ watch(() => route.path, sync)
           <span class="inline-flex items-center gap-1.5"><strong class="text-[var(--ink-primary)]">44</strong> 份大厂真实 JD 调研</span>
           <span class="opacity-40">·</span>
           <span class="inline-flex items-center gap-1.5">数据更新至 <strong class="text-[var(--brand-primary)]">2026-12</strong></span>
-          <span class="ml-auto inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            100% 离线单文件 · 零外部依赖
-          </span>
         </div>
       </div>
     </section>
@@ -509,7 +505,7 @@ watch(() => route.path, sync)
           <span>把 Agent 从 Demo 做成可评测、可控、可交付的系统</span>
         </div>
         <div class="font-mono text-[12px]">
-          53 / 53 全站视觉与交互完全版 · 2026-12
+          53 篇系统文档 · 更新至 2026-12
         </div>
       </div>
     </footer>

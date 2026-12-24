@@ -79,8 +79,7 @@ const PANELS: Panel[] = [
         items: [
           { title: '核心术语表 (50+ 词条)', link: '/resources/glossary' },
           { title: '精选资源清单', link: '/resources/awesome' },
-          { title: '系统提示词档案', link: '/resources/prompt-archive' },
-          { title: '下载全站离线手册 (HTML)', link: '/agent-lab-offline.html', external: true }
+          { title: '系统提示词档案', link: '/resources/prompt-archive' }
         ]
       }
     ]

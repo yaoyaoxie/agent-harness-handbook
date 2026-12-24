@@ -79,7 +79,6 @@ export default defineConfig({
           { text: '核心术语表 (50+ 词条)', link: '/resources/glossary' },
           { text: '精选资源清单', link: '/resources/awesome' },
           { text: '系统提示词档案', link: '/resources/prompt-archive' },
-          { text: '下载全站离线手册 (HTML)', link: '/agent-lab-offline.html', target: '_blank' }
         ]
       },
       { text: '社区', link: '/community/' }
