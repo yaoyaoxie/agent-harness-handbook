@@ -1994,3 +1994,26 @@ html.dark ::selection { color: #fcd34d; }
   color: #fff;
   opacity: 0.55;
 }
+
+/* 社区加载骨架屏（Twikoo 就绪前） */
+.ff-skel-card {
+  display: flex;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
+}
+.ff-skel-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--bg-soft);
+  animation: ff-pulse 1.6s ease-in-out infinite;
+}
+.ff-skel-lines { flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+.ff-skel-lines span {
+  display: block; height: 12px; border-radius: 6px; background: var(--bg-soft);
+  animation: ff-pulse 1.6s ease-in-out infinite;
+}
+.ff-skel-lines span:last-child { width: 60%; }
+.ff-skel-note { margin-top: 12px; font-size: 13px; color: var(--ink-muted); }
+@keyframes ff-pulse { 50% { opacity: 0.45; } }

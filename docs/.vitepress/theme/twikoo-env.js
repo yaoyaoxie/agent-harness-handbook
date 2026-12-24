@@ -6,7 +6,7 @@
 // 而 Twikoo 云函数只认 SDK 直传的 event 格式，会导致所有请求都返回
 // 「Twikoo 云函数运行正常，请参考…完成前端的配置」。
 export const TWIKOO_ENV_ID = 'harness-forum-d8gq5gty47c89c481'
-export const TWIKOO_SRC = 'https://registry.npmmirror.com/twikoo/1.7.24/files/dist/twikoo.all.min.js'
+export const TWIKOO_SRC = (typeof window !== 'undefined' ? window.location.origin : '') + '/twikoo.all.min.js'
 
 // twikoo 1.7.x 仍调用旧版 @cloudbase/js-sdk 的 auth.anonymousAuthProvider().signIn()，
 // 但其打包的 SDK v4 已改名为 auth.signInAnonymously()。这里给 auth 对象桥接回旧 API，

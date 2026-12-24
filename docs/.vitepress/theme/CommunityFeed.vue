@@ -61,6 +61,7 @@ function tabCount(key) {
 }
 
 const initError = ref('')
+const loading = ref(true)
 
 let observer = null
 
@@ -71,10 +72,12 @@ async function initTwikoo() {
   try {
     await window.twikoo.init({ envId: TWIKOO_ENV_ID, el: el.value, path: THREAD_PATH, lang: 'zh-CN' })
     initError.value = ''
+    loading.value = false
   } catch (e) {
     // 多为 CloudBase 控制台未开启「匿名登录」导致，恢复后刷新即可
     console.warn('[ForumFeed] twikoo init failed:', e)
     initError.value = '圈子开通中，还差最后一步配置。刷新没好的话，先去微信群里喊一声。'
+    loading.value = false
   }
   // 评论异步渲染 / 分页加载后都要重新套用筛选与计数
   observer?.disconnect()
@@ -132,6 +135,10 @@ onUnmounted(() => { observer?.disconnect(); delete window.__forumSwitch; delete 
         这里是朋友圈，不是办事大厅——随手写，不用选版块、不用管格式。发言即匿名，对事不对人。
       </p>
       <div ref="wrap" class="ff-feed-host">
+        <div v-if="loading" class="ff-skeleton">
+          <div class="ff-skel-card"><span class="ff-skel-avatar"></span><div class="ff-skel-lines"><span></span><span></span></div></div>
+          <div class="ff-skel-note">正在连接圈子…</div>
+        </div>
         <div ref="el" class="ff-feed"></div>
         <p v-if="initError" class="ff-init-error">{{ initError }}</p>
         <p v-else-if="emptyFilter" class="ff-empty">这个话题下还没有动态，来第一条？</p>
