@@ -749,7 +749,11 @@ export { initGlobal, initHome, applyViewDom, buildDynamicTOC, renderDocSidebar, 
       document.body.removeChild(ta);
     }
 
-    function escapeHtml(str) {
+    function cleanText(el) {
+  return (el?.textContent || '').replace(/[\u200B\u200C\u200D\uFEFF]/g, '').replace(/\s*#\s*$/, '').trim();
+}
+
+function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     }
 
