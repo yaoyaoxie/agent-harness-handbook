@@ -18,36 +18,32 @@ const view = computed<'home' | 'doc' | 'community'>(() => {
   return 'doc'
 })
 
+const docMeta = computed(() => {
+  const slug = route.path.replace(/^\//, '').replace(/\/$/, '') || 'index'
+  const art = ARTICLES.find(a => a.slug === slug || a.slug === slug + '/index')
+  if (!art) return { title: '', cat: '', pid: '', slug: '', desc: '', mins: 8, id: null }
+  return {
+    id: art.id,
+    title: art.title,
+    cat: art.cat,
+    pid: art.id.toUpperCase(),
+    slug: art.slug,
+    desc: art.desc,
+    mins: art.mins || 8
+  }
+})
+
 function currentDocId() {
   const slug = route.path.replace(/^\//, '').replace(/\/$/, '') || 'index'
   const art = ARTICLES.find(a => a.slug === slug || a.slug === slug + '/index')
   return art ? art.id : null
 }
 
-function fillDocHeader(id: string) {
-  const art = ARTICLE_BY_ID[id]
-  if (!art) return
-  const set = (elId: string, txt: string) => {
-    const el = document.getElementById(elId)
-    if (el) el.textContent = txt
-  }
-  set('doc-crumb-cat', art.cat)
-  set('doc-crumb-title', art.title)
-  set('doc-h1', art.title)
-  set('doc-meta-cat', art.cat)
-  set('doc-meta-id', art.id.toUpperCase())
-  set('doc-slug-label', art.slug)
-  set('doc-tldr', art.desc)
-  const proseEl = document.getElementById('doc-prose-body')
-  const plainLen = (proseEl?.textContent || '').length
-  set('doc-readtime', `阅读约 ${Math.max(2, Math.round(plainLen / 420))} 分钟`)
-}
 
 function initDoc(id: string) {
   const proseEl = document.getElementById('doc-prose-body')
   if (!proseEl) return
   V6.setCurrentDoc(id)
-  fillDocHeader(id)
   V6.enhanceProse(proseEl)
   V6.mountPageWidgets(id, proseEl)
   V6.renderDocSidebar(id)
@@ -279,7 +275,7 @@ watch(() => route.path, sync)
   </header>
 
   <!-- VIEW 1: HOMEPAGE (Default Visible) -->
-  <main id="view-home" class="flex-1">
+  <main id="view-home" class="flex-1" :class="{ hidden: view !== 'home' }">
     <section class="relative hero-grid-bg border-b border-[var(--border-hairline)] overflow-hidden">
       <div class="pointer-events-none absolute -top-32 right-0 w-[520px] h-[520px] rounded-full bg-amber-500/[0.07] dark:bg-amber-500/[0.06] blur-[90px]"></div>
 
@@ -521,7 +517,7 @@ watch(() => route.path, sync)
   </main>
 
   <!-- VIEW 2: DYNAMIC 53-PAGE 3-COLUMN DOCUMENT READER -->
-  <div id="view-doc" class="hidden flex-1">
+  <div id="view-doc" class="flex-1" :class="{ hidden: view !== 'doc' }">
     <div class="xl:hidden sticky top-[60px] z-30 glass-header">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-11 flex items-center justify-between gap-2 text-[12.5px]">
         <button onclick="openMobileMenu()" class="lg:hidden inline-flex items-center gap-1.5 font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]">
@@ -552,23 +548,23 @@ watch(() => route.path, sync)
           <nav class="flex items-center gap-1.5 text-[13px] text-[var(--ink-muted)] mb-4 flex-wrap" aria-label="面包屑">
             <button onclick="switchView('home')" class="hover:text-[var(--brand-primary)] transition-colors">首页</button>
             <svg class="w-3.5 h-3.5 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-            <span id="doc-crumb-cat"></span>
+            <span id="doc-crumb-cat">{{ docMeta.cat }}</span>
             <svg class="w-3.5 h-3.5 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-            <span id="doc-crumb-title" class="text-[var(--ink-primary)] font-medium"></span>
+            <span id="doc-crumb-title" v-text="docMeta.title" class="text-[var(--ink-primary)] font-medium"></span>
           </nav>
 
-          <h1 id="doc-h1" class="text-[32px] sm:text-[38px] font-extrabold tracking-[-0.025em] leading-[1.2] text-[var(--ink-primary)]"></h1>
+          <h1 id="doc-h1" class="text-[32px] sm:text-[38px] font-extrabold tracking-[-0.025em] leading-[1.2] text-[var(--ink-primary)]">{{ docMeta.title }}</h1>
 
           <div class="mt-4 pb-6 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2.5 text-[12.5px] font-mono text-[var(--ink-muted)]">
               <span class="inline-flex items-center gap-1">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span id="doc-readtime"></span>
+                <span id="doc-readtime">阅读约 {{ docMeta.mins }} 分钟</span>
               </span>
               <span class="opacity-40">·</span>
-              <span id="doc-meta-cat"></span>
+              <span id="doc-meta-cat">{{ docMeta.cat }}</span>
               <span class="opacity-40">·</span>
-              <span id="doc-meta-id" class="px-2 py-0.5 rounded-md bg-[var(--brand-soft)] text-[var(--brand-primary)] font-medium"></span>
+              <span id="doc-meta-id" class="px-2 py-0.5 rounded-md bg-[var(--brand-soft)] text-[var(--brand-primary)] font-medium">{{ docMeta.pid }}</span>
             </div>
 
             <div class="flex items-center gap-1.5 flex-wrap">
@@ -590,9 +586,9 @@ watch(() => route.path, sync)
           <div class="mt-6 rounded-2xl bg-[var(--bg-soft)]/70 border border-[var(--border-hairline)] p-5">
             <div class="flex items-center gap-2 mb-2">
               <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--brand-primary)] text-white">本页速览 · TL;DR</span>
-              <span id="doc-slug-label" class="font-mono text-[11.5px] text-[var(--ink-muted)]"></span>
+              <span id="doc-slug-label" class="font-mono text-[11.5px] text-[var(--ink-muted)]">{{ docMeta.slug }}</span>
             </div>
-            <p id="doc-tldr" class="text-[14.5px] leading-[1.75] text-[var(--ink-secondary)] m-0"></p>
+            <p id="doc-tldr" class="text-[14.5px] leading-[1.75] text-[var(--ink-secondary)] m-0">{{ docMeta.desc }}</p>
           </div>
 
           <div id="doc-prose-body" class="doc-prose mt-6"><Content /></div>
@@ -636,7 +632,7 @@ watch(() => route.path, sync)
   <!-- ========================================================================
        VIEW 3: STANDALONE COMMUNITY PAGE (Independent Top-Level Tab, No Doc Sidebars)
        ======================================================================== -->
-  <section id="view-community" class="hidden flex-1">
+  <section id="view-community" class="flex-1" :class="{ hidden: view !== 'community' }">
     <div class="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 pt-9 pb-24">
       <div class="comm-layout">
         
