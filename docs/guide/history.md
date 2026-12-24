@@ -9,6 +9,8 @@ Agent harness 不是某个人发明的，它是被一连串**失败的解法**�
 
 这篇简史按时间线走一遍这些转折点。每个节点我们都问两个问题：**当时大家以为的解法是什么？后来什么东西被证伪、什么被证实？** 这两个问题比事件本身重要，因为其中好几个"当时以为"，今天仍在以新包装重新流行。
 
+<div class="iw-swap-src">
+
 ```text
 2022.10  ReAct 论文               reasoning + acting 交替，agent loop 的原型
 2022.10  LangChain 开源           第一代 harness 框架
@@ -26,6 +28,8 @@ Agent harness 不是某个人发明的，它是被一连串**失败的解法**�
 2025.06  context engineering      话语转向：提示工程退场
 2025.09  Claude Agent SDK         "harness" 成为正式术语
 ```
+
+</div>
 
 ## 2022：地基——ReAct 与 Toolformer
 

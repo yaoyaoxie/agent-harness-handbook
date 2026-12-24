@@ -2523,3 +2523,6 @@ html.dark ::selection { color: #fcd34d; }
       gap: 6px;
     }
 
+
+/* 运行时会替换成交互组件的源内容块：首屏不显示，避免刷新闪烁（无 JS 时由组件兜底，内容仍在 HTML 里） */
+.iw-swap-src { display: none; }

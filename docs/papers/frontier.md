@@ -10,6 +10,8 @@ description: 梳理 2025–2026 年 Agent Harness 研究的九条前沿主线：
 
 本页按主题梳理九条主线，每条给出代表性工作（问题、方法一句话、与 harness 设计的关系）和本站的独立判断。所有 arXiv 编号与发布日期均已核实。
 
+<div class="iw-swap-src">
+
 ```text
 2025.02  A-MEM ──────────────── 记忆结构化：笔记 + 链接 + 演化
 2025.03  METR 长任务测量 ────── "能撑多久"取代"答得多对"成为度量衡
@@ -40,6 +42,8 @@ description: 梳理 2025–2026 年 Agent Harness 研究的九条前沿主线：
 2026.12  Anthropic FDE 手册 / Cursor multiplayer ── 验收先于构建；agent 以操纵者身份运行
 2026.12  NeurIPS 2026 ── "谁验证 agent"开起 workshop；harness 写进 position 论文标题
 ```
+
+</div>
 
 ## 长时程 Agent：从"答得对"到"撑得久"
 

@@ -1128,7 +1128,8 @@ function escapeHtml(str) {
   `;
 
   if (asciiTimeline && asciiTimeline.parentNode) {
-    asciiTimeline.parentNode.replaceChild(tlCard, asciiTimeline);
+    const swapTarget = asciiTimeline.closest('.iw-swap-src') || asciiTimeline;
+      swapTarget.parentNode.replaceChild(tlCard, swapTarget);
   } else if (firstH2 && firstH2.parentNode) {
     firstH2.parentNode.insertBefore(tlCard, firstH2);
   }
@@ -1662,7 +1663,7 @@ function mountPageWidgets(docId, container) {
           ${renderCol('国内市场（27 个真实 JD）', cn, '')}
         </div>
       `;
-      const outer = targetBlock.closest('div[class*="language-"]') || targetBlock;
+      const outer = targetBlock.closest('.iw-swap-src, div[class*="language-"]') || targetBlock;
       outer.parentNode.replaceChild(widget, outer);
     }
 
@@ -1845,7 +1846,7 @@ function mountPageWidgets(docId, container) {
           <div id="p35-detail" class="iw-subcard"></div>
         </div>
       `;
-      const outer = codeWrap.closest('div[class*="language-"]') || codeWrap;
+      const outer = codeWrap.closest('.iw-swap-src, div[class*="language-"]') || codeWrap;
       outer.parentNode.replaceChild(card, outer);
 
       const showPath = (i) => {
@@ -1909,7 +1910,7 @@ function mountPageWidgets(docId, container) {
           <div id="p50-verdict" class="iw-subcard selected"></div>
         </div>
       `;
-      const outer = targetBlock.closest('div[class*="language-"]') || targetBlock;
+      const outer = targetBlock.closest('.iw-swap-src, div[class*="language-"]') || targetBlock;
       outer.parentNode.replaceChild(card, outer);
 
       let q1 = 'yes', q2 = 'custom', q3 = 'coding';
@@ -2248,7 +2249,7 @@ function mountPageWidgets(docId, container) {
             <div id="p27-lvl-box" class="iw-subcard selected"></div>
           </div>
         `;
-        const outer = specWrap.closest('div[class*="language-"]') || specWrap;
+        const outer = specWrap.closest('.iw-swap-src, div[class*="language-"]') || specWrap;
         outer.parentNode.replaceChild(card, outer);
 
         const renderLvl = () => {
@@ -2286,7 +2287,7 @@ function mountPageWidgets(docId, container) {
             <div id="p27-tri-status" class="p-3.5 rounded-xl border text-[13.5px] leading-relaxed"></div>
           </div>
         `;
-        const outer = triWrap.closest('div[class*="language-"]') || triWrap;
+        const outer = triWrap.closest('.iw-swap-src, div[class*="language-"]') || triWrap;
         outer.parentNode.replaceChild(card, outer);
 
         const checkTri = () => {
@@ -2375,7 +2376,7 @@ function mountPageWidgets(docId, container) {
         { key: "2025", label: "2025–26 收敛与得名" }
       ];
       const card = createInteractiveTimelineCard("HISTORY TIMELINE · 2022 – 2026", "Agent Harness 五年关键转折点（点击节点直达对应时代）", filters, items);
-      const outer = target.closest('div[class*="language-"]') || target;
+      const outer = target.closest('.iw-swap-src, div[class*="language-"]') || target;
       outer.parentNode.replaceChild(card, outer);
     }
 
@@ -2403,7 +2404,7 @@ function mountPageWidgets(docId, container) {
         { key: "eval", label: "评测基准" }
       ];
       const card = createInteractiveTimelineCard("ACADEMIC MAP · 2021 – 2024 学术范式迁移", "点击任意代表论文直达对应主题论文表", filters, items);
-      const outer = target.closest('div[class*="language-"]') || target;
+      const outer = target.closest('.iw-swap-src, div[class*="language-"]') || target;
       outer.parentNode.replaceChild(card, outer);
     }
 
@@ -2424,7 +2425,7 @@ function mountPageWidgets(docId, container) {
         const card = createInteractiveTimelineCard("7 CLASSIC PAPERS · 奠基论文脉络", "点击任意一篇直达上方精读拆解", [
           { key: "all", label: "全部 7 篇" }, { key: "2022", label: "2022" }, { key: "2023", label: "2023" }, { key: "2024", label: "2024" }
         ], items);
-        const outer = tlBlock.closest('div[class*="language-"]') || tlBlock;
+        const outer = tlBlock.closest('.iw-swap-src, div[class*="language-"]') || tlBlock;
         outer.parentNode.replaceChild(card, outer);
       }
 
@@ -2447,7 +2448,7 @@ function mountPageWidgets(docId, container) {
             }).join('')}
           </div>
         `;
-        const outer = reactBlock.closest('div[class*="language-"]') || reactBlock;
+        const outer = reactBlock.closest('.iw-swap-src, div[class*="language-"]') || reactBlock;
         outer.parentNode.replaceChild(card, outer);
       }
     }
