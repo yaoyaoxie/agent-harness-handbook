@@ -1,5 +1,5 @@
 <script setup>
-// 圈子式论坛（单一信息流 + 可选话题标签）。
+// 圈子式论坛（单一信息流 + 可选话题标签），v6 社区 UI + Twikoo 真后端。
 // 所有发言进同一条 Twikoo 讨论串；话题标签（#提问 等）只是前端筛选器，
 // 不带标签的发言留在「全部」里，不拦任何人。
 import { ref, onMounted, onUnmounted } from 'vue'
@@ -19,20 +19,27 @@ const active = ref('all')
 const wrap = ref(null)
 const el = ref(null)
 const emptyFilter = ref(false)
+const counts = ref({ all: 0 })
 
-// 前端标签筛选：遍历顶层评论，按正文是否含标签显隐。
+// 前端标签筛选：遍历顶层评论，按正文是否含标签显隐；顺带统计各话题条数。
 // 注意：twikoo.init 会替换掉挂载点元素本身，所以查询和观察都要走外层 wrap。
 function applyFilter() {
   const root = wrap.value
   if (!root) return
   const comments = root.querySelectorAll('.tk-comments-container > .tk-comment')
+  const cnt = { all: comments.length }
+  TAGS.forEach((t) => { if (t.key !== 'all') cnt[t.key] = 0 })
   let visible = 0
   comments.forEach((c) => {
     const text = c.querySelector('.tk-content')?.textContent || ''
+    TAGS.forEach((t) => {
+      if (t.key !== 'all' && text.includes('#' + t.key)) cnt[t.key]++
+    })
     const show = active.value === 'all' || text.includes('#' + active.value)
     c.style.display = show ? '' : 'none'
     if (show) visible++
   })
+  counts.value = cnt
   emptyFilter.value = comments.length > 0 && visible === 0
   // 顺手把发布框占位文案改成圈子语境
   root
@@ -46,6 +53,11 @@ function applyFilter() {
 function switchTag(key) {
   active.value = key
   applyFilter()
+}
+
+function tabCount(key) {
+  const n = counts.value[key]
+  return n > 0 ? String(n) : ''
 }
 
 const initError = ref('')
@@ -64,7 +76,7 @@ async function initTwikoo() {
     console.warn('[ForumFeed] twikoo init failed:', e)
     initError.value = '圈子开通中，还差最后一步配置。刷新没好的话，先去微信群里喊一声。'
   }
-  // 评论异步渲染 / 分页加载后都要重新套用筛选
+  // 评论异步渲染 / 分页加载后都要重新套用筛选与计数
   observer?.disconnect()
   observer = new MutationObserver(() => applyFilter())
   observer.observe(wrap.value, { childList: true, subtree: true })
@@ -89,6 +101,7 @@ onMounted(() => {
 
 onUnmounted(() => observer?.disconnect())
 </script>
+
 <template>
   <div class="ff">
     <div class="ff-main">
@@ -100,7 +113,7 @@ onUnmounted(() => observer?.disconnect())
           :class="{ active: active === t.key }"
           @click="switchTag(t.key)"
         >
-          {{ t.name }}
+          {{ t.name }}<span v-if="tabCount(t.key)" class="ff-tab-cnt">{{ tabCount(t.key) }}</span>
         </button>
       </nav>
       <p class="ff-hint">

@@ -1951,3 +1951,11 @@ html.dark ::selection { color: #fcd34d; }
 .ff-tab { white-space: nowrap; }
 .ff-hint { text-align: left; }
 .ff-init-error { text-align: left; }
+
+/* 话题 tab 计数徽章（v6 风格） */
+.ff-tab-cnt {
+  margin-left: 5px;
+  font-family: var(--vp-font-family-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 11px;
+  opacity: 0.72;
+}

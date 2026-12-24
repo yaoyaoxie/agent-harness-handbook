@@ -637,7 +637,7 @@ watch(() => route.path, sync)
         
         <!-- LEFT MAIN STREAM -->
         <div class="min-w-0">
-          <CommunityFeed />
+          <CommunityFeed v-if="view === 'community'" />
         </div>
 
         <!-- RIGHT STICKY RAIL (312px, Exact 3 Cards matching Screenshot & ForumFeed.vue) -->
