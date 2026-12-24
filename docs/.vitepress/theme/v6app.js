@@ -1,7 +1,8 @@
 // 由 agent-lab-final-v6.html 主脚本改造：数据外置（v6data.ts），导航走 VitePress 路由，搜索全文由构建期注入
 import { ARTICLES, SIDEBAR_GROUPS, KB_ORDER_GROUPS, LEARNING_ORDER_IDS, ORDER_RANK, ORDERED_ARTICLES, ARTICLE_BY_ID, HARNESS_NODES, TIMELINE_DATA, P5_CHECKLIST_ITEMS, FORUM_TOPIC_TEMPLATES, CAT_COLORS } from './v6data'
 
-let __navigate = (url) => { window.location.href = url }
+const RSI_PORTAL_URL = '/rsi/'
+    let __navigate = (url) => { window.location.href = url }
 export function attachNavigator(fn) { __navigate = fn }
 
 export function setSearchTexts(map) { loadedPages = map || {} }
@@ -77,20 +78,23 @@ export { initGlobal, initHome, applyViewDom, buildDynamicTOC, renderDocSidebar, 
     }
 
     function switchView(view) {
-      __navigate(view === 'community' ? '/community/' : '/');
+      __navigate(view === 'community' ? '/community/' : view === 'topics' ? '/topics/' : '/');
     }
 
     function applyViewDom(view, scrollTop = true, updateHash = true) {
       closeNavDropdowns();
       currentView = view;
       const homeEl = document.getElementById('view-home');
+      const topicsEl = document.getElementById('view-topics');
       const docEl = document.getElementById('view-doc');
       const commEl = document.getElementById('view-community');
       const pillHome = document.getElementById('pill-view-home');
       const pillDoc = document.getElementById('pill-view-doc');
       const pillComm = document.getElementById('pill-view-community');
+      const pillTopics = document.getElementById('pill-view-topics');
       const navHome = document.getElementById('nav-tab-home');
       const navComm = document.getElementById('nav-tab-community');
+      const navTopics = document.getElementById('nav-tab-topics');
       const progWrap = document.getElementById('reading-progress-wrap');
 
       const pillInactive = 'px-2.5 sm:px-3 py-1 rounded-full text-[12px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-all';
@@ -100,13 +104,16 @@ export { initGlobal, initHome, applyViewDom, buildDynamicTOC, renderDocSidebar, 
       homeEl.classList.toggle('hidden', view !== 'home');
       docEl.classList.toggle('hidden', view !== 'doc');
       if (commEl) commEl.classList.toggle('hidden', view !== 'community');
+      if (topicsEl) topicsEl.classList.toggle('hidden', view !== 'topics');
 
       if (pillHome) pillHome.className = view === 'home' ? pillHomeAct : pillInactive;
       if (pillDoc) pillDoc.className = view === 'doc' ? pillBrandAct : pillInactive;
       if (pillComm) pillComm.className = view === 'community' ? pillBrandAct : pillInactive;
+      if (pillTopics) pillTopics.className = view === 'topics' ? pillBrandAct : pillInactive;
 
       if (navHome) navHome.classList.toggle('nav-tab-active', view === 'home');
       if (navComm) navComm.classList.toggle('nav-tab-active', view === 'community');
+      if (navTopics) navTopics.classList.toggle('nav-tab-active', view === 'topics');
 
       if (view === 'doc') {
         progWrap.classList.remove('opacity-0');
@@ -629,6 +636,7 @@ export { initGlobal, initHome, applyViewDom, buildDynamicTOC, renderDocSidebar, 
     function getCmdItems() {
       const q = (document.getElementById('cmd-input').value || '').trim().toLowerCase();
       const quickActions = [
+        { type: 'action', title: '进入深度专题 · RSI 递归自我改进等', sub: '独立专题导览页', run: () => switchView('topics') },
         { type: 'action', title: '打开：前沿进展 (2025–2026)', sub: '28 节点交互时间轴 + 复合可靠性模拟器', run: () => openDoc('p40') },
         { type: 'action', title: '进入社区 · 学习论坛', sub: '独立圈子页：#提问 #打卡 #碎碎念 #许愿 与微信群', run: () => switchView('community') },
         { type: 'action', title: '返回首页知识库全景', sub: '浏览全部 53 篇系统文档', run: () => switchView('home') },

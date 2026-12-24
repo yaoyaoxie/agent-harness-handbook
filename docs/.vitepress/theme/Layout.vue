@@ -14,6 +14,7 @@ const view = computed<'home' | 'doc' | 'community'>(() => {
   const p = route.path
   if (p === '/' || p === '/index.html') return 'home'
   if (p.startsWith('/community')) return 'community'
+  if (p.startsWith('/topics')) return 'topics'
   return 'doc'
 })
 
@@ -216,8 +217,13 @@ watch(() => route.path, sync)
           </div>
         </div>
 
-        <!-- Pillar 6: 社区 (Standalone Top-Level Tab) -->
-        <button id="nav-tab-community" onclick="switchView('community')" class="px-3 py-1.5 rounded-lg text-[13.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-soft)] transition-colors">
+        <!-- Pillar 6: 深度专题 (Standalone Top-Level Tab) -->
+        <button id="nav-tab-topics" onclick="switchView('topics')" class="px-3 py-1.5 rounded-lg text-[13.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-soft)] transition-colors">
+          深度专题
+        </button>
+
+        <!-- Pillar 7: 社区 (Standalone Top-Level Tab) -->
+          <button id="nav-tab-community" onclick="switchView('community')" class="px-3 py-1.5 rounded-lg text-[13.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-soft)] transition-colors">
           社区
         </button>
       </nav>
@@ -231,6 +237,9 @@ watch(() => route.path, sync)
           </button>
           <button id="pill-view-doc" onclick="openDoc(currentDocId)" class="px-2.5 sm:px-3 py-1 rounded-full text-[12px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-all">
             文档
+          </button>
+          <button id="pill-view-topics" onclick="switchView('topics')" class="px-2.5 sm:px-3 py-1 rounded-full text-[12px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-all">
+            专题
           </button>
           <button id="pill-view-community" onclick="switchView('community')" class="px-2.5 sm:px-3 py-1 rounded-full text-[12px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-all">
             社区
@@ -688,6 +697,213 @@ watch(() => route.path, sync)
     </div>
   </section>
 
+    <!-- ========================================================================
+       VIEW 4: STANDALONE DEEP-DIVE TOPICS PAGE (Independent Top-Level Tab)
+       ======================================================================== -->
+  <section id="view-topics" class="hidden flex-1">
+    <div class="topics-wrap">
+      <header class="topics-hero">
+        <div class="topics-eyebrow">
+          <span class="topics-eyebrow-dot"></span>
+          <span>DEEP DIVE TOPICS · 独立研究专题</span>
+        </div>
+        <h1 class="topics-h1">深度专题</h1>
+        <p class="topics-lead">
+          主站 53 篇手册聚焦把 Agent 从 Demo 做成可评测、可控、可交付的工程系统；当一个前沿方向的体量与推演深度超出单篇文章的承载上限，我们会把它沉淀为独立的深度专题站——与主站共享评测纪律，各自拥有完整的认知阶梯与交互工作台。
+        </p>
+        <div class="topics-stats">
+          <span>已上线 <strong>1</strong> 个独立专题</span>
+          <span style="opacity:.4;">·</span>
+          <span>筹备中 <strong>3</strong> 个方向</span>
+          <span style="opacity:.4;">·</span>
+          <span>同源暖纸编辑风 · 100% 离线可用</span>
+        </div>
+      </header>
+
+      <!-- TOPIC 01: FLAGSHIP RSI CARD -->
+      <article class="topic-flagship" aria-label="核心深度专题：RSI 递归自我改进知识域">
+        <div class="topic-flagship-grid">
+          <div class="tf-left">
+            <div>
+              <div class="tf-badges">
+                <span class="tf-badge-live">● 已上线</span>
+                <span class="tf-badge-num">TOPIC 01</span>
+                <span class="tf-badge-meta">独立姊妹站 · 更新至 2026-12</span>
+              </div>
+              <h2 class="tf-title">RSI 递归自我改进知识域</h2>
+              <p class="tf-subtitle">Recursive Self-Improvement · 当改进者与被改进者同体</p>
+              <p class="tf-desc">
+                当 Agent 不再止步于人工编排的静态骨架，而是开始反过来改写自己的提示词、技能库、工具链、Harness 甚至评价器时，一切工程假设都会发生变化。本专题用「五构件闭环」划清真递归与伪自改的边界，系统展开验证税经济学、Goodhart 击穿防御、19 例失败解剖与 30 项可证伪命题台账。
+              </p>
+            </div>
+
+            <div class="tf-bridge-box">
+              <div class="tf-bridge-row">
+                <span class="tf-bridge-pill">主站 Harness · L0–L2</span>
+                <span style="color:var(--brand-primary);">→</span>
+                <span class="tf-bridge-pill accent">RSI 深度专题 · L2–L4</span>
+              </div>
+              <p class="tf-bridge-note">
+                <strong style="color:var(--ink-primary);">推荐阅读时机：</strong>建议先读主站
+                <button type="button" onclick="openDoc('p36')" style="border:none;background:none;padding:0;color:var(--brand-primary);font-weight:600;cursor:pointer;">《什么是 Agent Harness》</button>、
+                <button type="button" onclick="openDoc('p47')" style="border:none;background:none;padding:0;color:var(--brand-primary);font-weight:600;cursor:pointer;">《从零搭 Agent 评测》</button> 或
+                <button type="button" onclick="openDoc('p40')" style="border:none;background:none;padding:0;color:var(--brand-primary);font-weight:600;cursor:pointer;">《前沿进展 (2025–2026)》</button>
+                建立静态骨架直觉后，再进入本专题探讨动态自进化与验证边界。
+              </p>
+            </div>
+
+            <div>
+              <div class="tf-mod-lbl">五阶认知阶梯</div>
+              <div class="tf-stages">
+                <span class="tf-stage-chip">① 边界与五构件</span>
+                <span class="tf-stage-arr">→</span>
+                <span class="tf-stage-chip">② 机理与验证税</span>
+                <span class="tf-stage-arr">→</span>
+                <span class="tf-stage-chip">③ 历史与 2026 坐标</span>
+                <span class="tf-stage-arr">→</span>
+                <span class="tf-stage-chip">④ 19 例失效与安全</span>
+                <span class="tf-stage-arr">→</span>
+                <span class="tf-stage-chip">⑤ 30 项命题审计</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tf-right">
+            <div class="tf-kpi-grid">
+              <div class="tf-kpi">
+                <div class="tf-kpi-val">63 节</div>
+                <div class="tf-kpi-lbl">五阶递进深度全文</div>
+              </div>
+              <div class="tf-kpi">
+                <div class="tf-kpi-val">30 项</div>
+                <div class="tf-kpi-lbl">C1–C30 贝叶斯命题</div>
+              </div>
+              <div class="tf-kpi">
+                <div class="tf-kpi-val">19 × 5</div>
+                <div class="tf-kpi-lbl">失败案例 × 五大根因</div>
+              </div>
+              <div class="tf-kpi">
+                <div class="tf-kpi-val">151 篇</div>
+                <div class="tf-kpi-lbl">站内唯一 arXiv 索引</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="tf-mod-lbl">直达专题核心工具与台账</div>
+              <div class="tf-mod-list">
+                <a href="/rsi/#tools-premortem" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="tools-premortem" class="tf-mod-link">
+                  <div class="tf-mod-main">
+                    <div class="tf-mod-name">系统风险预检诊断器</div>
+                    <div class="tf-mod-sub">勾选 7 项配置测算 A–E 根因，一键导出 SKILL / Checklist</div>
+                  </div>
+                  <span class="tf-mod-arr">↗</span>
+                </a>
+                <a href="/rsi/#theory-economics" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="theory-economics" class="tf-mod-link">
+                  <div class="tf-mod-main">
+                    <div class="tf-mod-name">边际经济学与验证税沙盘</div>
+                    <div class="tf-mod-sub">实时测算验证税占比、累计净收益曲线与最优止损轮次</div>
+                  </div>
+                  <span class="tf-mod-arr">↗</span>
+                </a>
+                <a href="/rsi/#claims-index" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="claims-index" class="tf-mod-link">
+                  <div class="tf-mod-main">
+                    <div class="tf-mod-name">30 项核心命题演化台账 (C1–C30)</div>
+                    <div class="tf-mod-sub">支持/反方证据、置信度更新、证伪触发条件与 BibTeX</div>
+                  </div>
+                  <span class="tf-mod-arr">↗</span>
+                </a>
+                <a href="/rsi/#beyond-library" target="_blank" rel="noopener noreferrer" data-rsi-portal data-rsi-hash="beyond-library" class="tf-mod-link">
+                  <div class="tf-mod-main">
+                    <div class="tf-mod-name">X×Y 论文坐标图谱 &amp; RSI100 文献书架</div>
+                    <div class="tf-mod-sub">16 代表系统拆解 + 100 篇核心文献筛选与 RIS / CSV 导出</div>
+                  </div>
+                  <span class="tf-mod-arr">↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <a href="/rsi/" target="_blank" rel="noopener noreferrer" data-rsi-portal class="tf-cta-btn">
+                <span>进入 RSI 知识域专题站</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+              <div class="tf-cta-foot">新标签页打开独立专题站 · 进度本地持久保存</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- UPCOMING TOPICS / ROADMAP -->
+      <section aria-label="筹备中的深度专题">
+        <div class="topics-roadmap-head">
+          <div>
+            <h2 class="topics-roadmap-title">筹备中的深度专题</h2>
+            <p class="topics-roadmap-sub">围绕 2026 工业界高频工程痛点持续扩展，优先写作社区呼声最高的方向</p>
+          </div>
+          <button type="button" onclick="wishForTopic('')" class="topics-wish-link">
+            去社区 #许愿 提议新专题 →
+          </button>
+        </div>
+
+        <div class="topics-upcoming-grid">
+          <div class="topic-soon-card">
+            <div>
+              <div class="ts-top">
+                <span class="ts-code">TOPIC 02</span>
+                <span class="ts-status">规划中</span>
+              </div>
+              <h3 class="ts-title">Agent 安全工程与红队攻防</h3>
+              <p class="ts-desc">
+                超越单轮提示词过滤：系统拆解上下文特权提升、MCP / Hook 供应链攻击面、沙箱与凭证隔离，以及长时程安全护栏的评测范式。
+              </p>
+            </div>
+            <div class="ts-foot">
+              <span class="ts-prereq">衔接：权限与安全</span>
+              <button type="button" onclick="wishForTopic('Agent 安全工程与红队攻防')" class="ts-vote-btn">#许愿 催更 →</button>
+            </div>
+          </div>
+
+          <div class="topic-soon-card">
+            <div>
+              <div class="ts-top">
+                <span class="ts-code">TOPIC 03</span>
+                <span class="ts-status">规划中</span>
+              </div>
+              <h3 class="ts-title">多智能体编排与舰队治理</h3>
+              <p class="ts-desc">
+                从单机 Subagent 走向 40+ 并发常驻 Agent：预算封顶、成本归因、独立身份 IAM、在线/离线双层监视器与跨边界失败归因（A²-Failures）。
+              </p>
+            </div>
+            <div class="ts-foot">
+              <span class="ts-prereq">衔接：子代理与可观测</span>
+              <button type="button" onclick="wishForTopic('多智能体编排与舰队治理')" class="ts-vote-btn">#许愿 催更 →</button>
+            </div>
+          </div>
+
+          <div class="topic-soon-card">
+            <div>
+              <div class="ts-top">
+                <span class="ts-code">TOPIC 04</span>
+                <span class="ts-status">调研中</span>
+              </div>
+              <h3 class="ts-title">Harness-Native RL 与模型共演化</h3>
+              <p class="ts-desc">
+                当训练住进工程骨架：梳理 Agent Lightning、LEGO-RL、Harness-Zero 蒸馏与「训练期脚手架 → 部署期拆解」的实证方法论。
+              </p>
+            </div>
+            <div class="ts-foot">
+              <span class="ts-prereq">衔接：2026 前沿进展</span>
+              <button type="button" onclick="wishForTopic('Harness-Native RL 与模型共演化')" class="ts-vote-btn">#许愿 催更 →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+
+
+
   <!-- COMMAND PALETTE MODAL (⌘K Full-Text Search) -->
   <div id="cmd-modal" class="drawer-backdrop fixed inset-0 z-[80] bg-black/50 backdrop-blur-xs flex items-start justify-center pt-[10vh] px-4" onclick="if(event.target===this) closeCmdPalette()">
     <div class="modal-panel w-full max-w-[620px] rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-strong)] shadow-[var(--shadow-lg)] overflow-hidden">
@@ -732,7 +948,8 @@ watch(() => route.path, sync)
       <div class="pt-3 pb-2 shrink-0">
         <div class="grid grid-cols-2 gap-2">
           <button onclick="switchView('home'); closeMobileMenu();" class="text-center px-3 py-2 rounded-xl bg-[var(--bg-soft)] hover:bg-[var(--bg-hover)] font-medium text-[13px]">首页全景</button>
-          <button onclick="switchView('community'); closeMobileMenu();" class="text-center px-3 py-2 rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)] border border-[var(--brand-soft-border)] font-semibold text-[13px]">社区论坛</button>
+          <button onclick="switchView('topics'); closeMobileMenu();" class="text-center px-2 py-2 rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)] border border-[var(--brand-soft-border)] font-semibold text-[12.5px]">深度专题</button>
+              <button onclick="switchView('community'); closeMobileMenu();" class="text-center px-3 py-2 rounded-xl bg-[var(--brand-soft)] text-[var(--brand-primary)] border border-[var(--brand-soft-border)] font-semibold text-[13px]">社区论坛</button>
         </div>
       </div>
       <nav id="mobile-sidebar-nav" class="flex-1 overflow-y-auto no-scrollbar space-y-2.5 pt-2" aria-label="移动端完整目录"></nav>
