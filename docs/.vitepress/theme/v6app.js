@@ -77,6 +77,10 @@ export { initGlobal, initHome, applyViewDom, buildDynamicTOC, renderDocSidebar, 
       return null;
     }
 
+    function wishForTopic(topicName) {
+      __navigate('/community/');
+    }
+
     function switchView(view) {
       __navigate(view === 'community' ? '/community/' : view === 'topics' ? '/topics/' : '/');
     }
@@ -2705,7 +2709,7 @@ if (typeof window !== 'undefined') {
     openBookmarksDrawer, closeBookmarksDrawer, openMobileMenu, closeMobileMenu,
     openMobileToc, closeMobileToc, openCmdPalette, closeCmdPalette, renderCmdResults,
     executeCmdItem, adjustFontSize, toggleFocusMode, toggleTheme, showToast,
-    copyToClipboard, filterTimeline, updateReliabilitySim, toggleP5Check,
+    copyToClipboard, filterTimeline, updateReliabilitySim, toggleP5Check, scrollToHeading, wishForTopic,
     selectForumTag, insertForumTag, fillQuestionTemplate
   })
 }
