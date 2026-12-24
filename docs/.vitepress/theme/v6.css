@@ -2017,3 +2017,35 @@ html.dark ::selection { color: #fcd34d; }
 .ff-skel-lines span:last-child { width: 60%; }
 .ff-skel-note { margin-top: 12px; font-size: 13px; color: var(--ink-muted); }
 @keyframes ff-pulse { 50% { opacity: 0.45; } }
+
+/* 社区筹备中占位卡 */
+.ff-coming {
+  padding: 36px 32px;
+  border-radius: 16px;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-elevated);
+  text-align: center;
+}
+.ff-coming-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.ff-coming h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.ff-coming p {
+  margin: 0 auto;
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-secondary);
+}
