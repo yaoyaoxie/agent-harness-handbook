@@ -69,7 +69,7 @@ async function initTwikoo() {
   el.value.innerHTML = ''
   patchCloudbaseAuth()
   try {
-    await window.twikoo.init({ envId: TWIKOO_ENV_ID, el: el.value, path: THREAD_PATH })
+    await window.twikoo.init({ envId: TWIKOO_ENV_ID, el: el.value, path: THREAD_PATH, lang: 'zh-CN' })
     initError.value = ''
   } catch (e) {
     // 多为 CloudBase 控制台未开启「匿名登录」导致，恢复后刷新即可

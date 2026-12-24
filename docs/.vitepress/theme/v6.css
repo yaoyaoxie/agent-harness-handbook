@@ -1968,3 +1968,29 @@ html.dark ::selection { color: #fcd34d; }
   gap: 0;
 }
 #view-community .ff-main { min-width: 0; }
+/* VitePress 变量 → v6 设计令牌映射（保留段 .ff/.tk-* 与历史内容依赖） */
+:root {
+  --vp-c-bg: var(--bg-elevated);
+  --vp-c-bg-soft: var(--bg-soft);
+  --vp-c-bg-elv: var(--bg-elevated);
+  --vp-c-divider: var(--border-hairline);
+  --vp-c-border: var(--border-strong);
+  --vp-c-text-1: var(--ink-primary);
+  --vp-c-text-2: var(--ink-secondary);
+  --vp-c-text-3: var(--ink-muted);
+  --vp-c-brand-1: var(--brand-primary);
+  --vp-c-brand-2: var(--brand-deep);
+  --vp-c-brand-soft: var(--brand-soft);
+  --vp-font-family-mono: 'JetBrains Mono', 'Sarasa Mono SC', 'SF Mono', Menlo, ui-monospace, monospace;
+}
+
+
+
+/* Twikoo 禁用态按钮也用品牌渐变（未登录时不再是灰蓝） */
+.ff .el-button--primary.is-disabled,
+.ff .el-button--primary:disabled {
+  background: linear-gradient(120deg, #f59e0b, #ea580c);
+  border: none;
+  color: #fff;
+  opacity: 0.55;
+}
