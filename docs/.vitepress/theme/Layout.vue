@@ -709,15 +709,8 @@ watch(() => route.path, sync)
         </div>
         <h1 class="topics-h1">深度专题</h1>
         <p class="topics-lead">
-          主站 53 篇手册聚焦把 Agent 从 Demo 做成可评测、可控、可交付的工程系统；当一个前沿方向的体量与推演深度超出单篇文章的承载上限，我们会把它沉淀为独立的深度专题站——与主站共享评测纪律，各自拥有完整的认知阶梯与交互工作台。
+          当一个前沿方向的体量与推演深度超出单篇文章的承载上限，我们会把它沉淀为独立的深度专题站——与主站共享评测纪律，各自拥有完整的认知阶梯与交互工作台。
         </p>
-        <div class="topics-stats">
-          <span>已上线 <strong>1</strong> 个独立专题</span>
-          <span style="opacity:.4;">·</span>
-          <span>筹备中 <strong>3</strong> 个方向</span>
-          <span style="opacity:.4;">·</span>
-          <span>同源暖纸编辑风 · 100% 离线可用</span>
-        </div>
       </header>
 
       <!-- TOPIC 01: FLAGSHIP RSI CARD -->
@@ -827,7 +820,7 @@ watch(() => route.path, sync)
                 <span>进入 RSI 知识域专题站</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
               </a>
-              <div class="tf-cta-foot">新标签页打开独立专题站 · 进度本地持久保存</div>
+              <div class="tf-cta-foot">新标签页打开独立专题站</div>
             </div>
           </div>
         </div>
