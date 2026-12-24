@@ -83,6 +83,18 @@ async function initTwikoo() {
 }
 
 onMounted(() => {
+  window.__forumSwitch = (key) => switchTag(key)
+  window.__forumInsert = (tag) => {
+    const input = wrap.value?.querySelector('.tk-input')
+    if (input) { input.value = (input.value ? input.value + ' ' : '') + tag + ' '; input.focus() }
+  }
+  window.__forumFillTemplate = () => {
+    const input = wrap.value?.querySelector('.tk-input')
+    if (input) {
+      input.value = '#提问\n【我在哪】页面/教程名 + 具体小节\n【我想做什么】一句话目标\n【发生了什么】报错原文 / 实际现象\n【我试过什么】已经尝试的排查'
+      input.focus()
+    }
+  }
   if (window.twikoo) {
     initTwikoo()
     return
@@ -99,7 +111,7 @@ onMounted(() => {
   document.head.appendChild(s)
 })
 
-onUnmounted(() => observer?.disconnect())
+onUnmounted(() => { observer?.disconnect(); delete window.__forumSwitch; delete window.__forumInsert; delete window.__forumFillTemplate })
 </script>
 
 <template>

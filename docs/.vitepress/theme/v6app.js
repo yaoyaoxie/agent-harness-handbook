@@ -7,6 +7,9 @@ export function attachNavigator(fn) { __navigate = fn }
 export function setSearchTexts(map) { loadedPages = map || {} }
 
 export function setCurrentDoc(id) { currentDocId = id }
+if (typeof window !== 'undefined') {
+  Object.defineProperty(window, 'currentDocId', { get: () => currentDocId })
+}
 
 export { initGlobal, initHome, applyViewDom, buildDynamicTOC, renderDocSidebar, renderDocPager, enhanceProse, mountPageWidgets, updateBookmarkBadges, renderTimeline, updateReliabilitySim, renderP5Checklist, updateReadingProgress }
 
@@ -802,28 +805,15 @@ export { initGlobal, initHome, applyViewDom, buildDynamicTOC, renderDocSidebar, 
     }
 
     function selectForumTag(tag) {
-      activeForumTag = tag;
-      document.querySelectorAll('#comm-tabs .comm-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.ftag === tag);
-      });
-      renderForumFeed();
+      if (window.__forumSwitch) window.__forumSwitch(tag);
     }
 
     function insertForumTag(tag) {
-      const ta = document.getElementById('comm-input');
-      if (!ta) return;
-      if (!ta.value.includes(tag)) {
-        ta.value = (ta.value ? ta.value.trimEnd() + ' ' : '') + tag + ' ';
-      }
-      ta.focus();
+      if (window.__forumInsert) window.__forumInsert(tag);
     }
 
     function fillQuestionTemplate() {
-      const ta = document.getElementById('comm-input');
-      if (!ta) return;
-      ta.value = '#提问\n【我在哪】\n【我想做什么】\n【发生了什么】\n【我试过什么】';
-      ta.focus();
-      showToast('已填入结构化提问模板');
+      if (window.__forumFillTemplate) window.__forumFillTemplate();
     }
 
     function submitForumPost() {
@@ -2703,6 +2693,7 @@ if (typeof window !== 'undefined') {
     openBookmarksDrawer, closeBookmarksDrawer, openMobileMenu, closeMobileMenu,
     openMobileToc, closeMobileToc, openCmdPalette, closeCmdPalette, renderCmdResults,
     executeCmdItem, adjustFontSize, toggleFocusMode, toggleTheme, showToast,
-    copyToClipboard, filterTimeline, updateReliabilitySim, toggleP5Check
+    copyToClipboard, filterTimeline, updateReliabilitySim, toggleP5Check,
+    selectForumTag, insertForumTag, fillQuestionTemplate
   })
 }
