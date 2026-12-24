@@ -1959,3 +1959,12 @@ html.dark ::selection { color: #fcd34d; }
   font-size: 11px;
   opacity: 0.72;
 }
+
+/* 社区页：v6 双栏布局内，ff 容器不再自建网格（右栏由 v6 骨架提供） */
+#view-community .ff {
+  display: block;
+  max-width: none;
+  padding: 0;
+  gap: 0;
+}
+#view-community .ff-main { min-width: 0; }
